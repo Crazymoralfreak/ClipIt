@@ -1,0 +1,33 @@
+/* The settings page. */
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* A colour of the interface: its light shade and its dark one side by side. */
+.swatch {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-light) 50%, var(--accent-dark) 50%);
+  box-shadow: 0 0 0 1px var(--border);
+  cursor: pointer;
+}
+
+.swatch:hover {
+  box-shadow: 0 0 0 1px var(--text-dim);
+}
+
+.swatch-active,
+.swatch-active:hover {
+  box-shadow: 0 0 0 2px var(--text);
+}
+
+.swatch:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}

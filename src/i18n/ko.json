@@ -1,0 +1,121 @@
+{
+  "common": {
+    "cancel": "취소",
+    "close": "닫기",
+    "ok": "확인",
+    "openFolder": "폴더 열기"
+  },
+  "nav": {
+    "settings": "설정",
+    "about": "정보"
+  },
+  "update": {
+    "state": {
+      "idle": "아직 확인하지 않았습니다",
+      "checking": "업데이트 확인 중…",
+      "upToDate": "최신 버전입니다",
+      "available": "버전 {version}을(를) 사용할 수 있습니다",
+      "downloading": "버전 {version} 다운로드 중…",
+      "installing": "버전 {version} 설치 중…",
+      "failed": "업데이트를 확인하지 못했습니다"
+    },
+    "askTitle": "버전 {version}을(를) 사용할 수 있습니다",
+    "askText": "현재 설치된 버전은 {current}입니다. ClipIt을 {version} 버전으로 업데이트할까요? 업데이트를 내려받아 검증한 뒤 프로그램이 다시 시작됩니다.",
+    "skip": "이 버전 건너뛰기",
+    "later": "나중에",
+    "install": "업데이트",
+    "installFailed": "버전 {version}을(를) 설치하지 못했습니다"
+  },
+  "about": {
+    "text": "클립보드 관리자: 복사한 내용의 기록, 검색, 상용구, 빠른 붙여넣기. 모든 데이터는 사용자의 컴퓨터에 보관되며, 프로그램은 업데이트를 확인할 때만 네트워크에 연결합니다.",
+    "license": "MIT 라이선스",
+    "whatsNew": "새로운 기능",
+    "whatsNewIn": "버전 {version}의 새로운 기능",
+    "noNews": "변경 내역이 비어 있습니다",
+    "licenses": "라이선스",
+    "libraries": "프로그램에 포함된 라이브러리: {count}",
+    "filter": "필터"
+  },
+  "settings": {
+    "interface": "인터페이스",
+    "language": "언어",
+    "languageSystem": "시스템과 같게",
+    "theme": "테마",
+    "themeSystem": "시스템과 같게",
+    "themeLight": "밝게",
+    "themeDark": "어둡게",
+    "accent": "강조 색",
+    "accentName": {
+      "emerald": "에메랄드",
+      "blue": "파랑",
+      "violet": "보라",
+      "amber": "호박색",
+      "rose": "장미색",
+      "graphite": "그래파이트"
+    },
+    "system": "Windows",
+    "closeToTray": "닫을 때 알림 영역으로 최소화",
+    "closeToTrayMac": "창을 닫아도 메뉴 막대에 남기기",
+    "autostart": "Windows 시작 시 실행",
+    "autostartMac": "로그인 시 열기",
+    "startMinimized": "최소화된 상태로 시작",
+    "updates": "업데이트",
+    "checkUpdates": "자동으로 확인",
+    "channel": "채널",
+    "channelHint": "베타 채널에는 새 버전이 더 일찍 올라오며 오류가 있을 수 있습니다.",
+    "channelStable": "안정",
+    "channelBeta": "베타",
+    "version": "버전 {version}",
+    "updateAsk": "ClipIt이 새 버전을 알리고 설치할지 묻습니다. 동의 없이는 아무것도 내려받지 않습니다.",
+    "updatePortable": "포터블 버전은 직접 업데이트합니다. 릴리스 페이지에서 새 압축 파일을 내려받으세요.",
+    "updatePortableMac": "이 복사본은 직접 업데이트해야 합니다. ClipIt을 응용 프로그램 폴더로 옮기면 스스로 업데이트할 수 있습니다.",
+    "checkNow": "지금 확인",
+    "data": "데이터",
+    "dataFolder": "데이터 폴더",
+    "portable": "포터블 버전",
+    "logs": "로그 파일"
+  },
+  "errors": {
+    "unknown": "오류: {message}",
+    "cancelled": "작업이 취소되었습니다",
+    "accessDenied": "파일 또는 폴더에 접근할 수 없습니다",
+    "autostartFailed": "자동 시작 설정을 변경하지 못했습니다",
+    "badFile": "파일이 손상되었거나 구조를 알 수 없습니다",
+    "io": "파일을 읽거나 쓰지 못했습니다",
+    "newerFile": "더 최신 버전의 ClipIt에서 만든 파일입니다",
+    "notFound": "파일 또는 폴더를 찾을 수 없습니다",
+    "updatePortable": "포터블 버전은 직접 업데이트해야 합니다"
+  },
+  "native": {
+    "tray": {
+      "open": "ClipIt 열기",
+      "quit": "끝내기"
+    },
+    "menu": {
+      "about": "ClipIt에 관하여",
+      "services": "서비스",
+      "hide": "ClipIt 가리기",
+      "hideOthers": "기타 가리기",
+      "showAll": "모두 보기",
+      "quit": "ClipIt 종료",
+      "edit": "편집",
+      "undo": "실행 취소",
+      "redo": "실행 복귀",
+      "cut": "오려두기",
+      "copy": "복사하기",
+      "paste": "붙여넣기",
+      "selectAll": "전체 선택",
+      "window": "윈도우",
+      "minimize": "최소화",
+      "zoom": "확대/축소",
+      "close": "윈도우 닫기"
+    },
+    "notify": {
+      "updateAvailable": "ClipIt 업데이트가 있습니다",
+      "updateAvailableText": "버전 {version}이(가) 나왔습니다. ClipIt 릴리스 페이지에서 내려받으세요.",
+      "updateAskText": "버전 {version}이(가) 나왔습니다. ClipIt을 열어 설치하세요.",
+      "updateInstalling": "ClipIt을 업데이트하는 중입니다",
+      "updateInstallingText": "버전 {version}을(를) 설치하고 있습니다."
+    }
+  }
+}

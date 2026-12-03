@@ -1,0 +1,227 @@
+name: Desktop builds
+
+# ClipIt for every machine a release is offered on: Windows x64 and ARM64,
+# macOS on Apple Silicon and on Intel. A tag builds them through the release
+# workflow, which then publishes them. Started by hand, this file only
+# builds: the packages are artifacts of the run and nothing is published.
+#
+# Every build is signed for the updater, started once to see that it runs,
+# and measured against the size budget.
+#
+# Secrets: TAURI_SIGNING_PRIVATE_KEY and TAURI_SIGNING_PRIVATE_KEY_PASSWORD,
+# the private half of the key whose public half is in src-tauri/tauri.conf.json.
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+
+jobs:
+  desktop:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # `arch` is the word in the names of the files: the one Tauri gives
+          # an installer, and the updater key of a Mac archive. `tests` runs
+          # the test suite once per system before the release build.
+          - name: Windows_x64
+            os: windows-latest
+            arch: x64
+            tests: true
+            sccache: true
+          - name: Windows_ARM64
+            os: windows-11-arm
+            arch: arm64
+            tests: false
+            sccache: false
+          - name: MacOS_Silicon
+            os: macos-latest
+            arch: darwin-aarch64
+            tests: true
+            sccache: true
+          - name: MacOS_Intel
+            os: macos-15-intel
+            arch: darwin-x86_64
+            tests: false
+            sccache: true
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install the Rust toolchain
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+
+      - uses: mozilla-actions/sccache-action@v0.0.11
+        if: matrix.sccache
+
+      - name: Use the compiler cache
+        if: matrix.sccache
+        run: |
+          echo "SCCACHE_GHA_ENABLED=true" >> "$GITHUB_ENV"
+          echo "RUSTC_WRAPPER=sccache" >> "$GITHUB_ENV"
+
+      - name: Install dependencies
+        run: npm ci
+
+      # The application embeds the built interface, so its tests need it too.
+      - name: Tests
+        if: matrix.tests
+        run: |
+          npm run build
+          cargo test --workspace --locked
+
+      - name: macOS icon
+        if: runner.os == 'macOS'
+        run: |
+          set=src-tauri/icons/icon.iconset
+          mkdir -p "$set"
+          sips -z 16 16 src-tauri/icons/32x32.png --out "$set/icon_16x16.png"
+          sips -z 32 32 src-tauri/icons/32x32.png --out "$set/icon_16x16@2x.png"
+          sips -z 32 32 src-tauri/icons/32x32.png --out "$set/icon_32x32.png"
+          sips -z 64 64 src-tauri/icons/128x128.png --out "$set/icon_32x32@2x.png"
+          sips -z 128 128 src-tauri/icons/128x128.png --out "$set/icon_128x128.png"
+          sips -z 256 256 src-tauri/icons/128x128@2x.png --out "$set/icon_128x128@2x.png"
+          sips -z 256 256 src-tauri/icons/128x128@2x.png --out "$set/icon_256x256.png"
+          sips -z 512 512 src-tauri/icons/128x128@2x.png --out "$set/icon_256x256@2x.png"
+          sips -z 512 512 src-tauri/icons/128x128@2x.png --out "$set/icon_512x512.png"
+          sips -z 1024 1024 src-tauri/icons/128x128@2x.png --out "$set/icon_512x512@2x.png"
+          iconutil -c icns "$set" -o src-tauri/icons/icon.icns
+
+      # Runs the type check and the build of the interface first
+      # (beforeBuildCommand). tauri.release.conf.json turns the signing for
+      # the updater on; a local build does not use it and needs no key. On a
+      # Mac, tauri.macos.conf.json is read as well: Tauri merges the file of
+      # the system it builds on.
+      - name: Build and sign
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          if [ -z "$TAURI_SIGNING_PRIVATE_KEY" ]; then
+            echo "The secret TAURI_SIGNING_PRIVATE_KEY is not set: the update cannot be signed."
+            exit 1
+          fi
+          build() {
+            npm run tauri -- build --config src-tauri/tauri.release.conf.json
+          }
+          if [ "$RUNNER_OS" != "macOS" ]; then
+            build
+            exit 0
+          fi
+          # hdiutil often cannot eject the image it just made and reports
+          # "Resource busy". The application is already compiled, so the next
+          # attempt only repeats the disk image.
+          set +e
+          code=1
+          for attempt in 1 2 3; do
+            build
+            code=$?
+            if [ "$code" -eq 0 ]; then
+              exit 0
+            fi
+            echo "dmg attempt ${attempt} failed (${code})"
+            sleep 20
+          done
+          exit "$code"
+
+      # The command line as a program of its own: a terminal waits for it.
+      - name: Build the command line
+        run: cargo build --release --locked -p clipit-cli
+
+      - name: Collect the Windows packages
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $installerName = "ClipIt_${version}_${{ matrix.arch }}-setup.exe"
+          $installer = "target/release/bundle/nsis/$installerName"
+          if (-not (Test-Path $installer)) {
+            throw "The installer was not built: $installer"
+          }
+          if (-not (Test-Path "$installer.sig")) {
+            throw "The installer was not signed: $installer.sig is missing"
+          }
+          New-Item -ItemType Directory -Force -Path release-out | Out-Null
+          Copy-Item $installer, "$installer.sig" -Destination release-out
+
+          # The portable copy: the program, the command line, the licence and
+          # the marker that makes ClipIt keep its data beside itself.
+          node scripts/make-portable.mjs --no-build
+          if ($LASTEXITCODE -ne 0) {
+            throw "The portable copy was not made"
+          }
+          $portable = "release-out/ClipIt_${version}_${{ matrix.arch }}-portable.zip"
+          Compress-Archive -Path portable/ClipIt -DestinationPath $portable -Force
+
+          # What is checked is what was packed: the archive is opened in
+          # another place and the copy inside it is started there.
+          $unpacked = Join-Path $env:RUNNER_TEMP "unpacked"
+          Expand-Archive -Path $portable -DestinationPath $unpacked -Force
+          node scripts/smoke.mjs --portable (Join-Path $unpacked "ClipIt")
+          if ($LASTEXITCODE -ne 0) {
+            throw "The portable copy does not start"
+          }
+          node scripts/check-size.mjs target/release/ClipIt.exe
+          if ($LASTEXITCODE -ne 0) {
+            throw "The program is over its size budget"
+          }
+
+      - name: Collect the macOS packages
+        if: runner.os == 'macOS'
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./package.json').version")
+          bundle=target/release/bundle
+          mkdir -p release-out
+          # Tauri names the image by the processor (aarch64, x64). The release
+          # name says which Mac it is for: ClipIt_<version>_MacOS_Silicon.dmg.
+          image=$(find "$bundle/dmg" -type f -name '*.dmg' | head -n 1)
+          if [ -z "$image" ]; then
+            echo "no disk image was built"
+            exit 1
+          fi
+          cp "$image" "release-out/ClipIt_${version}_${{ matrix.name }}.dmg"
+          # The updater installs the application archive, not the disk image.
+          # The two processors would otherwise both be named ClipIt.app.tar.gz.
+          archive="$bundle/macos/ClipIt.app.tar.gz"
+          if [ ! -f "$archive" ] || [ ! -f "$archive.sig" ]; then
+            echo "the updater archive or its signature was not built"
+            exit 1
+          fi
+          cp "$archive" "release-out/ClipIt_${{ matrix.arch }}.app.tar.gz"
+          cp "$archive.sig" "release-out/ClipIt_${{ matrix.arch }}.app.tar.gz.sig"
+
+          program="$bundle/macos/ClipIt.app/Contents/MacOS/ClipIt"
+          node scripts/smoke.mjs --program "$program" --cli target/release/clipit-cli
+          node scripts/check-size.mjs "$program"
+
+      # Notarization is not run here while signingIdentity is "-". With a
+      # Developer ID and APPLE_ID / APPLE_PASSWORD / APPLE_TEAM_ID secrets,
+      # add notarytool submit + staple after the build.
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-${{ matrix.name }}
+          path: release-out/
+          if-no-files-found: error
+
+      - name: Cache statistics
+        if: always() && matrix.sccache
+        run: sccache --show-stats

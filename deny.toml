@@ -1,0 +1,71 @@
+# Rules of `cargo deny check` for the dependencies of ClipIt, run by
+# .github/workflows/ci.yml.
+
+[graph]
+# The systems ClipIt is released for.
+targets = [
+  "x86_64-pc-windows-msvc",
+  "aarch64-pc-windows-msvc",
+  "aarch64-apple-darwin",
+  "x86_64-apple-darwin",
+]
+
+[advisories]
+version = 2
+yanked = "deny"
+# An unmaintained crate deep in the tree is reported by its users; here only
+# the crates ClipIt depends on directly count.
+unmaintained = "workspace"
+
+[licenses]
+version = 2
+# Everything else is refused until it is looked at and added here.
+allow = [
+  "MIT",
+  "Apache-2.0",
+  "BSD-3-Clause",
+  "ISC",
+  "Zlib",
+  "Unicode-3.0",
+  # Apache-2.0 with an exception that only widens what is allowed.
+  "Apache-2.0 WITH LLVM-exception",
+  # Weak copyleft per file: changes to those files are published, the rest of
+  # the program keeps its own licence.
+  "MPL-2.0",
+  # The list of root certificates the update check trusts.
+  "CDLA-Permissive-2.0",
+]
+
+[bans]
+multiple-versions = "allow"
+# The crates of the workspace refer to each other by path, without a version.
+wildcards = "allow"
+# What was copied never leaves the computer. ClipIt talks to the network in
+# one place: the window asks GitHub whether a newer version exists. The
+# updater is used by the window crate alone, the HTTP client and the TLS
+# stack by the updater and the crates it is made of, and nothing else may
+# bring a client of its own: so nothing can be sent anywhere without this
+# file changing. The stricter rule for the crates under crates/ (no network
+# crate at any depth) is checked by scripts/check-no-network.mjs.
+deny = [
+  { crate = "tauri-plugin-updater", wrappers = ["clipit"] },
+  { crate = "reqwest", wrappers = ["tauri", "tauri-plugin-updater"] },
+  { crate = "rustls", wrappers = [
+    "tauri-plugin-updater",
+    "reqwest",
+    "hyper-rustls",
+    "tokio-rustls",
+    "rustls-platform-verifier",
+  ] },
+  { crate = "ureq" },
+  { crate = "minreq" },
+  { crate = "attohttpc" },
+  { crate = "isahc" },
+  { crate = "curl" },
+  { crate = "native-tls" },
+  { crate = "openssl" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

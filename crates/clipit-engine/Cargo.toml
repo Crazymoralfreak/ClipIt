@@ -1,0 +1,24 @@
+[package]
+name = "clipit-engine"
+description = "ClipIt engine: data folder, settings, logging and everything the window and the command line share"
+version.workspace = true
+authors.workspace = true
+license.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+clipit-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+fastrand.workspace = true
+tracing.workspace = true
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "std", "registry"] }
+tracing-appender = "0.2"
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

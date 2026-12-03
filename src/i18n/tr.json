@@ -1,0 +1,121 @@
+{
+  "common": {
+    "cancel": "İptal",
+    "close": "Kapat",
+    "ok": "Tamam",
+    "openFolder": "Klasör aç"
+  },
+  "nav": {
+    "settings": "Ayarlar",
+    "about": "Hakkında"
+  },
+  "update": {
+    "state": {
+      "idle": "Henüz denetim yapılmadı",
+      "checking": "Güncellemeler denetleniyor…",
+      "upToDate": "En son sürüm kurulu",
+      "available": "{version} sürümü kullanılabilir",
+      "downloading": "{version} sürümü indiriliyor…",
+      "installing": "{version} sürümü kuruluyor…",
+      "failed": "Güncellemeler denetlenemedi"
+    },
+    "askTitle": "{version} sürümü kullanılabilir",
+    "askText": "Şu anda {current} sürümü yüklü. ClipIt {version} sürümüne güncellensin mi? Güncelleme indirilip doğrulanacak, ardından program yeniden başlatılacak.",
+    "skip": "Bu sürümü atla",
+    "later": "Daha sonra",
+    "install": "Güncelle",
+    "installFailed": "{version} sürümü kurulamadı"
+  },
+  "about": {
+    "text": "Pano yöneticisi: kopyalananların geçmişi, arama, şablonlar ve hızlı yapıştırma. Her şey bilgisayarınızda kalır; program yalnızca güncellemeleri denetlemek için ağa bağlanır.",
+    "license": "MIT Lisansı",
+    "whatsNew": "Yenilikler",
+    "whatsNewIn": "{version} sürümündeki yenilikler",
+    "noNews": "Değişiklik listesi boş",
+    "licenses": "Lisanslar",
+    "libraries": "Programdaki kitaplıklar: {count}",
+    "filter": "Süzgeç"
+  },
+  "settings": {
+    "interface": "Arayüz",
+    "language": "Dil",
+    "languageSystem": "Sistemle aynı",
+    "theme": "Tema",
+    "themeSystem": "Sistemle aynı",
+    "themeLight": "Açık",
+    "themeDark": "Koyu",
+    "accent": "Vurgu rengi",
+    "accentName": {
+      "emerald": "Zümrüt",
+      "blue": "Mavi",
+      "violet": "Mor",
+      "amber": "Kehribar",
+      "rose": "Gül",
+      "graphite": "Grafit"
+    },
+    "system": "Windows",
+    "closeToTray": "Kapatınca bildirim alanına küçült",
+    "closeToTrayMac": "Pencere kapatılınca menü çubuğunda kal",
+    "autostart": "Windows ile başlat",
+    "autostartMac": "Oturum açılınca aç",
+    "startMinimized": "Küçültülmüş başlat",
+    "updates": "Güncellemeler",
+    "checkUpdates": "Otomatik denetle",
+    "channel": "Kanal",
+    "channelHint": "Beta kanalına sürümler daha erken gelir ve hata içerebilir.",
+    "channelStable": "Kararlı",
+    "channelBeta": "Beta",
+    "version": "Sürüm {version}",
+    "updateAsk": "ClipIt yeni sürümü bildirir ve kurulup kurulmayacağını sorar. Onayınız olmadan hiçbir şey indirilmez.",
+    "updatePortable": "Taşınabilir sürüm elle güncellenir: yeni arşivi sürümler sayfasından indirin.",
+    "updatePortableMac": "Bu kopya elle güncellenir. Kendini güncelleyebilmesi için ClipIt’i Uygulamalar klasörüne taşıyın.",
+    "checkNow": "Şimdi denetle",
+    "data": "Veriler",
+    "dataFolder": "Veri klasörü",
+    "portable": "Taşınabilir sürüm",
+    "logs": "Günlük dosyaları"
+  },
+  "errors": {
+    "unknown": "Hata: {message}",
+    "cancelled": "İşlem iptal edildi",
+    "accessDenied": "Dosyaya veya klasöre erişim yok",
+    "autostartFailed": "Otomatik başlatma değiştirilemedi",
+    "badFile": "Dosya bozuk veya yapısı bilinmiyor",
+    "io": "Dosya okunamadı veya yazılamadı",
+    "newerFile": "Dosya, ClipIt’in daha yeni bir sürümüyle oluşturulmuş",
+    "notFound": "Dosya veya klasör bulunamadı",
+    "updatePortable": "Taşınabilir sürüm elle güncellenir"
+  },
+  "native": {
+    "tray": {
+      "open": "ClipIt’i aç",
+      "quit": "Çıkış"
+    },
+    "menu": {
+      "about": "ClipIt Hakkında",
+      "services": "Servisler",
+      "hide": "ClipIt’i Gizle",
+      "hideOthers": "Diğerlerini Gizle",
+      "showAll": "Tümünü Göster",
+      "quit": "ClipIt’ten Çık",
+      "edit": "Düzen",
+      "undo": "Geri Al",
+      "redo": "Yinele",
+      "cut": "Kes",
+      "copy": "Kopyala",
+      "paste": "Yapıştır",
+      "selectAll": "Tümünü Seç",
+      "window": "Pencere",
+      "minimize": "Küçült",
+      "zoom": "Büyüt",
+      "close": "Pencereyi Kapat"
+    },
+    "notify": {
+      "updateAvailable": "ClipIt güncellemesi var",
+      "updateAvailableText": "{version} sürümü çıktı. ClipIt sürümler sayfasından indirin.",
+      "updateAskText": "{version} sürümü yayımlandı. Kurmak için ClipIt’i açın.",
+      "updateInstalling": "ClipIt güncelleniyor",
+      "updateInstallingText": "{version} sürümü kuruluyor."
+    }
+  }
+}

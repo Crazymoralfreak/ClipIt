@@ -1,0 +1,121 @@
+{
+  "common": {
+    "cancel": "キャンセル",
+    "close": "閉じる",
+    "ok": "OK",
+    "openFolder": "フォルダーを開く"
+  },
+  "nav": {
+    "settings": "設定",
+    "about": "このアプリについて"
+  },
+  "update": {
+    "state": {
+      "idle": "まだ確認していません",
+      "checking": "更新を確認しています…",
+      "upToDate": "最新バージョンです",
+      "available": "バージョン {version} を利用できます",
+      "downloading": "バージョン {version} をダウンロードしています…",
+      "installing": "バージョン {version} をインストールしています…",
+      "failed": "更新を確認できませんでした"
+    },
+    "askTitle": "バージョン {version} を利用できます",
+    "askText": "現在のバージョンは {current} です。ClipIt をバージョン {version} に更新しますか？更新をダウンロードして検証した後、プログラムが再起動します。",
+    "skip": "このバージョンをスキップ",
+    "later": "後で",
+    "install": "更新",
+    "installFailed": "バージョン {version} をインストールできませんでした"
+  },
+  "about": {
+    "text": "クリップボードマネージャー：コピーした内容の履歴、検索、定型文、すばやい貼り付け。すべてのデータはお使いのコンピューターに保存され、ネットワークに接続するのは更新の確認時だけです。",
+    "license": "MIT ライセンス",
+    "whatsNew": "新機能",
+    "whatsNewIn": "バージョン {version} の新機能",
+    "noNews": "変更履歴は空です",
+    "licenses": "ライセンス",
+    "libraries": "アプリに含まれるライブラリ: {count}",
+    "filter": "フィルター"
+  },
+  "settings": {
+    "interface": "インターフェイス",
+    "language": "言語",
+    "languageSystem": "システムに合わせる",
+    "theme": "テーマ",
+    "themeSystem": "システムに合わせる",
+    "themeLight": "ライト",
+    "themeDark": "ダーク",
+    "accent": "アクセントカラー",
+    "accentName": {
+      "emerald": "エメラルド",
+      "blue": "ブルー",
+      "violet": "バイオレット",
+      "amber": "アンバー",
+      "rose": "ローズ",
+      "graphite": "グラファイト"
+    },
+    "system": "Windows",
+    "closeToTray": "閉じるときに通知領域へ最小化する",
+    "closeToTrayMac": "ウィンドウを閉じてもメニューバーに残す",
+    "autostart": "Windows の起動時に開始する",
+    "autostartMac": "ログイン時に開く",
+    "startMinimized": "最小化した状態で開始する",
+    "updates": "更新",
+    "checkUpdates": "自動的に確認する",
+    "channel": "チャンネル",
+    "channelHint": "ベータチャンネルには新しいバージョンが早く届きますが、不具合を含むことがあります。",
+    "channelStable": "安定版",
+    "channelBeta": "ベータ版",
+    "version": "バージョン {version}",
+    "updateAsk": "ClipIt は新しいバージョンを知らせ、インストールするかどうかを確認します。同意なしには何もダウンロードされません。",
+    "updatePortable": "ポータブル版は手動で更新します。リリースページから新しいアーカイブをダウンロードしてください。",
+    "updatePortableMac": "このコピーは手動で更新します。ClipIt を「アプリケーション」フォルダに移動すると、自動で更新できるようになります。",
+    "checkNow": "今すぐ確認",
+    "data": "データ",
+    "dataFolder": "データフォルダー",
+    "portable": "ポータブル版",
+    "logs": "ログファイル"
+  },
+  "errors": {
+    "unknown": "エラー: {message}",
+    "cancelled": "操作はキャンセルされました",
+    "accessDenied": "ファイルまたはフォルダーにアクセスできません",
+    "autostartFailed": "自動起動の設定を変更できませんでした",
+    "badFile": "ファイルが壊れているか、不明な構造です",
+    "io": "ファイルを読み書きできませんでした",
+    "newerFile": "このファイルは新しいバージョンの ClipIt で作成されています",
+    "notFound": "ファイルまたはフォルダーが見つかりません",
+    "updatePortable": "ポータブル版は手動で更新します"
+  },
+  "native": {
+    "tray": {
+      "open": "ClipIt を開く",
+      "quit": "終了"
+    },
+    "menu": {
+      "about": "ClipIt について",
+      "services": "サービス",
+      "hide": "ClipIt を非表示",
+      "hideOthers": "ほかを非表示",
+      "showAll": "すべてを表示",
+      "quit": "ClipIt を終了",
+      "edit": "編集",
+      "undo": "取り消す",
+      "redo": "やり直す",
+      "cut": "カット",
+      "copy": "コピー",
+      "paste": "ペースト",
+      "selectAll": "すべてを選択",
+      "window": "ウインドウ",
+      "minimize": "しまう",
+      "zoom": "拡大/縮小",
+      "close": "ウインドウを閉じる"
+    },
+    "notify": {
+      "updateAvailable": "ClipIt の更新があります",
+      "updateAvailableText": "バージョン {version} が公開されました。ClipIt のリリースページからダウンロードしてください。",
+      "updateAskText": "バージョン {version} が公開されました。ClipIt を開いてインストールしてください。",
+      "updateInstalling": "ClipIt を更新しています",
+      "updateInstallingText": "バージョン {version} をインストールしています。"
+    }
+  }
+}

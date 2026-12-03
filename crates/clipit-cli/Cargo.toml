@@ -1,0 +1,21 @@
+[package]
+name = "clipit-cli"
+description = "ClipIt command line: the history and the clipboard from a terminal or a script"
+version.workspace = true
+authors.workspace = true
+license.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+clipit-core.workspace = true
+clipit-engine.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

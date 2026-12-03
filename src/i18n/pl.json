@@ -1,0 +1,121 @@
+{
+  "common": {
+    "cancel": "Anuluj",
+    "close": "Zamknij",
+    "ok": "OK",
+    "openFolder": "Otwórz folder"
+  },
+  "nav": {
+    "settings": "Ustawienia",
+    "about": "O programie"
+  },
+  "update": {
+    "state": {
+      "idle": "Jeszcze nie sprawdzano",
+      "checking": "Sprawdzanie aktualizacji…",
+      "upToDate": "Zainstalowana jest najnowsza wersja",
+      "available": "Dostępna jest wersja {version}",
+      "downloading": "Pobieranie wersji {version}…",
+      "installing": "Instalowanie wersji {version}…",
+      "failed": "Nie udało się sprawdzić aktualizacji"
+    },
+    "askTitle": "Dostępna jest wersja {version}",
+    "askText": "Zainstalowana jest wersja {current}. Zaktualizować ClipIt do wersji {version}? Aktualizacja zostanie pobrana i sprawdzona, a następnie program uruchomi się ponownie.",
+    "skip": "Pomiń tę wersję",
+    "later": "Później",
+    "install": "Zaktualizuj",
+    "installFailed": "Nie udało się zainstalować wersji {version}"
+  },
+  "about": {
+    "text": "Menedżer schowka: historia skopiowanych elementów, wyszukiwanie, szablony i szybkie wklejanie. Wszystko pozostaje na Twoim komputerze; program łączy się z siecią tylko po to, by sprawdzić aktualizacje.",
+    "license": "Licencja MIT",
+    "whatsNew": "Co nowego",
+    "whatsNewIn": "Co nowego w wersji {version}",
+    "noNews": "Lista zmian jest pusta",
+    "licenses": "Licencje",
+    "libraries": "Biblioteki wchodzące w skład programu: {count}",
+    "filter": "Filtr"
+  },
+  "settings": {
+    "interface": "Interfejs",
+    "language": "Język",
+    "languageSystem": "Jak w systemie",
+    "theme": "Motyw",
+    "themeSystem": "Jak w systemie",
+    "themeLight": "Jasny",
+    "themeDark": "Ciemny",
+    "accent": "Kolor akcentu",
+    "accentName": {
+      "emerald": "Szmaragdowy",
+      "blue": "Niebieski",
+      "violet": "Fioletowy",
+      "amber": "Bursztynowy",
+      "rose": "Różowy",
+      "graphite": "Grafitowy"
+    },
+    "system": "Windows",
+    "closeToTray": "Przy zamykaniu minimalizuj do obszaru powiadomień",
+    "closeToTrayMac": "Po zamknięciu okna pozostań na pasku menu",
+    "autostart": "Uruchamiaj z systemem Windows",
+    "autostartMac": "Otwieraj przy logowaniu",
+    "startMinimized": "Uruchamiaj zminimalizowany",
+    "updates": "Aktualizacje",
+    "checkUpdates": "Sprawdzaj automatycznie",
+    "channel": "Kanał",
+    "channelHint": "Do kanału beta wersje trafiają wcześniej i mogą zawierać błędy.",
+    "channelStable": "Stabilny",
+    "channelBeta": "Beta",
+    "version": "Wersja {version}",
+    "updateAsk": "ClipIt informuje o nowej wersji i pyta, czy ją zainstalować. Bez Twojej zgody nic nie jest pobierane.",
+    "updatePortable": "Wersję przenośną aktualizuje się ręcznie: pobierz nowe archiwum ze strony wydań.",
+    "updatePortableMac": "Ta kopia jest aktualizowana ręcznie. Przenieś ClipIt do folderu Aplikacje, aby aktualizował się sam.",
+    "checkNow": "Sprawdź teraz",
+    "data": "Dane",
+    "dataFolder": "Folder danych",
+    "portable": "Wersja przenośna",
+    "logs": "Pliki dziennika"
+  },
+  "errors": {
+    "unknown": "Błąd: {message}",
+    "cancelled": "Operacja została anulowana",
+    "accessDenied": "Brak dostępu do pliku lub folderu",
+    "autostartFailed": "Nie udało się zmienić autostartu",
+    "badFile": "Plik jest uszkodzony albo ma nieznaną budowę",
+    "io": "Nie udało się odczytać lub zapisać pliku",
+    "newerFile": "Plik utworzono w nowszej wersji ClipIt",
+    "notFound": "Nie znaleziono pliku lub folderu",
+    "updatePortable": "Wersja przenośna jest aktualizowana ręcznie"
+  },
+  "native": {
+    "tray": {
+      "open": "Otwórz ClipIt",
+      "quit": "Zakończ"
+    },
+    "menu": {
+      "about": "ClipIt — informacje",
+      "services": "Usługi",
+      "hide": "Ukryj ClipIt",
+      "hideOthers": "Ukryj pozostałe",
+      "showAll": "Pokaż wszystkie",
+      "quit": "Zakończ ClipIt",
+      "edit": "Edycja",
+      "undo": "Cofnij",
+      "redo": "Ponów",
+      "cut": "Wytnij",
+      "copy": "Kopiuj",
+      "paste": "Wklej",
+      "selectAll": "Zaznacz wszystko",
+      "window": "Okno",
+      "minimize": "Zminimalizuj",
+      "zoom": "Powiększ",
+      "close": "Zamknij okno"
+    },
+    "notify": {
+      "updateAvailable": "Dostępna jest aktualizacja ClipIt",
+      "updateAvailableText": "Wyszła wersja {version}. Pobierz ją ze strony wydań ClipIt.",
+      "updateAskText": "Wydano wersję {version}. Otwórz ClipIt, aby ją zainstalować.",
+      "updateInstalling": "ClipIt się aktualizuje",
+      "updateInstallingText": "Instalowana jest wersja {version}."
+    }
+  }
+}

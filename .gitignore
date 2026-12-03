@@ -1,0 +1,31 @@
+# Build output
+/target/
+/dist/
+/node_modules/
+
+# A portable copy assembled locally for a try-out
+/portable/
+
+/src-tauri/gen/
+
+# Fuzzing: build output, generated inputs and findings
+/fuzz/target/
+/fuzz/corpus/
+/fuzz/artifacts/
+/fuzz/coverage/
+
+# Signing keys never belong in the repository
+*.key
+*.key.pub
+.env
+.env.*
+
+# Rules of the editor's assistant stay on the computer they were written for
+.cursor/
+
+# Editors and the system
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+.DS_Store

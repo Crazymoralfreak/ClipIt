@@ -1,0 +1,121 @@
+{
+  "common": {
+    "cancel": "Cancel",
+    "close": "Close",
+    "ok": "OK",
+    "openFolder": "Open folder"
+  },
+  "nav": {
+    "settings": "Settings",
+    "about": "About"
+  },
+  "update": {
+    "state": {
+      "idle": "No check has been made yet",
+      "checking": "Checking for updates…",
+      "upToDate": "You have the latest version",
+      "available": "Version {version} is available",
+      "downloading": "Downloading version {version}…",
+      "installing": "Installing version {version}…",
+      "failed": "Could not check for updates"
+    },
+    "askTitle": "Version {version} is available",
+    "askText": "Version {current} is installed. Update ClipIt to version {version}? The update will be downloaded and verified, then the program will restart.",
+    "skip": "Skip this version",
+    "later": "Later",
+    "install": "Update",
+    "installFailed": "Version {version} could not be installed"
+  },
+  "about": {
+    "text": "A clipboard manager: a history of what you copied, search, snippets and quick paste. Everything stays on your computer; the program goes online only to check for updates.",
+    "license": "MIT License",
+    "whatsNew": "What's new",
+    "whatsNewIn": "What's new in version {version}",
+    "noNews": "The change log is empty",
+    "licenses": "Licenses",
+    "libraries": "Libraries inside the application: {count}",
+    "filter": "Filter"
+  },
+  "settings": {
+    "interface": "Interface",
+    "language": "Language",
+    "languageSystem": "Same as the system",
+    "theme": "Theme",
+    "themeSystem": "Same as the system",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "accent": "Accent color",
+    "accentName": {
+      "emerald": "Emerald",
+      "blue": "Blue",
+      "violet": "Violet",
+      "amber": "Amber",
+      "rose": "Rose",
+      "graphite": "Graphite"
+    },
+    "system": "Windows",
+    "closeToTray": "Minimize to the notification area on close",
+    "closeToTrayMac": "Stay in the menu bar when the window is closed",
+    "autostart": "Start with Windows",
+    "autostartMac": "Open at login",
+    "startMinimized": "Start minimized",
+    "updates": "Updates",
+    "checkUpdates": "Check automatically",
+    "channel": "Channel",
+    "channelHint": "The beta channel gets versions earlier, and they may contain bugs.",
+    "channelStable": "Stable",
+    "channelBeta": "Beta",
+    "version": "Version {version}",
+    "updateAsk": "ClipIt tells about a new version and asks whether to install it. Nothing is downloaded without your consent.",
+    "updatePortable": "The portable version is updated by hand: download the new archive from the releases page.",
+    "updatePortableMac": "This copy is updated by hand. Move ClipIt to the Applications folder to let it update itself.",
+    "checkNow": "Check now",
+    "data": "Data",
+    "dataFolder": "Data folder",
+    "portable": "Portable version",
+    "logs": "Log files"
+  },
+  "errors": {
+    "unknown": "Error: {message}",
+    "cancelled": "The operation was cancelled",
+    "accessDenied": "No access to the file or folder",
+    "autostartFailed": "Could not change the autostart setting",
+    "badFile": "The file is damaged or has an unknown structure",
+    "io": "Could not read or write the file",
+    "newerFile": "The file was made by a newer version of ClipIt",
+    "notFound": "The file or folder was not found",
+    "updatePortable": "The portable version is updated by hand"
+  },
+  "native": {
+    "tray": {
+      "open": "Open ClipIt",
+      "quit": "Quit"
+    },
+    "menu": {
+      "about": "About ClipIt",
+      "services": "Services",
+      "hide": "Hide ClipIt",
+      "hideOthers": "Hide Others",
+      "showAll": "Show All",
+      "quit": "Quit ClipIt",
+      "edit": "Edit",
+      "undo": "Undo",
+      "redo": "Redo",
+      "cut": "Cut",
+      "copy": "Copy",
+      "paste": "Paste",
+      "selectAll": "Select All",
+      "window": "Window",
+      "minimize": "Minimize",
+      "zoom": "Zoom",
+      "close": "Close Window"
+    },
+    "notify": {
+      "updateAvailable": "A ClipIt update is available",
+      "updateAvailableText": "Version {version} is out. Download it from the ClipIt releases page.",
+      "updateAskText": "Version {version} is out. Open ClipIt to install it.",
+      "updateInstalling": "ClipIt is updating",
+      "updateInstallingText": "Version {version} is being installed."
+    }
+  }
+}

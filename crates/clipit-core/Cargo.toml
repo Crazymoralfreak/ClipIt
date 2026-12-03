@@ -1,0 +1,16 @@
+[package]
+name = "clipit-core"
+description = "ClipIt core: models, errors, transformations and templates, without input or output"
+version.workspace = true
+authors.workspace = true
+license.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true
