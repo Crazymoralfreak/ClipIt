@@ -1,0 +1,91 @@
+# Fuzz targets of everything ClipIt reads that comes from somewhere else,
+# for `cargo fuzz` (libFuzzer):
+#
+#   cargo +nightly fuzz run classifier
+#
+# The targets are run by .github/workflows/fuzz.yml. This crate is not part
+# of the workspace: it needs a nightly compiler and is never shipped.
+[package]
+name = "clipit-fuzz"
+description = "Fuzz targets of the ClipIt classifier, templates, clipboard formats and import"
+version = "0.0.0"
+authors = ["Mityy"]
+license = "MIT"
+edition = "2021"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+clipit-classifier = { path = "../crates/clipit-classifier" }
+clipit-core = { path = "../crates/clipit-core" }
+clipit-engine = { path = "../crates/clipit-engine" }
+libfuzzer-sys = "0.4"
+tempfile = "3.27"
+
+[[bin]]
+name = "classifier"
+path = "fuzz_targets/classifier.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "template"
+path = "fuzz_targets/template.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "cf_html"
+path = "fuzz_targets/cf_html.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "dib"
+path = "fuzz_targets/dib.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "hdrop"
+path = "fuzz_targets/hdrop.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "rtf"
+path = "fuzz_targets/rtf.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "import_json"
+path = "fuzz_targets/import_json.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "import_csv"
+path = "fuzz_targets/import_csv.rs"
+test = false
+doc = false
+bench = false
+
+# The fuzzer looks for crashes in code as it is shipped, with the checks of
+# a debug build on top.
+[profile.release]
+debug = 1
+debug-assertions = true
+overflow-checks = true
+
+[workspace]
+members = ["."]

@@ -1040,4 +1040,34 @@ proptest! {
         }
         prop_assert_eq!(paged, whole.entries);
     }
+
+    /// Whatever is copied and in whatever order, a text is kept once: the
+    /// history holds every different text, the last copied first, and knows
+    /// how many times each one came again.
+    #[test]
+    fn a_copy_that_comes_again_is_kept_once(
+        copies in prop::collection::vec(prop::sample::select(vec![
+            "a", "A", "a ", " a", "a\n", "a\r\n", "б", "Б", "", "ab", "a b", "a\u{a0}b", "😀",
+        ]), 1..60),
+    ) {
+        let (_folder, store) = store();
+        let mut expected: Vec<(&str, u32)> = Vec::new();
+        for (moment, text) in copies.iter().enumerate() {
+            let known = expected.iter().position(|(seen, _)| seen == text);
+            let (entry, existed) = store.upsert(text_entry(text), moment as i64).unwrap();
+            prop_assert_eq!(existed, known.is_some());
+            prop_assert_eq!(entry.text.as_str(), *text);
+            let uses = known.map_or(0, |at| expected.remove(at).1 + 1);
+            prop_assert_eq!(entry.uses, uses);
+            expected.insert(0, (text, uses));
+        }
+        let page = store.list(&Query { full: true, ..all(500) }).unwrap();
+        prop_assert_eq!(store.count().unwrap(), expected.len() as u64);
+        let kept: Vec<(&str, u32)> = page
+            .entries
+            .iter()
+            .map(|entry| (entry.text.as_str(), entry.uses))
+            .collect();
+        prop_assert_eq!(kept, expected);
+    }
 }

@@ -11,7 +11,7 @@ use std::path::Path;
 use clipit_capture::{ImageFormat as RawFormat, RawImage};
 use clipit_core::{Error, Result};
 use image::codecs::bmp::BmpDecoder;
-use image::{DynamicImage, ImageFormat, ImageReader};
+use image::{DynamicImage, ImageDecoder, ImageFormat, ImageReader};
 
 /// Sides of the small copies. A request gets the smallest one that is not
 /// smaller than asked, so a few files serve every list.
@@ -19,6 +19,10 @@ pub const THUMB_SIDES: [u32; 3] = [96, 192, 384];
 
 /// Size of `BITMAPINFOHEADER`.
 const BITMAP_HEADER: u32 = 40;
+
+/// The most memory the pixels of one picture may take: 512 MB, which is
+/// more than a screen of 8K at four bytes a pixel.
+const MAX_DECODED_BYTES: u64 = 512 * 1024 * 1024;
 
 /// A picture ready for the history.
 pub struct Picture {
@@ -65,8 +69,17 @@ pub fn normalize(raw: &RawImage) -> Result<Picture> {
 }
 
 /// Reads a bitmap without the file header, as the clipboard holds it.
+///
+/// The header names the size of the picture, and the memory for it is taken
+/// before a pixel is read. A header that asks for more than a picture can
+/// be is refused, so that forty bytes on the clipboard cannot take
+/// gigabytes: the limit is the one the PNG reader has.
 pub fn decode_dib(bytes: &[u8]) -> Result<DynamicImage> {
     let decoder = BmpDecoder::new_without_file_header(Cursor::new(bytes)).map_err(bad_image)?;
+    if decoder.total_bytes() > MAX_DECODED_BYTES {
+        let (width, height) = decoder.dimensions();
+        return Err(bad_image(format_args!("{width}x{height} is too large")));
+    }
     DynamicImage::from_decoder(decoder).map_err(bad_image)
 }
 
@@ -204,6 +217,18 @@ mod tests {
             .unwrap();
             assert_eq!(error.code, "badImage");
         }
+    }
+
+    #[test]
+    fn a_header_that_asks_for_gigabytes_is_refused_before_memory_is_taken() {
+        // A header alone: sixty thousand pixels each way, no pixels behind it.
+        let mut dib = to_dib(&sample());
+        dib.truncate(BITMAP_HEADER as usize);
+        dib[4..8].copy_from_slice(&60_000_i32.to_le_bytes());
+        dib[8..12].copy_from_slice(&60_000_i32.to_le_bytes());
+        let error = decode_dib(&dib).err().unwrap();
+        assert_eq!(error.code, "badImage");
+        assert!(format!("{error}").contains("60000x60000"), "{error}");
     }
 
     #[test]

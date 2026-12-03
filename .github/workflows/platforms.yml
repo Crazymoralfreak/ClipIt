@@ -63,9 +63,10 @@ jobs:
           node-version: 22
           cache: npm
 
+      # llvm-tools has the program that merges the profile of a training run.
       - name: Install the Rust toolchain
         run: |
-          rustup toolchain install stable --profile minimal
+          rustup toolchain install stable --profile minimal --component llvm-tools-preview
           rustup default stable
 
       - uses: mozilla-actions/sccache-action@v0.0.11
@@ -103,6 +104,37 @@ jobs:
           sips -z 512 512 src-tauri/icons/128x128@2x.png --out "$set/icon_512x512.png"
           sips -z 1024 1024 src-tauri/icons/128x128@2x.png --out "$set/icon_512x512@2x.png"
           iconutil -c icns "$set" -o src-tauri/icons/icon.icns
+
+      # The release is optimized by a profile of what the program spends its
+      # time on (PGO). The command line is built to count what it runs, and
+      # `bench` takes it through the path of a copy on a history of twenty
+      # thousand entries: the classifier, the history in SQLite and every
+      # kind of search. Such a build is slower than the budgets allow, so the
+      # run only reports. Everything built after this step, the program and
+      # the command line, is compiled with the profile.
+      - name: Collect a profile
+        run: |
+          set -euo pipefail
+          # The folders as the compiler and the shell both read them: on
+          # Windows that is a path with a drive and forward slashes.
+          folder() {
+            if [ "$RUNNER_OS" = "Windows" ]; then cygpath -m "$1"; else echo "$1"; fi
+          }
+          profiles="$(folder "$RUNNER_TEMP")/pgo"
+          merged="$(folder "$RUNNER_TEMP")/merged.profdata"
+          sysroot=$(folder "$(rustc --print sysroot)")
+          mkdir -p "$profiles"
+          # A folder of its own: what counts its runs is not what is released.
+          RUSTFLAGS="-Cprofile-generate=$profiles" \
+            cargo build --release --locked -p clipit-cli --target-dir target/pgo
+          target/pgo/release/clipit-cli bench --count 20000 --report-only
+          profdata=$(find "$sysroot/lib" -type f -name 'llvm-profdata*' | head -n 1)
+          if [ -z "$profdata" ]; then
+            echo "llvm-profdata is not in the toolchain"
+            exit 1
+          fi
+          "$profdata" merge -o "$merged" "$profiles"
+          echo "RUSTFLAGS=-Cprofile-use=$merged" >> "$GITHUB_ENV"
 
       # Runs the type check and the build of the interface first
       # (beforeBuildCommand). tauri.release.conf.json turns the signing for

@@ -859,6 +859,12 @@ fn bench_builds_a_history_of_its_own_and_reports_every_measure() {
         desk.ok(&format!("get {kept}")).out,
         "the history of the user\n"
     );
+
+    // The same table for people, and the run that only reports.
+    let table = desk.ok("bench --count 1000 --report-only").out;
+    assert!(table.starts_with("1000 entries built in "), "{table}");
+    assert!(table.contains("searchRegex"), "{table}");
+    assert!(!table.contains("OVER"), "{table}");
 }
 
 /// A terminal that went away: every write fails.

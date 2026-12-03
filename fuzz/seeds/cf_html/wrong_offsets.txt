@@ -1,0 +1,8 @@
+Version:1.0
+StartHTML:-1
+EndHTML:-1
+StartFragment:9999
+EndFragment:10
+SourceURL:https://example.com/page
+<html><head><style>p { color: red }</style><script>var x = "<p>";</script></head><body><!--StartFragment--><table><tr><td>a</td><td>b</td></tr></table><pre>code
+  kept</pre><h1>Title</h1><blockquote>quote</blockquote><img src="x.png" alt="picture"><br><!-- comment --><!--EndFragment--></body></html>

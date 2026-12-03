@@ -1,0 +1,86 @@
+name: Fuzzing
+
+# Everything ClipIt reads that it did not write, against inputs made by
+# libFuzzer (the targets are in fuzz/): what a program put on the clipboard
+# and what is in a file given for import. A broken or hostile input must end
+# as a refusal, never as a crash, a hang or an allocation of gigabytes. Runs
+# every night and by hand; the inputs found so far are kept between the
+# runs, so every night continues where the last one stopped.
+on:
+  schedule:
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+    inputs:
+      seconds:
+        description: Seconds to fuzz each target for
+        default: "600"
+      runs:
+        description: Inputs to try per target (-1 means as many as the time allows)
+        default: "-1"
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  fuzz:
+    name: ${{ matrix.target }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target:
+          - classifier
+          - template
+          - cf_html
+          - dib
+          - hdrop
+          - rtf
+          - import_json
+          - import_csv
+    steps:
+      - uses: actions/checkout@v7
+
+      # The sanitizers of the fuzzer are a feature of the nightly compiler.
+      - name: Install the Rust toolchain
+        run: |
+          rustup toolchain install nightly --profile minimal
+          rustup default nightly
+
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-fuzz
+
+      - name: Inputs found by the earlier runs
+        uses: actions/cache@v5
+        with:
+          path: fuzz/corpus/${{ matrix.target }}
+          key: fuzz-corpus-${{ matrix.target }}-${{ github.run_id }}
+          restore-keys: fuzz-corpus-${{ matrix.target }}-
+
+      # The first folder is where new inputs are kept; fuzz/seeds holds the
+      # inputs every target starts from and is only read.
+      #
+      # A night aims for a million inputs per target. A hand run can ask for
+      # less. The clock stops a target that cannot reach the count: an
+      # import goes through the disk and a database, so it tries fewer.
+      - name: Fuzz
+        run: >
+          mkdir -p fuzz/corpus/${{ matrix.target }} &&
+          cargo fuzz run ${{ matrix.target }}
+          fuzz/corpus/${{ matrix.target }} fuzz/seeds/${{ matrix.target }} --
+          -max_total_time=${{ github.event_name == 'workflow_dispatch' && inputs.seconds || '3600' }}
+          -runs=${{ github.event_name == 'workflow_dispatch' && inputs.runs || '1000000' }}
+          -timeout=30
+          -rss_limit_mb=2048
+          -max_len=${{ matrix.target == 'dib' && '65536' || '16384' }}
+
+      - name: Keep the inputs that broke something
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: fuzz-findings-${{ matrix.target }}
+          path: fuzz/artifacts/${{ matrix.target }}
+          if-no-files-found: ignore

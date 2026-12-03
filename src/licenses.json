@@ -30,6 +30,24 @@
   "kind": "rust"
  },
  {
+  "name": "alloca",
+  "version": "0.4.0",
+  "license": "MIT",
+  "kind": "rust"
+ },
+ {
+  "name": "anes",
+  "version": "0.1.6",
+  "license": "MIT OR Apache-2.0",
+  "kind": "rust"
+ },
+ {
+  "name": "anstyle",
+  "version": "1.0.14",
+  "license": "MIT OR Apache-2.0",
+  "kind": "rust"
+ },
+ {
   "name": "anyhow",
   "version": "1.0.105",
   "license": "MIT OR Apache-2.0",
@@ -198,6 +216,12 @@
   "kind": "rust"
  },
  {
+  "name": "cast",
+  "version": "0.3.0",
+  "license": "MIT OR Apache-2.0",
+  "kind": "rust"
+ },
+ {
   "name": "cc",
   "version": "1.12.0",
   "license": "MIT OR Apache-2.0",
@@ -230,6 +254,42 @@
  {
   "name": "chrono",
   "version": "0.4.45",
+  "license": "MIT OR Apache-2.0",
+  "kind": "rust"
+ },
+ {
+  "name": "ciborium",
+  "version": "0.2.2",
+  "license": "Apache-2.0",
+  "kind": "rust"
+ },
+ {
+  "name": "ciborium-io",
+  "version": "0.2.2",
+  "license": "Apache-2.0",
+  "kind": "rust"
+ },
+ {
+  "name": "ciborium-ll",
+  "version": "0.2.2",
+  "license": "Apache-2.0",
+  "kind": "rust"
+ },
+ {
+  "name": "clap",
+  "version": "4.6.10",
+  "license": "MIT OR Apache-2.0",
+  "kind": "rust"
+ },
+ {
+  "name": "clap_builder",
+  "version": "4.6.10",
+  "license": "MIT OR Apache-2.0",
+  "kind": "rust"
+ },
+ {
+  "name": "clap_lex",
+  "version": "1.1.2",
   "license": "MIT OR Apache-2.0",
   "kind": "rust"
  },
@@ -267,6 +327,18 @@
   "name": "crc32fast",
   "version": "1.5.6",
   "license": "MIT OR Apache-2.0",
+  "kind": "rust"
+ },
+ {
+  "name": "criterion",
+  "version": "0.8.2",
+  "license": "Apache-2.0 OR MIT",
+  "kind": "rust"
+ },
+ {
+  "name": "criterion-plot",
+  "version": "0.8.2",
+  "license": "Apache-2.0 OR MIT",
   "kind": "rust"
  },
  {
@@ -582,6 +654,12 @@
   "kind": "rust"
  },
  {
+  "name": "half",
+  "version": "2.7.1",
+  "license": "MIT OR Apache-2.0",
+  "kind": "rust"
+ },
+ {
   "name": "hashbrown",
   "version": "0.12.3",
   "license": "MIT OR Apache-2.0",
@@ -764,6 +842,12 @@
  {
   "name": "ipnet",
   "version": "2.12.3",
+  "license": "MIT OR Apache-2.0",
+  "kind": "rust"
+ },
+ {
+  "name": "itertools",
+  "version": "0.13.0",
   "license": "MIT OR Apache-2.0",
   "kind": "rust"
  },
@@ -1008,6 +1092,12 @@
   "kind": "rust"
  },
  {
+  "name": "oorandom",
+  "version": "11.1.5",
+  "license": "MIT",
+  "kind": "rust"
+ },
+ {
   "name": "option-ext",
   "version": "0.2.0",
   "license": "MPL-2.0",
@@ -1017,6 +1107,12 @@
   "name": "os_info",
   "version": "3.15.0",
   "license": "MIT",
+  "kind": "rust"
+ },
+ {
+  "name": "page_size",
+  "version": "0.6.0",
+  "license": "MIT/Apache-2.0",
   "kind": "rust"
  },
  {
@@ -1704,6 +1800,12 @@
   "kind": "rust"
  },
  {
+  "name": "tinytemplate",
+  "version": "1.2.1",
+  "license": "Apache-2.0 OR MIT",
+  "kind": "rust"
+ },
+ {
   "name": "tinyvec",
   "version": "1.13.3",
   "license": "Zlib OR Apache-2.0 OR MIT",
@@ -1974,6 +2076,12 @@
   "kind": "rust"
  },
  {
+  "name": "winapi",
+  "version": "0.3.9",
+  "license": "MIT/Apache-2.0",
+  "kind": "rust"
+ },
+ {
   "name": "winapi-util",
   "version": "0.1.11",
   "license": "Unlicense OR MIT",
@@ -2139,6 +2247,18 @@
   "name": "yoke-derive",
   "version": "0.8.4",
   "license": "Unicode-3.0",
+  "kind": "rust"
+ },
+ {
+  "name": "zerocopy",
+  "version": "0.8.66",
+  "license": "BSD-2-Clause OR Apache-2.0 OR MIT",
+  "kind": "rust"
+ },
+ {
+  "name": "zerocopy-derive",
+  "version": "0.8.66",
+  "license": "BSD-2-Clause OR Apache-2.0 OR MIT",
   "kind": "rust"
  },
  {

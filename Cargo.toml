@@ -38,6 +38,9 @@ rusqlite = { version = "0.37", features = ["bundled"] }
 tracing = "0.1"
 tempfile = "3.27"
 proptest = "1.12"
+# Without the plots and the thread pool: the numbers are read from the
+# terminal and from the files criterion keeps under target/criterion.
+criterion = { version = "0.8", default-features = false, features = ["cargo_bench_support"] }
 
 [workspace.dependencies.windows]
 version = "0.62"
@@ -72,13 +75,61 @@ opt-level = 2
 
 # A failure while one clipboard entry is handled must not take the program
 # down: panics unwind and are caught per entry, so the release profile keeps
-# `panic = "unwind"`.
+# `panic = "unwind"`. It costs about 5 MB of the program on Windows, which is
+# why the size budget in scripts/check-size.mjs is 21 MB and not 15.
 [profile.release]
 codegen-units = 1
 lto = true
 opt-level = 3
 panic = "unwind"
 strip = true
+
+# Most of the program is the window shell and the updater: Tauri, the web
+# view, HTTP and TLS. None of it is on a path that is measured, so every
+# dependency is built for size, and the ones the capture, the history and
+# the search spend their time in are named below and built for speed. The
+# budgets of `clipit-cli bench` are measured on this very profile.
+[profile.release.package."*"]
+opt-level = "s"
+
+[profile.release.package.rusqlite]
+opt-level = 3
+[profile.release.package.libsqlite3-sys]
+opt-level = 3
+[profile.release.package.regex]
+opt-level = 3
+[profile.release.package.regex-automata]
+opt-level = 3
+[profile.release.package.regex-syntax]
+opt-level = 3
+[profile.release.package.aho-corasick]
+opt-level = 3
+[profile.release.package.memchr]
+opt-level = 3
+[profile.release.package.blake3]
+opt-level = 3
+[profile.release.package.image]
+opt-level = 3
+[profile.release.package.png]
+opt-level = 3
+[profile.release.package.fdeflate]
+opt-level = 3
+[profile.release.package.miniz_oxide]
+opt-level = 3
+[profile.release.package.crc32fast]
+opt-level = 3
+[profile.release.package.simd-adler32]
+opt-level = 3
+[profile.release.package.syntect]
+opt-level = 3
+[profile.release.package.fancy-regex]
+opt-level = 3
+[profile.release.package.mlua]
+opt-level = 3
+[profile.release.package.mlua-sys]
+opt-level = 3
+[profile.release.package.serde_json]
+opt-level = 3
 
 [profile.bench]
 lto = "thin"

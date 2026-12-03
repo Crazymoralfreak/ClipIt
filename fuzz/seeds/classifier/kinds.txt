@@ -1,0 +1,14 @@
+https://github.com/Crazymoralfreak/ClipIt/releases/latest?tab=readme#install
+anna.petrova@example.com
+#0f8a6c
+rgba(15, 138, 108, 0.5)
+C:\Users\anna\Documents\Reports\2026\december.xlsx
+\\server\share\folder\file.txt
+/usr/local/bin/clipit
+fn main() {
+    let total: u64 = (1..=10).sum();
+    println!("{total}");
+}
+{"id": 7, "name": "entry", "tags": ["a", "b"], "nested": {"ok": true}}
+SELECT id, text FROM entries WHERE pinned = 1;
+#!/bin/sh

@@ -96,6 +96,7 @@ Options:
   --format <format>    export, import: json, csv, txt (default: by the
                        name of the file)
   --count <n>          bench: how many entries (default 100000)
+  --report-only        bench: print the numbers and do not fail on a budget
 
 The data folder is the one the window uses. Set CLIPIT_DATA_DIR to work on
 another one.
@@ -194,7 +195,7 @@ impl Command {
                 Self::Clear => (&["json", "history", "system"], &[], (0, 0)),
                 Self::Export | Self::Import => (&["json"], &["format"], (1, 1)),
                 Self::Journal => (&["json", "clear"], &["limit"], (0, 0)),
-                Self::Bench => (&["json"], &["count"], (0, 0)),
+                Self::Bench => (&["json", "report-only"], &["count"], (0, 0)),
                 // The snippets have commands of their own.
                 Self::Snippets => (&[], &[], (0, MANY)),
             };

@@ -18,6 +18,11 @@ serde_json.workspace = true
 [dev-dependencies]
 proptest.workspace = true
 tempfile.workspace = true
+criterion.workspace = true
+
+[[bench]]
+name = "history"
+harness = false
 
 [lints]
 workspace = true

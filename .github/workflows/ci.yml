@@ -119,12 +119,32 @@ jobs:
       - name: Tests
         run: cargo test --workspace --locked
 
+      # The clipboard of the runner itself, with another program on the other
+      # side: what PowerShell or pbcopy copies has to be captured, and what
+      # ClipIt writes they have to read. The tests above do nothing of this
+      # unless the variable is set.
+      - name: Tests on the clipboard of the system
+        env:
+          CLIPIT_LIVE_CLIPBOARD: "1"
+        run: cargo test -p clipit-capture --test live --locked
+
+      # The fuzz targets are a workspace of their own, built by the nightly
+      # compiler once a night. Here they are compiled by the stable one and
+      # run on the inputs they start from, so a change that breaks a target
+      # is seen with the change and not the next morning.
+      - name: Fuzz targets on their seeds
+        run: cargo test --manifest-path fuzz/Cargo.toml --locked
+
       - name: Cache statistics
         if: always()
         run: sccache --show-stats
 
-  # Line coverage of the crates without a window. The window is not in the
-  # count: it is a shell over the engine, checked by hand on a portable copy.
+  # Line coverage of the crates that hold the logic: the core, the
+  # classifier, the storage, the engine and the command line. Two crates are
+  # not in the count. The window is a shell over the engine, checked by hand
+  # on a portable copy. The capture is the code of each system behind one
+  # trait: this runner compiles none of it, and it is checked where it
+  # runs, by the tests on the clipboard of the system above.
   coverage:
     name: Coverage
     runs-on: ubuntu-latest
@@ -141,11 +161,19 @@ jobs:
           tool: cargo-llvm-cov
 
       - name: Measure
-        run: cargo llvm-cov --workspace --exclude clipit --locked --fail-under-lines 85
+        run: cargo llvm-cov --workspace --exclude clipit --exclude clipit-capture --locked --fail-under-lines 85
 
   miri:
-    name: Miri (clipit-core)
+    name: Miri (clipit-core, clipit-classifier)
     runs-on: ubuntu-latest
+    env:
+      # The tests of properties read their settings and the inputs that
+      # failed before from the machine, which Miri does not allow unless
+      # told to. An interpreted test is hundreds of times slower, so every
+      # property is tried on a few inputs here and on all of them in the
+      # tests of the job above.
+      MIRIFLAGS: -Zmiri-disable-isolation
+      PROPTEST_CASES: "8"
     steps:
       - uses: actions/checkout@v7
 
@@ -154,9 +182,10 @@ jobs:
           rustup toolchain install nightly --profile minimal --component miri
           cargo +nightly miri setup
 
-      # The unit tests of the core, interpreted: undefined behaviour fails here.
-      - name: Unit tests of the core under Miri
-        run: cargo +nightly miri test -p clipit-core --lib --locked
+      # The unit tests of the core and of the classifier, interpreted:
+      # undefined behaviour fails here.
+      - name: Unit tests of the core and the classifier under Miri
+        run: cargo +nightly miri test -p clipit-core -p clipit-classifier --lib --locked
 
   deny:
     name: Dependencies (${{ matrix.checks }})

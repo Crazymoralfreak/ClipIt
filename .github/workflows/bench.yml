@@ -1,0 +1,82 @@
+name: Benchmarks
+
+# Speed and size, by number: the parts on their own (criterion: the
+# classifier, the transformations, the templates, the history in SQLite and
+# its search), the whole path of a copy through the command line on a
+# history of a hundred thousand entries against the budgets, and the size of
+# the program against its budget. Runs once a week and by hand; it is not
+# part of the checks of a pull request, because the timing of a shared
+# runner is too noisy to block work on. The numbers are kept as an artifact
+# of the run.
+on:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+
+jobs:
+  bench:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      SCCACHE_GHA_ENABLED: "true"
+      RUSTC_WRAPPER: sccache
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install the Rust toolchain
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+
+      - uses: mozilla-actions/sccache-action@v0.0.11
+
+      - name: Benchmarks of the parts
+        run: cargo bench -p clipit-core -p clipit-classifier -p clipit-storage --locked
+
+      - name: Build the command line
+        run: cargo build --release -p clipit-cli --locked
+
+      # Through the engine and the disk, the way the program works. The
+      # command fails when a budget is exceeded; the numbers are kept either
+      # way.
+      - name: Budgets on a history of 100 000 entries
+        run: |
+          target/release/clipit-cli.exe bench --json | Tee-Object -FilePath target/budgets.json
+          if ($LASTEXITCODE -ne 0) {
+            throw "A budget is exceeded"
+          }
+
+      # The program as it is released, without the installer and without
+      # the signature of the updater, which need the key of a release.
+      - name: Build the program
+        if: always()
+        run: |
+          npm ci
+          npm run tauri -- build --no-bundle
+
+      - name: Size budget
+        if: always()
+        run: node scripts/check-size.mjs target/release/ClipIt.exe
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: benchmarks
+          path: |
+            target/criterion
+            target/budgets.json
+          if-no-files-found: ignore

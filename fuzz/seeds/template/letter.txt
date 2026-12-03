@@ -1,0 +1,8 @@
+Dear {name=colleague},
+
+the report of {date:%d.%m.%Y} is attached: {clipboard}
+Reference {uuid}, sent at {time} ({datetime:%Y-%m-%d %H:%M:%S %% %q}).
+
+{cursor}
+
+Regards, {Имя клиента} {name}

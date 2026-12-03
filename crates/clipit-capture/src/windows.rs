@@ -1,6 +1,6 @@
 //! Windows clipboard watcher using `AddClipboardFormatListener`.
 
-use std::sync::atomic::{AtomicU32, AtomicU64, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, Ordering};
 use std::sync::mpsc::{self, Receiver, SyncSender};
 use std::sync::{Arc, Mutex, OnceLock};
 use std::thread;
@@ -10,7 +10,10 @@ use clipit_core::formats::{cf_html, hdrop};
 use clipit_core::{Error, Result};
 use windows::core::PCWSTR;
 use windows::ApplicationModel::DataTransfer::Clipboard as SystemClipboard;
-use windows::Win32::Foundation::{GlobalFree, HANDLE, HGLOBAL, HWND, LPARAM, LRESULT, WPARAM};
+use windows::Win32::Foundation::{
+    GetLastError, GlobalFree, ERROR_CLASS_ALREADY_EXISTS, HANDLE, HGLOBAL, HWND, LPARAM, LRESULT,
+    WPARAM,
+};
 use windows::Win32::System::DataExchange::{
     AddClipboardFormatListener, CloseClipboard, EmptyClipboard, GetClipboardData,
     GetClipboardOwner, GetClipboardSequenceNumber, IsClipboardFormatAvailable, OpenClipboard,
@@ -21,9 +24,9 @@ use windows::Win32::System::Memory::{
 };
 use windows::Win32::UI::WindowsAndMessaging::{
     CreateWindowExW, DefWindowProcW, DestroyWindow, DispatchMessageW, GetForegroundWindow,
-    GetMessageW, GetWindowLongPtrW, PostQuitMessage, RegisterClassW, SetWindowLongPtrW,
-    TranslateMessage, CW_USEDEFAULT, GWLP_USERDATA, MSG, WINDOW_EX_STYLE, WM_CLIPBOARDUPDATE,
-    WM_DESTROY, WNDCLASSW, WS_OVERLAPPED,
+    GetMessageW, GetWindowLongPtrW, KillTimer, PostMessageW, PostQuitMessage, RegisterClassW,
+    SetTimer, SetWindowLongPtrW, TranslateMessage, CW_USEDEFAULT, GWLP_USERDATA, MSG,
+    WINDOW_EX_STYLE, WM_CLIPBOARDUPDATE, WM_CLOSE, WM_DESTROY, WM_TIMER, WNDCLASSW, WS_OVERLAPPED,
 };
 
 use crate::focus::windows::process_name;
@@ -41,6 +44,21 @@ const WINDOW_CLASS: &str = "ClipItClipboardListener";
 /// Another program may hold the clipboard for a moment right after a copy.
 const OPEN_ATTEMPTS: u32 = 8;
 const OPEN_PAUSE: Duration = Duration::from_millis(12);
+
+/// How long the clipboard is left alone after it changed, in milliseconds.
+///
+/// A program often writes in two steps: it names the formats it can give,
+/// and then opens the clipboard again to put the data there for good (that
+/// is what `OleSetClipboard` followed by `OleFlushClipboard` does, and with
+/// them every .NET program and PowerShell's `Set-Clipboard`). A watcher that
+/// reads between the steps holds the clipboard open while it waits for data
+/// the program can only give once the watcher lets go: the program gives up
+/// with "Requested Clipboard operation did not succeed" and nothing is
+/// copied at all. Waiting this long lets the program finish, and reads a
+/// burst of changes once.
+const SETTLE_MS: u32 = 50;
+/// The timer of the listener window that counts `SETTLE_MS`.
+const SETTLE_TIMER: usize = 1;
 
 /// Size of `BITMAPINFOHEADER`, the smallest header a bitmap can have.
 const BITMAP_HEADER_SIZE: usize = 40;
@@ -103,6 +121,8 @@ struct Shared {
     /// The system's number of the content read last: one copy may notify twice.
     seen_sequence: AtomicU32,
     hwnd: Mutex<Option<isize>>,
+    /// The clipboard was dropped: the listener window has to go.
+    closed: AtomicBool,
 }
 
 pub struct WindowsClipboard {
@@ -117,6 +137,7 @@ impl WindowsClipboard {
             own_sequence: AtomicU32::new(0),
             seen_sequence: AtomicU32::new(0),
             hwnd: Mutex::new(None),
+            closed: AtomicBool::new(false),
         });
         let thread_shared = Arc::clone(&shared);
         thread::Builder::new()
@@ -201,6 +222,9 @@ impl Clipboard for WindowsClipboard {
 
 impl Drop for WindowsClipboard {
     fn drop(&mut self) {
+        // Said first: a listener thread that has no window yet reads it
+        // once the window is there.
+        self.shared.closed.store(true, Ordering::SeqCst);
         let hwnd = self
             .shared
             .hwnd
@@ -208,9 +232,13 @@ impl Drop for WindowsClipboard {
             .unwrap_or_else(std::sync::PoisonError::into_inner)
             .take();
         if let Some(hwnd) = hwnd {
-            // SAFETY: hwnd was created by this crate's listener thread.
+            // A window can only be destroyed by the thread that made it, so
+            // the listener thread is asked to: closing destroys the window,
+            // and that ends the thread.
+            // SAFETY: hwnd was created by this crate's listener thread; a
+            // window that is gone already makes the call fail, nothing more.
             unsafe {
-                let _ = DestroyWindow(HWND(hwnd as *mut _));
+                let _ = PostMessageW(Some(HWND(hwnd as *mut _)), WM_CLOSE, WPARAM(0), LPARAM(0));
             }
         }
     }
@@ -223,9 +251,14 @@ fn listener_thread(shared: Arc<Shared>) {
         lpszClassName: PCWSTR(class.as_ptr()),
         ..Default::default()
     };
-    // SAFETY: WNDCLASSW fields are valid for RegisterClassW.
-    let atom = unsafe { RegisterClassW(&raw const wc) };
-    if atom == 0 {
+    // The class stays registered for the life of the process: a second
+    // clipboard of the same process finds it there and uses it.
+    // SAFETY: WNDCLASSW fields are valid for RegisterClassW; the last error
+    // is read right after the call that set it.
+    let registered = unsafe {
+        RegisterClassW(&raw const wc) != 0 || GetLastError() == ERROR_CLASS_ALREADY_EXISTS
+    };
+    if !registered {
         tracing::error!("clipboard window class was not registered");
         return;
     }
@@ -257,9 +290,18 @@ fn listener_thread(shared: Arc<Shared>) {
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner) = Some(hwnd.0 as isize);
 
-    // SAFETY: hwnd is a real window of this thread.
-    if unsafe { AddClipboardFormatListener(hwnd) }.is_err() {
-        tracing::error!("AddClipboardFormatListener failed");
+    // The clipboard may have been dropped before the window existed: then
+    // nobody is left to close it but this thread.
+    let listening = !shared.closed.load(Ordering::SeqCst)
+        // SAFETY: hwnd is a real window of this thread.
+        && unsafe { AddClipboardFormatListener(hwnd) }
+            .inspect_err(|error| tracing::error!("AddClipboardFormatListener failed: {error}"))
+            .is_ok();
+    if !listening {
+        // SAFETY: hwnd is a window of this thread.
+        unsafe {
+            let _ = DestroyWindow(hwnd);
+        }
         return;
     }
 
@@ -270,8 +312,9 @@ fn listener_thread(shared: Arc<Shared>) {
     }
 
     let mut message = MSG::default();
+    // Zero is the end of the loop and a negative number a failure: both stop it.
     // SAFETY: standard GetMessage loop on this thread's queue.
-    while unsafe { GetMessageW(&raw mut message, None, 0, 0) }.into() {
+    while unsafe { GetMessageW(&raw mut message, None, 0, 0) }.0 > 0 {
         unsafe {
             let _ = TranslateMessage(&raw const message);
             DispatchMessageW(&raw const message);
@@ -316,9 +359,26 @@ unsafe extern "system" fn wnd_proc(
 ) -> LRESULT {
     match message {
         WM_CLIPBOARDUPDATE => {
-            // SAFETY: USERDATA holds the Arc put there when the window was created.
-            if let Some(shared) = unsafe { user_data(hwnd) } {
-                clipboard_updated(shared);
+            // Not read yet: see `SETTLE_MS`. A timer that is set again starts
+            // over, so a burst of changes is read once, after the last one.
+            // SAFETY: hwnd is this window.
+            if unsafe { SetTimer(Some(hwnd), SETTLE_TIMER, SETTLE_MS, None) } == 0 {
+                // No timer to wait with: reading at once is better than not reading.
+                // SAFETY: USERDATA holds the Arc put there when the window was created.
+                if let Some(shared) = unsafe { user_data(hwnd) } {
+                    clipboard_updated(shared);
+                }
+            }
+            LRESULT(0)
+        }
+        WM_TIMER if wparam.0 == SETTLE_TIMER => {
+            // SAFETY: hwnd is this window and the timer is the one set above;
+            // USERDATA holds the Arc put there when the window was created.
+            unsafe {
+                let _ = KillTimer(Some(hwnd), SETTLE_TIMER);
+                if let Some(shared) = user_data(hwnd) {
+                    clipboard_updated(shared);
+                }
             }
             LRESULT(0)
         }

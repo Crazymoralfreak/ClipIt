@@ -1,0 +1,5 @@
+fn main() { let x = 1; }
+{ "json": 1 } {} { {unclosed {two
+lines} {1st} {a/b} {x = 1} { padded }
+format!("{{}}") style={{ margin: 0 }}
+{{date}} is {date} {{name=x}} {{{date}}} {cursor}{cursor}

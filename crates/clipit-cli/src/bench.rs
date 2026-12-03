@@ -409,7 +409,9 @@ pub(crate) fn run(args: &Args, out: &mut dyn Write) -> Result<()> {
             )?;
         }
     }
-    if report.ok {
+    // A build that counts what it runs, the one a release is trained on, is
+    // slower than the budgets allow: there the numbers are only reported.
+    if report.ok || args.flag("report-only") {
         Ok(())
     } else {
         let over: Vec<&str> = report

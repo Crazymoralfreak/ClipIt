@@ -43,6 +43,8 @@ pub fn classify_text_with(text: &str, options: Options) -> Classification {
 
 #[cfg(test)]
 mod tests {
+    use proptest::prelude::*;
+
     use super::*;
 
     #[test]
@@ -72,5 +74,81 @@ mod tests {
 
         let card = classify_text("4111111111111111");
         assert_eq!(card.secret, SecretKind::CreditCard);
+    }
+
+    /// Text made of the pieces the signs are told apart by.
+    fn copy_like() -> impl Strategy<Value = String> {
+        let piece = prop_oneof![
+            Just("https://"),
+            Just("http://"),
+            Just("@"),
+            Just("."),
+            Just("#"),
+            Just("rgb("),
+            Just(")"),
+            Just("C:\\"),
+            Just("\\\\"),
+            Just("/"),
+            Just("{"),
+            Just("}"),
+            Just("["),
+            Just("]"),
+            Just("\""),
+            Just("\\"),
+            Just(":"),
+            Just(";"),
+            Just("\n"),
+            Just(" "),
+            Just("-"),
+            Just("fn "),
+            Just("let "),
+            Just("SELECT "),
+            Just("#!"),
+            Just("eyJ"),
+            Just("sk-"),
+            Just("ghp_"),
+            Just("AKIA"),
+            Just("-----BEGIN "),
+            Just("4111"),
+            Just("0000"),
+            Just("7707083893"),
+            Just("112-233-445 95"),
+            Just("a"),
+            Just("Z9"),
+            Just("я"),
+            Just("😀"),
+        ];
+        prop::collection::vec(piece, 0..32).prop_map(|pieces| pieces.concat())
+    }
+
+    proptest! {
+        /// Whatever is copied, it is told what it is without a failure, the
+        /// same way every time, and a secret is always masked.
+        #[test]
+        fn any_copy_is_classified(
+            text in prop_oneof![copy_like(), any::<String>(), "[0-9 -]{0,24}"],
+            passport in any::<bool>(),
+        ) {
+            let options = Options { passport };
+            let found = classify_text_with(&text, options);
+            prop_assert_eq!(found.masked, found.secret.is_secret());
+            prop_assert_eq!(found.kind == ContentKind::Code || found.language.is_empty(), true);
+            prop_assert_eq!(&classify_text_with(&text, options), &found);
+            // White space around a copy changes nothing.
+            prop_assert_eq!(classify_text_with(&format!("  {text}\n"), options), found);
+        }
+
+        /// A passport is only looked for when asked, and asking for it does
+        /// not hide what was found without it.
+        #[test]
+        fn the_passport_is_an_addition(text in prop_oneof![copy_like(), "[0-9 ]{0,14}"]) {
+            let usual = classify_text(&text);
+            let asked = classify_text_with(&text, Options { passport: true });
+            prop_assert_ne!(usual.secret, SecretKind::Passport);
+            prop_assert_eq!(usual.kind, asked.kind);
+            if asked.secret != SecretKind::Passport {
+                prop_assert_eq!(usual.secret, asked.secret);
+            }
+        }
     }
 }

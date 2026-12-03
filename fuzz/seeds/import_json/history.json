@@ -1,0 +1,10 @@
+{"version":2,"entries":[
+{"kind":"text","text":"plain note","sourceApp":"notepad.exe","pinned":true,"tags":["work","later"],"uses":3,"createdAt":1796300000000,"usedAt":1796300900000},
+{"kind":"html","text":"bold text","html":"<b>bold</b> text","rtf":"{\\rtf1\\ansi {\\b bold} text}","createdAt":1796300001000},
+{"kind":"link","text":"https://example.com/a?b=1"},
+{"kind":"code","text":"fn main() {\n    println!(\"hi\");\n}"},
+{"kind":"files","text":"C:\\Users\\anna\\a.txt\nC:\\Users\\anna\\b.txt"},
+{"kind":"image","image":"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACklEQVR4nGMAAQAABQABDQottAAAAABJRU5ErkJggg=="},
+{"kind":"text","text":"4111 1111 1111 1111"},
+{"kind":"text","text":""}
+]}

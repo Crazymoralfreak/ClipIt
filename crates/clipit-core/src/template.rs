@@ -255,6 +255,8 @@ pub fn render(template: &str, context: &Context) -> Rendered {
 
 #[cfg(test)]
 mod tests {
+    use proptest::prelude::*;
+
     use super::*;
 
     fn context() -> Context {
@@ -358,5 +360,79 @@ mod tests {
         }
         assert_eq!(rendered("{{date}} is {date}"), "{date} is 2026-12-03");
         assert_eq!(rendered("{{name=x}} {{{date}}}"), "{name=x} {{date}}");
+    }
+
+    /// Text made of the pieces a template is told apart by, so that braces
+    /// meet names, signs and line breaks in every order.
+    fn template_like() -> impl Strategy<Value = String> {
+        let piece = prop_oneof![
+            Just("{"),
+            Just("}"),
+            Just("{{"),
+            Just("}}"),
+            Just("\n"),
+            Just("="),
+            Just(":"),
+            Just("%"),
+            Just("%Y"),
+            Just(" "),
+            Just("date"),
+            Just("time"),
+            Just("datetime"),
+            Just("clipboard"),
+            Just("uuid"),
+            Just("cursor"),
+            Just("name"),
+            Just("имя"),
+            Just("1"),
+            Just("é"),
+            Just("😀"),
+        ];
+        prop::collection::vec(piece, 0..24).prop_map(|pieces| pieces.concat())
+    }
+
+    proptest! {
+        /// Whatever is typed into a snippet, it is taken apart and filled in
+        /// without a failure, and the cursor is left inside the result.
+        #[test]
+        fn any_text_is_a_template(template in prop_oneof![template_like(), any::<String>()]) {
+            let segments = parse(&template);
+            prop_assert!(segments.iter().all(|segment| *segment != Segment::Text(String::new())));
+            let asked = variables(&template);
+            let result = render(&template, &context());
+            if let Some(back) = result.cursor_back {
+                prop_assert!(back <= result.text.chars().count());
+            }
+            // Every name is asked for once.
+            for (index, variable) in asked.iter().enumerate() {
+                prop_assert!(asked[..index].iter().all(|known| known.name != variable.name));
+            }
+        }
+
+        /// Text without an opening brace has no variables: it comes out as
+        /// it went in.
+        #[test]
+        fn text_without_braces_is_left_alone(text in "[^{]*") {
+            prop_assert_eq!(parse(&text).len(), usize::from(!text.is_empty()));
+            prop_assert_eq!(render(&text, &context()).text, text);
+        }
+
+        /// A variable in double braces is written as it is, in single ones.
+        #[test]
+        fn doubled_braces_keep_a_variable_as_text(name in "[a-z][a-z0-9_-]{0,12}") {
+            let template = format!("{{{{{name}}}}}");
+            prop_assert_eq!(render(&template, &context()).text, format!("{{{name}}}"));
+            prop_assert!(variables(&template).is_empty());
+        }
+
+        /// A date is written without a failure in any format.
+        #[test]
+        fn any_format_of_a_moment_is_written(pattern in any::<String>(), year in -9999_i32..=9999) {
+            let moment = Moment { year, ..context().now };
+            let written = moment.format(&pattern);
+            if !pattern.contains('%') {
+                prop_assert_eq!(written, pattern);
+            }
+        }
     }
 }
