@@ -9,6 +9,10 @@ export default defineConfig({
     strictPort: true,
     watch: { ignored: ["**/src-tauri/**", "**/crates/**", "**/target/**"] },
   },
+  // Two pages: the main window, and the overlay with only what it shows.
+  build: {
+    rolldownOptions: { input: { main: "index.html", overlay: "overlay.html" } },
+  },
   // Only logic without a window is tested here: no page is opened. The rules
   // of the release scripts are tested the same way.
   test: {

@@ -1,11 +1,21 @@
-// Pages of the main window and their addresses: `#/settings`, `#/about`.
+// Pages of the main window and their addresses: `#/history`, `#/settings`.
 
-export type Page = "settings" | "about";
+export type Page = "history" | "snippets" | "actions" | "tags" | "journal" | "privacy" | "settings" | "about";
 
-export const PAGES: readonly Page[] = ["settings", "about"];
+/** The pages in the order of the sidebar. */
+export const PAGES: readonly Page[] = [
+  "history",
+  "snippets",
+  "actions",
+  "tags",
+  "journal",
+  "privacy",
+  "settings",
+  "about",
+];
 
 /** The page opened when the address names none. */
-export const HOME: Page = "settings";
+export const HOME: Page = "history";
 
 /** The page a location hash names; the home page for anything else. */
 export function pageOf(hash: string): Page {

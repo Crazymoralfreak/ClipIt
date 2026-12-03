@@ -7,6 +7,8 @@
 pub mod app;
 pub mod commands;
 pub mod console;
+pub mod links;
+pub mod protocol;
 pub mod shell;
 pub mod update;
 
@@ -14,8 +16,11 @@ use std::sync::Arc;
 
 use tauri::RunEvent;
 use tauri_plugin_autostart::MacosLauncher;
+use tauri_plugin_global_shortcut::ShortcutState;
 
 use clipit_engine::{logging, Engine, Paths};
+
+use crate::commands::{files, general, history, library};
 
 /// Exit code of a start that failed before anything could run.
 const EXIT_FAILED: i32 = 1;
@@ -56,6 +61,15 @@ fn run_window() -> i32 {
                 app::second_instance(handle, &arguments);
             },
         ))
+        .plugin(
+            tauri_plugin_global_shortcut::Builder::new()
+                .with_handler(|handle, shortcut, event| {
+                    if event.state == ShortcutState::Pressed {
+                        shell::hotkeys::pressed(handle, shortcut);
+                    }
+                })
+                .build(),
+        )
         .plugin(tauri_plugin_autostart::init(
             MacosLauncher::LaunchAgent,
             Some(vec![app::AUTOSTART_FLAG]),
@@ -63,19 +77,76 @@ fn run_window() -> i32 {
         .plugin(tauri_plugin_notification::init())
         // Only the core talks to the updater: the web view gets no permission for it.
         .plugin(tauri_plugin_updater::Builder::new().build())
+        .register_asynchronous_uri_scheme_protocol(
+            protocol::SCHEME,
+            |context, request, responder| {
+                protocol::handle(context.app_handle(), &request, responder);
+            },
+        )
         .setup(move |setup| app::setup(setup.handle(), engine))
         .on_window_event(app::window_event)
         .invoke_handler(tauri::generate_handler![
-            commands::app_info,
-            commands::app_quit,
-            commands::settings_get,
-            commands::settings_set,
-            commands::changelog,
-            commands::update_status,
-            commands::update_check,
-            commands::update_install,
-            commands::reveal_data,
-            commands::reveal_logs,
+            general::app_info,
+            general::app_quit,
+            general::settings_get,
+            general::settings_set,
+            general::hotkeys_status,
+            general::hotkey_check,
+            general::paste_permission,
+            general::paste_permission_request,
+            general::changelog,
+            general::update_status,
+            general::update_check,
+            general::update_install,
+            general::reveal_data,
+            general::reveal_logs,
+            general::overlay_hide,
+            general::main_show,
+            general::entry_pending,
+            history::history_page,
+            history::history_count,
+            history::history_clear,
+            history::clipboard_clear,
+            history::entry_get,
+            history::entry_highlight,
+            history::entry_delete,
+            history::entry_pin,
+            history::entry_set_tags,
+            history::entry_copy,
+            history::entry_paste,
+            history::entry_transformed,
+            history::entry_ocr,
+            history::entry_qr_texts,
+            history::entry_drag,
+            history::steps_try,
+            history::text_copy,
+            history::windows_list,
+            history::tags_list,
+            history::tag_rename,
+            history::tag_delete,
+            history::incognito_set,
+            history::batch_toggle,
+            history::batch_state,
+            history::journal_list,
+            history::journal_clear,
+            library::snippets_list,
+            library::snippet_save,
+            library::snippet_delete,
+            library::snippet_variables,
+            library::snippet_render,
+            library::snippet_copy,
+            library::snippet_paste,
+            library::scripts_list,
+            library::script_save,
+            library::script_delete,
+            library::script_try,
+            library::actions_list,
+            library::action_save,
+            library::action_delete,
+            files::history_export,
+            files::history_import,
+            files::snippets_export,
+            files::snippets_import,
         ])
         .build(tauri::generate_context!());
     match built {

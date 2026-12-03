@@ -3,11 +3,28 @@
     "cancel": "Cancel",
     "close": "Close",
     "ok": "OK",
-    "openFolder": "Open folder"
+    "openFolder": "Open folder",
+    "copy": "Copy",
+    "save": "Save",
+    "saved": "Saved",
+    "delete": "Delete",
+    "remove": "Remove",
+    "add": "Add",
+    "name": "Name",
+    "seconds": "s",
+    "days": "days",
+    "kb": "KB",
+    "mb": "MB"
   },
   "nav": {
     "settings": "Settings",
-    "about": "About"
+    "about": "About",
+    "history": "History",
+    "privacy": "Privacy",
+    "snippets": "Snippets",
+    "actions": "Actions",
+    "tags": "Tags",
+    "journal": "Journal"
   },
   "update": {
     "state": {
@@ -34,7 +51,8 @@
     "noNews": "The change log is empty",
     "licenses": "Licenses",
     "libraries": "Libraries inside the application: {count}",
-    "filter": "Filter"
+    "filter": "Filter",
+    "guide": "Guide"
   },
   "settings": {
     "interface": "Interface",
@@ -73,7 +91,33 @@
     "data": "Data",
     "dataFolder": "Data folder",
     "portable": "Portable version",
-    "logs": "Log files"
+    "logs": "Log files",
+    "history": "History",
+    "keep": "Keep",
+    "keepHint": "Older and extra entries are removed by themselves. Pinned entries are never removed.",
+    "maxAge": "No longer than",
+    "maxEntries": "No more entries than",
+    "blobsMax": "Space for pictures",
+    "blobsMaxHint": "When the pictures take more, the oldest ones are removed.",
+    "maxText": "Largest text",
+    "maxSizeHint": "A larger copy is not kept in the history.",
+    "maxImage": "Largest picture",
+    "pasting": "Pasting",
+    "batchSeparator": "Between gathered copies",
+    "batchSeparatorHint": "What is put between the texts gathered into one entry.",
+    "separator": {
+      "line": "New line",
+      "blankLine": "Blank line",
+      "space": "Space",
+      "comma": "Comma",
+      "tab": "Tab",
+      "nothing": "Nothing"
+    },
+    "ocrLanguage": "Language of text on pictures",
+    "ocrLanguageAuto": "Chosen by the system",
+    "ocrLanguageHint": "Used when text is read from a picture.",
+    "transfer": "History in a file",
+    "transferHint": "Export writes the entries into a file; import adds entries from a file and skips the ones already kept. Secrets are not exported."
   },
   "errors": {
     "unknown": "Error: {message}",
@@ -83,13 +127,54 @@
     "badFile": "The file is damaged or has an unknown structure",
     "io": "Could not read or write the file",
     "newerFile": "The file was made by a newer version of ClipIt",
-    "notFound": "The file or folder was not found",
-    "updatePortable": "The portable version is updated by hand"
+    "notFound": "The file, folder or entry was not found",
+    "updatePortable": "The portable version is updated by hand",
+    "db": "History database error",
+    "badImage": "The image could not be read",
+    "pasteFailed": "Could not paste into the active window. The entry is on the clipboard — paste it by hand.",
+    "clipboardBusy": "The clipboard is in use by another program. Try again.",
+    "clipboardUnsupported": "ClipIt cannot work with the clipboard on this system yet",
+    "pasteUnsupported": "ClipIt cannot paste into other windows on this system yet",
+    "badBase64": "The text is not valid Base64",
+    "badJson": "The text is not valid JSON",
+    "badRegex": "The regular expression is not valid",
+    "dragFailed": "Could not start dragging",
+    "dragUnsupported": "Dragging out is not available on this system",
+    "emptyName": "Enter a name",
+    "fileFailed": "Could not read or write the file",
+    "hotkeyDuplicate": "Two actions have the same shortcut",
+    "hotkeyTaken": "The shortcut {keys} is taken by another program",
+    "hotkeyMalformed": "{keys} is not a shortcut",
+    "hotkeyNeedsModifier": "The shortcut {keys} needs Ctrl, Alt or the system key",
+    "noSteps": "The action has no steps",
+    "notText": "The entry has no text",
+    "ocrFailed": "Could not read the text on the picture",
+    "ocrUnavailable": "The system has no language installed for reading text on pictures",
+    "ocrUnsupported": "Reading text on pictures is not available on this system",
+    "osSearchFailed": "Could not update the search of the system",
+    "pasteNotAllowed": "ClipIt is not allowed to paste into other programs. The entry is on the clipboard — paste it by hand.",
+    "qrEmpty": "No QR code was found on the picture",
+    "qrFailed": "Could not make a QR code",
+    "qrTooLong": "The text is too long for a QR code",
+    "scriptError": "Script error",
+    "scriptInUse": "The script is used by the action “{name}”",
+    "scriptMemory": "The script used too much memory and was stopped",
+    "scriptMissing": "The action uses a script that no longer exists",
+    "scriptNoResult": "The script returned no text",
+    "scriptTimeout": "The script ran too long and was stopped",
+    "secretHidden": "The entry is a secret: reveal it first",
+    "secretsWillBeRemoved": "Kept secrets will be removed: {count}",
+    "tooLarge": "Too large: the limit is {max} KB",
+    "tooManySteps": "Too many steps: {max} at most"
   },
   "native": {
     "tray": {
       "open": "Open ClipIt",
-      "quit": "Quit"
+      "quit": "Quit",
+      "image": "Picture, {size}",
+      "empty": "The history is empty",
+      "pause": "Pause recording",
+      "clear": "Clear the clipboard"
     },
     "menu": {
       "about": "About ClipIt",
@@ -115,7 +200,341 @@
       "updateAvailableText": "Version {version} is out. Download it from the ClipIt releases page.",
       "updateAskText": "Version {version} is out. Open ClipIt to install it.",
       "updateInstalling": "ClipIt is updating",
-      "updateInstallingText": "Version {version} is being installed."
+      "updateInstallingText": "Version {version} is being installed.",
+      "hotkeyTaken": "Shortcuts taken by other programs: {keys}",
+      "copyOnly": "The entry is on the clipboard. ClipIt may not paste yet — paste it by hand.",
+      "noEntry": "There is no entry number {slot}",
+      "nothingToPaste": "The history has no text to paste",
+      "clipboardCleared": "The clipboard is cleared",
+      "incognitoOn": "Recording is paused",
+      "incognitoOff": "Recording is on again",
+      "batchStarted": "Gathering copies: copy the pieces, then press the shortcut again",
+      "batchJoined": "Gathered into one entry: {count}",
+      "batchEmpty": "Nothing was copied: gathering is off"
+    },
+    "dialog": {
+      "exportHistory": "Export the history",
+      "importHistory": "Import a history",
+      "exportSnippets": "Export the snippets",
+      "importSnippets": "Import snippets"
+    }
+  },
+  "history": {
+    "search": "Search history",
+    "empty": "History is empty",
+    "copied": "Copied to clipboard",
+    "clearClipboard": "Clear clipboard",
+    "clearHistory": "Clear history",
+    "clipboardCleared": "Clipboard cleared",
+    "cleared": "Removed {count} entries",
+    "pin": "Pin",
+    "unpin": "Unpin",
+    "delete": "Delete",
+    "reveal": "Reveal",
+    "hide": "Hide",
+    "kind": {
+      "text": "Text",
+      "link": "Link",
+      "code": "Code",
+      "image": "Image",
+      "html": "Rich text",
+      "rtf": "RTF text",
+      "files": "Files",
+      "color": "Color",
+      "email": "Email",
+      "path": "Path"
+    },
+    "title": "History · {count}",
+    "clearHistoryText": "Every entry that is not pinned will be removed. This cannot be undone.",
+    "copiedAt": "Copied {when}",
+    "usedAt": "used {when}",
+    "usedTimes": "used: {count}",
+    "copyAs": "Copy as",
+    "transform": "Transform",
+    "deletePinned": "The entry is pinned. Delete it anyway?",
+    "gone": "The entry is no longer in the history",
+    "noWindows": "No windows to paste into",
+    "ocr": "Read the text on the picture",
+    "pasteInto": "Paste into windows…",
+    "pasteIntoPlain": "Paste into windows as plain text…",
+    "pastedInto": "Pasted into windows: {count}",
+    "period": "Period",
+    "periods": {
+      "any": "Any time",
+      "today": "Today",
+      "week": "7 days",
+      "month": "30 days"
+    },
+    "pinnedOnly": "Pinned only",
+    "qr": "QR code",
+    "qrRead": "Read the QR code",
+    "secretHidden": "A secret. It is shown only when you ask.",
+    "sort": "Order",
+    "sortBy": {
+      "recent": "Recent first",
+      "frequent": "Most used first",
+      "largest": "Largest first"
+    }
+  },
+  "overlay": {
+    "search": "Search…",
+    "empty": "Nothing here yet",
+    "emptyHint": "Copy something and it will appear here.",
+    "nothingFound": "Nothing found",
+    "paste": "Paste",
+    "copy": "Copy without pasting",
+    "secret": "Secret",
+    "openMain": "Open ClipIt",
+    "incognitoOn": "Recording is paused: what you copy is not added to the history.",
+    "hintMove": "select",
+    "hintPaste": "paste",
+    "hintQuick": "by number",
+    "hintClose": "close",
+    "allowPaste": "Allow",
+    "copyOnly": "The entry is on the clipboard — paste it by hand.",
+    "hintBack": "back",
+    "hintMore": "more",
+    "hintTab": "snippets",
+    "more": "More",
+    "noPastePermission": "ClipIt may not paste into other programs yet.",
+    "pasteWith": "Paste with “{name}”",
+    "searchSnippets": "Search snippets…",
+    "showInMain": "Show in ClipIt",
+    "snippetsHint": "Snippets are made in the main window."
+  },
+  "welcome": {
+    "title": "Welcome to ClipIt",
+    "text": "Choose a shortcut that opens the quick paste overlay. You can change it later in Settings.",
+    "continue": "Continue",
+    "noHotkey": "Without a shortcut",
+    "own": "Your own",
+    "ownHint": "Click the field and press the keys.",
+    "pastePlainWarning": "Many programs paste without formatting with this shortcut. While ClipIt holds it, they will not get it."
+  },
+  "privacy": {
+    "capture": "Capture",
+    "incognito": "Pause capturing (incognito)",
+    "secrets": "Secrets",
+    "secretPolicy": "Detected secrets",
+    "secretNever": "Do not keep",
+    "secretMemory": "Keep in memory",
+    "secretKeep": "Store under a mask",
+    "secretTtl": "Seconds in memory",
+    "secretKeepWarn": "Secrets are written to disk and shown under a mask until you reveal them.",
+    "blacklist": "Blocked processes",
+    "addProcess": "Process name",
+    "blacklistHint": "What is copied in these programs is never recorded.",
+    "clearWindowsHistory": "Clear the Windows clipboard history as well",
+    "clearWindowsHistoryHint": "“Clear clipboard” also empties the history that Win+V shows.",
+    "incognitoHint": "While it is on, nothing that is copied gets into the history.",
+    "incognitoOn": "Recording is paused",
+    "osSearch": "Show entries in the search of the system",
+    "osSearchAllow": "Allow",
+    "osSearchAsk": "Windows Search will keep its own copy of the first characters of every entry that is not a secret. Turn it on?",
+    "osSearchAskMac": "Spotlight will keep its own copy of the first characters of every entry that is not a secret. Turn it on?",
+    "osSearchHint": "Entries can be found from the Start menu. Secrets are never handed over.",
+    "osSearchHintMac": "Entries can be found in Spotlight. Secrets are never handed over.",
+    "outside": "Outside ClipIt",
+    "passport": "Treat passport numbers as secrets",
+    "passportHint": "Ten digits in a row are often not a passport, so this is off by default.",
+    "removeSecretsConfirm": "Remove and save",
+    "removeSecretsText": "The history keeps secrets that the new settings do not allow: {count}. They will be removed for good.",
+    "removeSecretsTitle": "Remove the kept secrets?",
+    "screenProtection": "Hide the windows of ClipIt from screenshots and screen sharing",
+    "screenProtectionHint": "Other programs see an empty window instead of the history.",
+    "secretMemoryHint": "A secret stays in memory for the time below and is never written to disk.",
+    "secretNeverHint": "A secret that is copied leaves no trace in ClipIt.",
+    "weakSecrets": "Keep what only looks like a password",
+    "weakSecretsHint": "Such copies are kept under a mask. Off: they are not kept at all."
+  },
+  "snippets": {
+    "new": "New snippet",
+    "body": "Body",
+    "empty": "No snippets yet",
+    "delete": "Delete",
+    "asks": "Asks for",
+    "deleteText": "Delete the snippet “{name}”?",
+    "emptyHint": "Keep here the texts you type again and again: an address, a signature, a reply.",
+    "preview": "Becomes",
+    "search": "Search snippets",
+    "syntax": "Variables: {date}, {time}, {datetime}, {clipboard}, {uuid}, {cursor}; any other {name} or {name=default} is asked for before pasting."
+  },
+  "guide": {
+    "overlay": {
+      "title": "Quick paste",
+      "text": "Press {keys} in any program: the overlay opens over it with the latest entries. Type to search, choose with the arrows and press Enter — the entry is pasted where you were typing.\nShift+Enter pastes as plain text, {mod}+Enter only copies, {mod}+1…9 pastes by number, {mod}+K shows everything that can be done with the entry, Tab switches to snippets."
+    },
+    "search": {
+      "title": "Search",
+      "text": "By words: whole words and their beginnings, the fastest. Fuzzy: the letters in order but not side by side, e.g. “gthb” finds “github”. Regular expression: for exact patterns.\nIn the main window the search is narrowed by kind, date, tag and pin, and the list can be ordered by date, by use or by size."
+    },
+    "snippets": {
+      "title": "Snippets",
+      "text": "A snippet is a text kept to be pasted again. Variables in braces are filled in on the way: {date}, {time} and {datetime} — the moment of pasting (a format may follow a colon: {date:%d.%m.%Y}), {clipboard} — the text on the clipboard, {uuid} — a new identifier, {cursor} — where the cursor is left. Any other name, e.g. {name} or {city=Riga}, is asked for before pasting. Double braces {{name}} write the braces as they are."
+    },
+    "actions": {
+      "title": "Actions and scripts",
+      "text": "An action is a chain of steps applied to a text before it is pasted: change the case, trim spaces, encode, format JSON, replace by a regular expression or run your own script.\nA script is written in Lua: it gets the text in the variable text and returns the new one. It has no access to files, the network or the system."
+    },
+    "batch": {
+      "title": "Gathering copies",
+      "text": "Turn gathering on, copy several pieces one after another, then turn it off: they become one entry, joined by the separator from the settings."
+    },
+    "privacy": {
+      "title": "Secrets and privacy",
+      "text": "ClipIt recognises passwords, tokens and card numbers and, depending on the settings, does not keep them, keeps them in memory for a short time or stores them under a mask. What password managers mark as hidden is never recorded. Incognito pauses recording altogether, and programs on the block list are never recorded."
+    },
+    "cli": {
+      "title": "Command line",
+      "text": "The history is available to scripts through the clipit-cli program that comes with ClipIt: list, search, get, copy, add, export, import and others. Run “clipit-cli help” for the full list; --json prints the result for other programs."
+    }
+  },
+  "hotkeys": {
+    "title": "Shortcuts",
+    "press": "Press a shortcut…",
+    "none": "None",
+    "hint": "Click a field and press the keys. Backspace removes the shortcut.",
+    "someTaken": "Some are taken",
+    "quickOff": "Off",
+    "quickHint": "Pastes the entry with this number without opening the overlay.",
+    "quickTaken": "Taken by another program: {keys}",
+    "usedBy": "ClipIt already uses it: {name}",
+    "state": {
+      "free": "Free",
+      "taken": "Taken by another program"
+    },
+    "name": {
+      "hotkeyOverlay": "Open the overlay",
+      "hotkeyOpenMain": "Open the main window",
+      "hotkeyPastePlain": "Paste the latest as plain text",
+      "hotkeyClearClipboard": "Clear the clipboard",
+      "hotkeyIncognito": "Incognito on and off",
+      "hotkeyBatch": "Gather copies",
+      "quickPasteModifiers": "Paste by number"
+    }
+  },
+  "search": {
+    "mode": {
+      "words": "Words",
+      "fuzzy": "Fuzzy",
+      "regex": "Regex"
+    }
+  },
+  "secret": {
+    "none": "Secret",
+    "password": "Password",
+    "token": "Access token",
+    "creditCard": "Card number",
+    "inn": "Taxpayer number",
+    "snils": "Insurance number",
+    "passport": "Passport number"
+  },
+  "paste": {
+    "plain": "Plain text",
+    "markdown": "Markdown",
+    "html": "HTML source"
+  },
+  "transform": {
+    "upper": "UPPER CASE",
+    "lower": "lower case",
+    "title": "Title Case",
+    "sentence": "Sentence case",
+    "camel": "camelCase",
+    "snake": "snake_case",
+    "kebab": "kebab-case",
+    "trim": "Trim spaces at the ends",
+    "trimLines": "Trim every line",
+    "collapseSpace": "Collapse repeated spaces",
+    "base64Encode": "Encode Base64",
+    "base64Decode": "Decode Base64",
+    "urlEncode": "Encode for a URL",
+    "urlDecode": "Decode from a URL",
+    "jsonPretty": "Format JSON",
+    "jsonCompact": "Compact JSON",
+    "regexReplace": "Replace by a regular expression"
+  },
+  "batch": {
+    "active": "Gathering copies: {count}. Turn it off to join them into one entry.",
+    "empty": "Nothing was copied",
+    "finish": "Finish gathering",
+    "joined": "Gathered into one entry: {count}",
+    "start": "Gather several copies into one entry"
+  },
+  "actions": {
+    "addStep": "Add a step",
+    "delete": "Delete the action",
+    "deleteText": "Delete the action “{name}”?",
+    "empty": "No actions yet",
+    "emptyHint": "An action changes a text on the way: an entry can be pasted through it from the overlay.",
+    "moveDown": "Move down",
+    "moveUp": "Move up",
+    "new": "New action",
+    "pattern": "Regular expression",
+    "replacement": "Replacement",
+    "result": "Result",
+    "sample": "Try on a text",
+    "scriptStep": "Script: {name}",
+    "stepCount": "Steps: {count}",
+    "steps": "Steps"
+  },
+  "scripts": {
+    "delete": "Delete the script",
+    "deleteText": "Delete the script “{name}”?",
+    "empty": "No scripts yet",
+    "emptyHint": "A script is your own transformation in Lua that can be a step of an action.",
+    "hint": "Lua 5.4. The text is in the variable text; return the new text. Strings, tables, math and utf8 are available; no files, no network; 0.5 s and 16 MB at most.",
+    "new": "New script",
+    "source": "Code",
+    "title": "Scripts"
+  },
+  "tags": {
+    "add": "Add a tag",
+    "delete": "Delete the tag",
+    "deleteText": "Delete the tag “{name}”? Entries with it stay: {count}.",
+    "empty": "No tags yet",
+    "emptyHint": "Tags are given to entries in the history, to find them later.",
+    "entries": "Entries: {count}",
+    "hint": "A name is changed right in its field. A tag that is deleted is taken off its entries; the entries stay.",
+    "ofEntry": "Tags",
+    "typeHint": "Separated by commas."
+  },
+  "journal": {
+    "about": "Entry",
+    "app": "Program",
+    "clear": "Clear the journal",
+    "clearText": "Every line of the journal will be removed. The history itself stays.",
+    "cleared": "Lines removed: {count}",
+    "empty": "The journal is empty",
+    "entries": "Entries: {count}",
+    "hint": "The journal tells what was copied, pasted and removed, and when. The text of a secret never gets into it.",
+    "keep": "Keep the journal of actions",
+    "more": "Show earlier",
+    "off": "The journal is off",
+    "offHint": "Turn it on to see what happened to the history and when.",
+    "size": "Size",
+    "what": "Action",
+    "when": "When",
+    "kind": {
+      "copied": "Copied",
+      "pasted": "Pasted",
+      "deleted": "Deleted",
+      "historyCleared": "History cleared",
+      "clipboardCleared": "Clipboard cleared",
+      "exported": "Exported",
+      "imported": "Imported",
+      "incognitoOn": "Recording paused",
+      "incognitoOff": "Recording resumed"
+    }
+  },
+  "transfer": {
+    "export": "Export",
+    "exported": "Exported: {count}",
+    "import": "Import",
+    "imported": "Added: {added}, skipped: {skipped}",
+    "format": {
+      "json": "JSON — everything, can be imported back",
+      "csv": "CSV — a table",
+      "txt": "TXT — texts only"
     }
   }
 }

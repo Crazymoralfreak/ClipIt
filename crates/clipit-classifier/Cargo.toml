@@ -1,0 +1,19 @@
+[package]
+name = "clipit-classifier"
+description = "ClipIt classifier: content kind and secret detection"
+version.workspace = true
+authors.workspace = true
+license.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+clipit-core.workspace = true
+regex.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

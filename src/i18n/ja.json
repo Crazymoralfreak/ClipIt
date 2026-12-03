@@ -3,11 +3,28 @@
     "cancel": "キャンセル",
     "close": "閉じる",
     "ok": "OK",
-    "openFolder": "フォルダーを開く"
+    "openFolder": "フォルダーを開く",
+    "copy": "コピー",
+    "save": "保存",
+    "saved": "保存しました",
+    "delete": "削除",
+    "remove": "外す",
+    "add": "追加",
+    "name": "名前",
+    "seconds": "秒",
+    "days": "日",
+    "kb": "KB",
+    "mb": "MB"
   },
   "nav": {
     "settings": "設定",
-    "about": "このアプリについて"
+    "about": "このアプリについて",
+    "history": "履歴",
+    "privacy": "プライバシー",
+    "snippets": "テンプレート",
+    "actions": "アクション",
+    "tags": "タグ",
+    "journal": "ログ"
   },
   "update": {
     "state": {
@@ -34,7 +51,8 @@
     "noNews": "変更履歴は空です",
     "licenses": "ライセンス",
     "libraries": "アプリに含まれるライブラリ: {count}",
-    "filter": "フィルター"
+    "filter": "フィルター",
+    "guide": "ヘルプ"
   },
   "settings": {
     "interface": "インターフェイス",
@@ -73,7 +91,33 @@
     "data": "データ",
     "dataFolder": "データフォルダー",
     "portable": "ポータブル版",
-    "logs": "ログファイル"
+    "logs": "ログファイル",
+    "history": "履歴",
+    "keep": "保持",
+    "keepHint": "古い項目と上限を超えた項目は自動的に削除されます。ピン留めした項目は決して削除されません。",
+    "maxAge": "保持する期間",
+    "maxEntries": "項目数の上限",
+    "blobsMax": "画像用の容量",
+    "blobsMaxHint": "画像がこれを超えると、古いものから削除されます。",
+    "maxText": "最大のテキスト",
+    "maxSizeHint": "これより大きいコピーは履歴に入りません。",
+    "maxImage": "最大の画像",
+    "pasting": "貼り付け",
+    "batchSeparator": "まとめたコピーの間",
+    "batchSeparatorHint": "1 つの項目にまとめたテキストの間に入れるもの。",
+    "separator": {
+      "line": "改行",
+      "blankLine": "空行",
+      "space": "スペース",
+      "comma": "カンマ",
+      "tab": "タブ",
+      "nothing": "なし"
+    },
+    "ocrLanguage": "画像内のテキストの言語",
+    "ocrLanguageAuto": "システムが選択",
+    "ocrLanguageHint": "画像内のテキストを認識するときに使われます。",
+    "transfer": "ファイルへの履歴",
+    "transferHint": "エクスポートは項目をファイルに書き出します。インポートはファイルの項目を追加し、すでにあるものは飛ばします。機密情報はエクスポートされません。"
   },
   "errors": {
     "unknown": "エラー: {message}",
@@ -83,13 +127,54 @@
     "badFile": "ファイルが壊れているか、不明な構造です",
     "io": "ファイルを読み書きできませんでした",
     "newerFile": "このファイルは新しいバージョンの ClipIt で作成されています",
-    "notFound": "ファイルまたはフォルダーが見つかりません",
-    "updatePortable": "ポータブル版は手動で更新します"
+    "notFound": "ファイル、フォルダー、または項目が見つかりません",
+    "updatePortable": "ポータブル版は手動で更新します",
+    "db": "履歴データベースのエラー",
+    "badImage": "画像を読み込めませんでした",
+    "pasteFailed": "アクティブなウィンドウに貼り付けられませんでした。項目はクリップボードにあります。手動で貼り付けてください。",
+    "clipboardBusy": "クリップボードは別のプログラムが使用中です。もう一度お試しください。",
+    "clipboardUnsupported": "このシステムでは ClipIt はまだクリップボードを扱えません",
+    "pasteUnsupported": "このシステムでは ClipIt はまだ他のウィンドウに貼り付けられません",
+    "badBase64": "テキストは有効な Base64 ではありません",
+    "badJson": "テキストは有効な JSON ではありません",
+    "badRegex": "正規表現に誤りがあります",
+    "dragFailed": "ドラッグを開始できませんでした",
+    "dragUnsupported": "このシステムでは外へのドラッグを利用できません",
+    "emptyName": "名前を入力してください",
+    "fileFailed": "ファイルを読み書きできませんでした",
+    "hotkeyDuplicate": "2 つの操作に同じショートカットが割り当てられています",
+    "hotkeyTaken": "ショートカット {keys} は他のプログラムが使用中です",
+    "hotkeyMalformed": "{keys} はショートカットではありません",
+    "hotkeyNeedsModifier": "ショートカット {keys} には Ctrl、Alt、またはシステムキーが必要です",
+    "noSteps": "アクションに手順がありません",
+    "notText": "項目にテキストがありません",
+    "ocrFailed": "画像内のテキストを認識できませんでした",
+    "ocrUnavailable": "画像内のテキストを認識するための言語がシステムにインストールされていません",
+    "ocrUnsupported": "このシステムでは画像内のテキストの認識を利用できません",
+    "osSearchFailed": "システムの検索を更新できませんでした",
+    "pasteNotAllowed": "ClipIt は他のプログラムへの貼り付けを許可されていません。項目はクリップボードにあります。手動で貼り付けてください。",
+    "qrEmpty": "画像に QR コードが見つかりません",
+    "qrFailed": "QR コードを作成できませんでした",
+    "qrTooLong": "テキストが長すぎて QR コードにできません",
+    "scriptError": "スクリプトのエラー",
+    "scriptInUse": "スクリプトはアクション「{name}」で使われています",
+    "scriptMemory": "スクリプトがメモリを使いすぎたため停止されました",
+    "scriptMissing": "アクションが、すでに存在しないスクリプトを使っています",
+    "scriptNoResult": "スクリプトがテキストを返しませんでした",
+    "scriptTimeout": "スクリプトの実行が長すぎたため停止されました",
+    "secretHidden": "項目は機密情報です。先に表示してください",
+    "secretsWillBeRemoved": "保存済みの機密情報が削除されます：{count}",
+    "tooLarge": "大きすぎます。上限は {max} KB です",
+    "tooManySteps": "手順が多すぎます。最大 {max} 個です"
   },
   "native": {
     "tray": {
       "open": "ClipIt を開く",
-      "quit": "終了"
+      "quit": "終了",
+      "image": "画像、{size}",
+      "empty": "履歴は空です",
+      "pause": "記録を一時停止",
+      "clear": "クリップボードを消去"
     },
     "menu": {
       "about": "ClipIt について",
@@ -115,7 +200,341 @@
       "updateAvailableText": "バージョン {version} が公開されました。ClipIt のリリースページからダウンロードしてください。",
       "updateAskText": "バージョン {version} が公開されました。ClipIt を開いてインストールしてください。",
       "updateInstalling": "ClipIt を更新しています",
-      "updateInstallingText": "バージョン {version} をインストールしています。"
+      "updateInstallingText": "バージョン {version} をインストールしています。",
+      "hotkeyTaken": "ショートカットは他のプログラムが使用中です：{keys}",
+      "copyOnly": "項目はクリップボードにあります。ClipIt はまだ貼り付けできません。手動で貼り付けてください。",
+      "noEntry": "番号 {slot} の項目はありません",
+      "nothingToPaste": "履歴に貼り付けるテキストがありません",
+      "clipboardCleared": "クリップボードを消去しました",
+      "incognitoOn": "記録を一時停止しました",
+      "incognitoOff": "記録を再開しました",
+      "batchStarted": "コピーをまとめます。断片をコピーしてから、もう一度ショートカットを押してください",
+      "batchJoined": "1 つの項目にまとめました：{count}",
+      "batchEmpty": "何もコピーされませんでした。まとめはオフです"
+    },
+    "dialog": {
+      "exportHistory": "履歴をエクスポート",
+      "importHistory": "履歴をインポート",
+      "exportSnippets": "テンプレートをエクスポート",
+      "importSnippets": "テンプレートをインポート"
+    }
+  },
+  "history": {
+    "search": "履歴を検索",
+    "empty": "履歴は空です",
+    "copied": "クリップボードにコピーしました",
+    "clearClipboard": "クリップボードを消去",
+    "clearHistory": "履歴を消去",
+    "clipboardCleared": "クリップボードを消去しました",
+    "cleared": "削除した項目：{count}",
+    "pin": "ピン留め",
+    "unpin": "ピン留めを外す",
+    "delete": "削除",
+    "reveal": "表示",
+    "hide": "隠す",
+    "kind": {
+      "text": "テキスト",
+      "link": "リンク",
+      "code": "コード",
+      "image": "画像",
+      "html": "書式付きテキスト",
+      "rtf": "RTF テキスト",
+      "files": "ファイル",
+      "color": "色",
+      "email": "メール",
+      "path": "パス"
+    },
+    "title": "履歴 · {count}",
+    "clearHistoryText": "ピン留めされていない項目がすべて削除されます。この操作は取り消せません。",
+    "copiedAt": "コピー：{when}",
+    "usedAt": "使用：{when}",
+    "usedTimes": "使用回数：{count}",
+    "copyAs": "形式を選んでコピー",
+    "transform": "変換",
+    "deletePinned": "項目はピン留めされています。それでも削除しますか？",
+    "gone": "この項目はもう履歴にありません",
+    "noWindows": "貼り付けられるウィンドウがありません",
+    "ocr": "画像内のテキストを認識",
+    "pasteInto": "ウィンドウに貼り付け…",
+    "pasteIntoPlain": "プレーンテキストとしてウィンドウに貼り付け…",
+    "pastedInto": "貼り付けたウィンドウ：{count}",
+    "period": "期間",
+    "periods": {
+      "any": "全期間",
+      "today": "今日",
+      "week": "7 日間",
+      "month": "30 日間"
+    },
+    "pinnedOnly": "ピン留めのみ",
+    "qr": "QR コード",
+    "qrRead": "QR コードを読み取る",
+    "secretHidden": "機密情報です。求めたときだけ表示されます。",
+    "sort": "並び順",
+    "sortBy": {
+      "recent": "新しい順",
+      "frequent": "よく使う順",
+      "largest": "大きい順"
+    }
+  },
+  "overlay": {
+    "search": "検索…",
+    "empty": "まだ何もありません",
+    "emptyHint": "何かをコピーすると、ここに表示されます。",
+    "nothingFound": "見つかりませんでした",
+    "paste": "貼り付け",
+    "copy": "貼り付けずにコピー",
+    "secret": "機密",
+    "openMain": "ClipIt を開く",
+    "incognitoOn": "記録を一時停止中：コピーした内容は履歴に追加されません。",
+    "hintMove": "選択",
+    "hintPaste": "貼り付け",
+    "hintQuick": "番号で",
+    "hintClose": "閉じる",
+    "allowPaste": "許可",
+    "copyOnly": "項目はクリップボードにあります。手動で貼り付けてください。",
+    "hintBack": "戻る",
+    "hintMore": "その他",
+    "hintTab": "テンプレート",
+    "more": "その他",
+    "noPastePermission": "ClipIt はまだ他のプログラムに貼り付けできません。",
+    "pasteWith": "「{name}」を通して貼り付け",
+    "searchSnippets": "テンプレートを検索…",
+    "showInMain": "ClipIt で表示",
+    "snippetsHint": "テンプレートはメインウィンドウで作成します。"
+  },
+  "welcome": {
+    "title": "ClipIt へようこそ",
+    "text": "クイック貼り付けのオーバーレイを開くショートカットを選んでください。後から設定で変更できます。",
+    "continue": "続ける",
+    "noHotkey": "ショートカットなし",
+    "own": "自分で指定",
+    "ownHint": "欄をクリックしてキーを押します。",
+    "pastePlainWarning": "多くのプログラムはこのショートカットで書式なしのテキストを貼り付けます。ClipIt が使っている間は、それらに届きません。"
+  },
+  "privacy": {
+    "capture": "記録",
+    "incognito": "記録しない（シークレット）",
+    "secrets": "機密情報",
+    "secretPolicy": "検出された機密情報",
+    "secretNever": "保存しない",
+    "secretMemory": "メモリに保持",
+    "secretKeep": "マスクをかけて保存",
+    "secretTtl": "メモリに保持する秒数",
+    "secretKeepWarn": "機密情報はディスクに書き込まれ、表示するまでマスクがかかった状態になります。",
+    "blacklist": "ブロックするプログラム",
+    "addProcess": "プロセス名",
+    "blacklistHint": "これらのプログラムでコピーしたものは決して記録されません。",
+    "clearWindowsHistory": "Windows のクリップボード履歴も消去する",
+    "clearWindowsHistoryHint": "「クリップボードを消去」は Win+V で表示される履歴も空にします。",
+    "incognitoHint": "オンの間は、コピーしたものが履歴に入りません。",
+    "incognitoOn": "記録を一時停止中です",
+    "osSearch": "システムの検索に項目を表示する",
+    "osSearchAllow": "許可",
+    "osSearchAsk": "Windows 検索は、機密情報ではない各項目の先頭の文字を独自に保持します。オンにしますか？",
+    "osSearchAskMac": "Spotlight は、機密情報ではない各項目の先頭の文字を独自に保持します。オンにしますか？",
+    "osSearchHint": "スタートメニューから項目を探せるようになります。機密情報は決して渡されません。",
+    "osSearchHintMac": "Spotlight で項目を探せるようになります。機密情報は決して渡されません。",
+    "outside": "ClipIt の外",
+    "passport": "パスポート番号を機密情報として扱う",
+    "passportHint": "10 桁の数字はパスポートでないことが多いため、既定ではオフです。",
+    "removeSecretsConfirm": "削除して保存",
+    "removeSecretsText": "新しい設定では許可されない機密情報が履歴にあります：{count}。完全に削除されます。",
+    "removeSecretsTitle": "保存済みの機密情報を削除しますか？",
+    "screenProtection": "ClipIt のウィンドウをスクリーンショットと画面共有から隠す",
+    "screenProtectionHint": "他のプログラムには履歴の代わりに空のウィンドウが見えます。",
+    "secretMemoryHint": "機密情報は下で指定した時間だけメモリに残り、ディスクには書き込まれません。",
+    "secretNeverHint": "コピーした機密情報は ClipIt に痕跡を残しません。",
+    "weakSecrets": "パスワードに似ているだけのものも保存する",
+    "weakSecretsHint": "そのようなコピーはマスクをかけて保存されます。オフの場合は一切保存されません。"
+  },
+  "snippets": {
+    "new": "新しいテンプレート",
+    "body": "テキスト",
+    "empty": "テンプレートはまだありません",
+    "delete": "削除",
+    "asks": "入力を求める項目",
+    "deleteText": "テンプレート「{name}」を削除しますか？",
+    "emptyHint": "何度も入力するテキストをここに保存しましょう。住所、署名、返信など。",
+    "preview": "結果",
+    "search": "テンプレートを検索",
+    "syntax": "変数：{date}、{time}、{datetime}、{clipboard}、{uuid}、{cursor}。それ以外の {name} や {name=既定値} は貼り付ける前に入力を求められます。"
+  },
+  "guide": {
+    "overlay": {
+      "title": "クイック貼り付け",
+      "text": "どのプログラムでも {keys} を押すと、最近の項目を並べたオーバーレイがその上に開きます。文字を入力して検索し、矢印キーで選んで Enter を押すと、入力していた場所に貼り付けられます。\nShift+Enter はプレーンテキストとして貼り付け、{mod}+Enter はコピーのみ、{mod}+1…9 は番号で貼り付け、{mod}+K は項目に対してできる操作をすべて表示し、Tab はテンプレートに切り替えます。"
+    },
+    "search": {
+      "title": "検索",
+      "text": "単語：単語全体と単語の先頭に一致し、最も高速です。あいまい：文字が順番どおりに並んでいれば隣り合っていなくても一致し、「gthb」で「github」が見つかります。正規表現：厳密なパターン向けです。\nメインウィンドウでは種類、日付、タグ、ピン留めで検索を絞り込み、一覧を日付、使用頻度、サイズの順に並べ替えられます。"
+    },
+    "snippets": {
+      "title": "テンプレート",
+      "text": "テンプレートは、繰り返し貼り付けるために保存しておくテキストです。波かっこ内の変数は貼り付け時に埋められます。{date}、{time}、{datetime} は貼り付けた時点（コロンの後に書式を指定できます：{date:%d.%m.%Y}）、{clipboard} はクリップボードのテキスト、{uuid} は新しい識別子、{cursor} はカーソルが残る位置です。{name} や {city=リガ} のようなそれ以外の名前は、貼り付ける前に入力を求められます。二重の波かっこ {{name}} は波かっこをそのまま書き出します。"
+    },
+    "actions": {
+      "title": "アクションとスクリプト",
+      "text": "アクションは、貼り付ける前にテキストへ順に適用される手順の並びです。大文字と小文字の変換、空白の削除、エンコード、JSON の整形、正規表現による置換、自作スクリプトの実行ができます。\nスクリプトは Lua で書きます。変数 text でテキストを受け取り、新しいテキストを返します。ファイル、ネットワーク、システムにはアクセスできません。"
+    },
+    "batch": {
+      "title": "コピーをまとめる",
+      "text": "まとめをオンにして、いくつかの断片を続けてコピーし、オフにします。それらは設定の区切りでつながれた 1 つの項目になります。"
+    },
+    "privacy": {
+      "title": "機密情報とプライバシー",
+      "text": "ClipIt はパスワード、トークン、カード番号を見分け、設定に応じて保存しない、短時間だけメモリに保持する、マスクをかけて保存する、のいずれかを行います。パスワードマネージャーが非表示と印を付けたものは決して記録されません。シークレットモードは記録を完全に一時停止し、ブロックリストのプログラムは一切記録されません。"
+    },
+    "cli": {
+      "title": "コマンドライン",
+      "text": "履歴は、ClipIt に付属する clipit-cli プログラムを通じてスクリプトから利用できます。list、search、get、copy、add、export、import などのコマンドがあります。全体の一覧は「clipit-cli help」で表示され、--json は他のプログラム向けに結果を出力します。"
+    }
+  },
+  "hotkeys": {
+    "title": "ショートカット",
+    "press": "ショートカットを押してください…",
+    "none": "なし",
+    "hint": "欄をクリックしてキーを押します。Backspace でショートカットを解除します。",
+    "someTaken": "一部が使用中です",
+    "quickOff": "オフ",
+    "quickHint": "オーバーレイを開かずに、その番号の項目を貼り付けます。",
+    "quickTaken": "他のプログラムが使用中：{keys}",
+    "usedBy": "ClipIt ですでに使用中：{name}",
+    "state": {
+      "free": "空き",
+      "taken": "他のプログラムが使用中"
+    },
+    "name": {
+      "hotkeyOverlay": "オーバーレイを開く",
+      "hotkeyOpenMain": "メインウィンドウを開く",
+      "hotkeyPastePlain": "最新の項目をプレーンテキストとして貼り付け",
+      "hotkeyClearClipboard": "クリップボードを消去",
+      "hotkeyIncognito": "シークレットモードのオンとオフ",
+      "hotkeyBatch": "コピーをまとめる",
+      "quickPasteModifiers": "番号で貼り付け"
+    }
+  },
+  "search": {
+    "mode": {
+      "words": "単語",
+      "fuzzy": "あいまい",
+      "regex": "正規表現"
+    }
+  },
+  "secret": {
+    "none": "機密情報",
+    "password": "パスワード",
+    "token": "アクセストークン",
+    "creditCard": "カード番号",
+    "inn": "納税者番号",
+    "snils": "保険番号",
+    "passport": "パスポート番号"
+  },
+  "paste": {
+    "plain": "プレーンテキスト",
+    "markdown": "Markdown",
+    "html": "HTML ソース"
+  },
+  "transform": {
+    "upper": "すべて大文字",
+    "lower": "すべて小文字",
+    "title": "各単語の先頭を大文字",
+    "sentence": "文の先頭を大文字",
+    "camel": "camelCase",
+    "snake": "snake_case",
+    "kebab": "kebab-case",
+    "trim": "前後の空白を削除",
+    "trimLines": "各行の前後の空白を削除",
+    "collapseSpace": "連続する空白を 1 つにする",
+    "base64Encode": "Base64 にエンコード",
+    "base64Decode": "Base64 からデコード",
+    "urlEncode": "URL 用にエンコード",
+    "urlDecode": "URL からデコード",
+    "jsonPretty": "JSON を整形",
+    "jsonCompact": "JSON を圧縮",
+    "regexReplace": "正規表現で置換"
+  },
+  "batch": {
+    "active": "コピーをまとめています：{count}。オフにすると 1 つの項目に結合されます。",
+    "empty": "何もコピーされませんでした",
+    "finish": "まとめを終了",
+    "joined": "1 つの項目にまとめました：{count}",
+    "start": "複数のコピーを 1 つの項目にまとめる"
+  },
+  "actions": {
+    "addStep": "手順を追加",
+    "delete": "アクションを削除",
+    "deleteText": "アクション「{name}」を削除しますか？",
+    "empty": "アクションはまだありません",
+    "emptyHint": "アクションは途中でテキストを変えます。オーバーレイから、項目をアクションを通して貼り付けられます。",
+    "moveDown": "下へ",
+    "moveUp": "上へ",
+    "new": "新しいアクション",
+    "pattern": "正規表現",
+    "replacement": "置換後の文字列",
+    "result": "結果",
+    "sample": "テキストで試す",
+    "scriptStep": "スクリプト：{name}",
+    "stepCount": "手順：{count}",
+    "steps": "手順"
+  },
+  "scripts": {
+    "delete": "スクリプトを削除",
+    "deleteText": "スクリプト「{name}」を削除しますか？",
+    "empty": "スクリプトはまだありません",
+    "emptyHint": "スクリプトは Lua で書く独自の変換で、アクションの手順にできます。",
+    "hint": "Lua 5.4。テキストは変数 text にあります。新しいテキストを返してください。文字列、テーブル、math、utf8 が使えます。ファイルとネットワークは使えません。最大 0.5 秒、16 MB まで。",
+    "new": "新しいスクリプト",
+    "source": "コード",
+    "title": "スクリプト"
+  },
+  "tags": {
+    "add": "タグを追加",
+    "delete": "タグを削除",
+    "deleteText": "タグ「{name}」を削除しますか？このタグの付いた項目は残ります：{count}。",
+    "empty": "タグはまだありません",
+    "emptyHint": "タグは、後で見つけやすいように履歴の項目に付けます。",
+    "entries": "項目：{count}",
+    "hint": "名前は欄の中で直接変更します。削除したタグは項目から外され、項目自体は残ります。",
+    "ofEntry": "タグ",
+    "typeHint": "カンマで区切ります。"
+  },
+  "journal": {
+    "about": "項目",
+    "app": "プログラム",
+    "clear": "ログを消去",
+    "clearText": "ログのすべての行が削除されます。履歴そのものは残ります。",
+    "cleared": "削除した行：{count}",
+    "empty": "ログは空です",
+    "entries": "項目：{count}",
+    "hint": "ログには、いつ何がコピー、貼り付け、削除されたかが記録されます。機密情報のテキストは決して記録されません。",
+    "keep": "操作のログを残す",
+    "more": "以前のものを表示",
+    "off": "ログはオフです",
+    "offHint": "オンにすると、履歴にいつ何が起きたかを確認できます。",
+    "size": "サイズ",
+    "what": "操作",
+    "when": "日時",
+    "kind": {
+      "copied": "コピー",
+      "pasted": "貼り付け",
+      "deleted": "削除",
+      "historyCleared": "履歴を消去",
+      "clipboardCleared": "クリップボードを消去",
+      "exported": "エクスポート",
+      "imported": "インポート",
+      "incognitoOn": "記録を一時停止",
+      "incognitoOff": "記録を再開"
+    }
+  },
+  "transfer": {
+    "export": "エクスポート",
+    "exported": "エクスポートしました：{count}",
+    "import": "インポート",
+    "imported": "追加：{added}、スキップ：{skipped}",
+    "format": {
+      "json": "JSON：すべて。再インポートできます",
+      "csv": "CSV：表",
+      "txt": "TXT：テキストのみ"
     }
   }
 }

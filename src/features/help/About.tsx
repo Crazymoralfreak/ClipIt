@@ -5,18 +5,24 @@ import { useEffect, useMemo, useState } from "react";
 import { api } from "../../api";
 import { useApp } from "../../app/context";
 import { useT } from "../../i18n";
+import { isMac } from "../../lib/platform";
 import libraries from "../../licenses.json";
 import { EmptyState, PageFrame, Section, Tabs, Tag, TextInput } from "../../ui";
 import { BrandMark } from "../../ui/icons";
 import { parseChangelog, type Release } from "./changelog";
+import { hotkeyLabel } from "../settings/hotkey";
 import { ReleaseNotes } from "./ReleaseNotes";
+import "./help.css";
 
 const REPOSITORY = "https://github.com/Crazymoralfreak/ClipIt";
+/** What the guide tells about, in its order. */
+const GUIDE = ["overlay", "search", "snippets", "actions", "batch", "privacy", "cli"] as const;
 
 export default function AboutPage() {
-  const { t, language } = useT();
-  const { info } = useApp();
-  const [tab, setTab] = useState<"news" | "licenses">("news");
+  const { t, td, language } = useT();
+  const { info, settings } = useApp();
+  const [tab, setTab] = useState<"guide" | "news" | "licenses">("guide");
+  const overlayKeys = settings.hotkeyOverlay === "" ? t("hotkeys.none") : hotkeyLabel(settings.hotkeyOverlay);
   const [releases, setReleases] = useState<Release[]>([]);
   const [filter, setFilter] = useState("");
 
@@ -54,12 +60,19 @@ export default function AboutPage() {
       <Tabs
         value={tab}
         options={[
+          { value: "guide", label: t("about.guide") },
           { value: "news", label: t("about.whatsNew") },
           { value: "licenses", label: t("about.licenses") },
         ]}
         onChange={setTab}
       />
-      {tab === "news" ? (
+      {tab === "guide" ? (
+        GUIDE.map((topic) => (
+          <Section key={topic} title={td(`guide.${topic}.title`)}>
+            <p className="about-guide">{td(`guide.${topic}.text`, { keys: overlayKeys, mod: isMac() ? "⌘" : "Ctrl" })}</p>
+          </Section>
+        ))
+      ) : tab === "news" ? (
         releases.length === 0 ? (
           <EmptyState title={t("about.noNews")} />
         ) : (

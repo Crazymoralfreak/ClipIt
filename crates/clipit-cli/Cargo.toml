@@ -9,8 +9,10 @@ rust-version.workspace = true
 repository.workspace = true
 
 [dependencies]
+clipit-capture.workspace = true
 clipit-core.workspace = true
 clipit-engine.workspace = true
+fastrand.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 

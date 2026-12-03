@@ -3,11 +3,28 @@
     "cancel": "Cancelar",
     "close": "Cerrar",
     "ok": "Aceptar",
-    "openFolder": "Abrir carpeta"
+    "openFolder": "Abrir carpeta",
+    "copy": "Copiar",
+    "save": "Guardar",
+    "saved": "Guardado",
+    "delete": "Eliminar",
+    "remove": "Quitar",
+    "add": "Añadir",
+    "name": "Nombre",
+    "seconds": "s",
+    "days": "días",
+    "kb": "KB",
+    "mb": "MB"
   },
   "nav": {
     "settings": "Ajustes",
-    "about": "Acerca de"
+    "about": "Acerca de",
+    "history": "Historial",
+    "privacy": "Privacidad",
+    "snippets": "Plantillas",
+    "actions": "Acciones",
+    "tags": "Etiquetas",
+    "journal": "Registro"
   },
   "update": {
     "state": {
@@ -34,7 +51,8 @@
     "noNews": "La lista de cambios está vacía",
     "licenses": "Licencias",
     "libraries": "Bibliotecas incluidas en el programa: {count}",
-    "filter": "Filtro"
+    "filter": "Filtro",
+    "guide": "Ayuda"
   },
   "settings": {
     "interface": "Interfaz",
@@ -73,7 +91,33 @@
     "data": "Datos",
     "dataFolder": "Carpeta de datos",
     "portable": "Versión portátil",
-    "logs": "Archivos de registro"
+    "logs": "Archivos de registro",
+    "history": "Historial",
+    "keep": "Conservar",
+    "keepHint": "Las entradas antiguas y sobrantes se eliminan solas. Las fijadas no se eliminan nunca.",
+    "maxAge": "No más de",
+    "maxEntries": "No más entradas que",
+    "blobsMax": "Espacio para imágenes",
+    "blobsMaxHint": "Cuando las imágenes ocupan más, se eliminan las más antiguas.",
+    "maxText": "Texto más grande",
+    "maxSizeHint": "Una copia mayor no entra en el historial.",
+    "maxImage": "Imagen más grande",
+    "pasting": "Pegado",
+    "batchSeparator": "Entre las copias reunidas",
+    "batchSeparatorHint": "Lo que se pone entre los textos reunidos en una entrada.",
+    "separator": {
+      "line": "Línea nueva",
+      "blankLine": "Línea en blanco",
+      "space": "Espacio",
+      "comma": "Coma",
+      "tab": "Tabulación",
+      "nothing": "Nada"
+    },
+    "ocrLanguage": "Idioma del texto en imágenes",
+    "ocrLanguageAuto": "Lo elige el sistema",
+    "ocrLanguageHint": "Se usa al reconocer el texto de una imagen.",
+    "transfer": "Historial en un archivo",
+    "transferHint": "La exportación escribe las entradas en un archivo; la importación añade entradas de un archivo y omite las que ya existen. Los secretos no se exportan."
   },
   "errors": {
     "unknown": "Error: {message}",
@@ -83,13 +127,54 @@
     "badFile": "El archivo está dañado o tiene una estructura desconocida",
     "io": "No se pudo leer o escribir el archivo",
     "newerFile": "El archivo se creó con una versión más reciente de ClipIt",
-    "notFound": "No se encontró el archivo o la carpeta",
-    "updatePortable": "La versión portátil se actualiza a mano"
+    "notFound": "No se encontró el archivo, la carpeta o la entrada",
+    "updatePortable": "La versión portátil se actualiza a mano",
+    "db": "Error en la base de datos del historial",
+    "badImage": "No se pudo leer la imagen",
+    "pasteFailed": "No se pudo pegar en la ventana activa. La entrada está en el portapapeles: péguela a mano.",
+    "clipboardBusy": "Otro programa está usando el portapapeles. Inténtelo de nuevo.",
+    "clipboardUnsupported": "ClipIt aún no puede trabajar con el portapapeles en este sistema",
+    "pasteUnsupported": "ClipIt aún no puede pegar en otras ventanas en este sistema",
+    "badBase64": "El texto no es Base64 válido",
+    "badJson": "El texto no es JSON válido",
+    "badRegex": "La expresión regular tiene un error",
+    "dragFailed": "No se pudo empezar a arrastrar",
+    "dragUnsupported": "Arrastrar hacia fuera no está disponible en este sistema",
+    "emptyName": "Escriba un nombre",
+    "fileFailed": "No se pudo leer o escribir el archivo",
+    "hotkeyDuplicate": "Dos acciones tienen el mismo atajo",
+    "hotkeyTaken": "El atajo {keys} está ocupado por otro programa",
+    "hotkeyMalformed": "{keys} no es un atajo",
+    "hotkeyNeedsModifier": "El atajo {keys} necesita Ctrl, Alt o la tecla del sistema",
+    "noSteps": "La acción no tiene pasos",
+    "notText": "La entrada no tiene texto",
+    "ocrFailed": "No se pudo reconocer el texto de la imagen",
+    "ocrUnavailable": "El sistema no tiene instalado ningún idioma para reconocer texto en imágenes",
+    "ocrUnsupported": "El reconocimiento de texto en imágenes no está disponible en este sistema",
+    "osSearchFailed": "No se pudo actualizar la búsqueda del sistema",
+    "pasteNotAllowed": "ClipIt no tiene permiso para pegar en otros programas. La entrada está en el portapapeles: péguela a mano.",
+    "qrEmpty": "No se encontró ningún código QR en la imagen",
+    "qrFailed": "No se pudo crear el código QR",
+    "qrTooLong": "El texto es demasiado largo para un código QR",
+    "scriptError": "Error en el script",
+    "scriptInUse": "El script se usa en la acción «{name}»",
+    "scriptMemory": "El script ocupó demasiada memoria y se detuvo",
+    "scriptMissing": "La acción usa un script que ya no existe",
+    "scriptNoResult": "El script no devolvió texto",
+    "scriptTimeout": "El script tardó demasiado y se detuvo",
+    "secretHidden": "La entrada es un secreto: muéstrela primero",
+    "secretsWillBeRemoved": "Se eliminarán los secretos guardados: {count}",
+    "tooLarge": "Demasiado grande: el límite es {max} KB",
+    "tooManySteps": "Demasiados pasos: {max} como máximo"
   },
   "native": {
     "tray": {
       "open": "Abrir ClipIt",
-      "quit": "Salir"
+      "quit": "Salir",
+      "image": "Imagen, {size}",
+      "empty": "El historial está vacío",
+      "pause": "Pausar el registro",
+      "clear": "Vaciar el portapapeles"
     },
     "menu": {
       "about": "Acerca de ClipIt",
@@ -115,7 +200,341 @@
       "updateAvailableText": "Ha salido la versión {version}. Descárguela desde la página de versiones de ClipIt.",
       "updateAskText": "Ha salido la versión {version}. Abra ClipIt para instalarla.",
       "updateInstalling": "ClipIt se está actualizando",
-      "updateInstallingText": "Se está instalando la versión {version}."
+      "updateInstallingText": "Se está instalando la versión {version}.",
+      "hotkeyTaken": "Atajos ocupados por otros programas: {keys}",
+      "copyOnly": "La entrada está en el portapapeles. ClipIt aún no puede pegar: péguela a mano.",
+      "noEntry": "No hay ninguna entrada con el número {slot}",
+      "nothingToPaste": "En el historial no hay texto para pegar",
+      "clipboardCleared": "El portapapeles está vacío",
+      "incognitoOn": "El registro está en pausa",
+      "incognitoOff": "El registro continúa",
+      "batchStarted": "Reunir copias: copie los fragmentos y pulse el atajo otra vez",
+      "batchJoined": "Reunidas en una entrada: {count}",
+      "batchEmpty": "No se copió nada: la reunión está desactivada"
+    },
+    "dialog": {
+      "exportHistory": "Exportar el historial",
+      "importHistory": "Importar un historial",
+      "exportSnippets": "Exportar las plantillas",
+      "importSnippets": "Importar plantillas"
+    }
+  },
+  "history": {
+    "search": "Buscar en el historial",
+    "empty": "El historial está vacío",
+    "copied": "Copiado al portapapeles",
+    "clearClipboard": "Vaciar portapapeles",
+    "clearHistory": "Vaciar el historial",
+    "clipboardCleared": "Portapapeles vaciado",
+    "cleared": "Entradas eliminadas: {count}",
+    "pin": "Fijar",
+    "unpin": "Desfijar",
+    "delete": "Eliminar",
+    "reveal": "Mostrar",
+    "hide": "Ocultar",
+    "kind": {
+      "text": "Texto",
+      "link": "Enlace",
+      "code": "Código",
+      "image": "Imagen",
+      "html": "Texto con formato",
+      "rtf": "Texto RTF",
+      "files": "Archivos",
+      "color": "Color",
+      "email": "Correo",
+      "path": "Ruta"
+    },
+    "title": "Historial · {count}",
+    "clearHistoryText": "Se eliminarán todas las entradas que no estén fijadas. Esto no se puede deshacer.",
+    "copiedAt": "Copiado {when}",
+    "usedAt": "usado {when}",
+    "usedTimes": "usos: {count}",
+    "copyAs": "Copiar como",
+    "transform": "Transformar",
+    "deletePinned": "La entrada está fijada. ¿Eliminarla de todos modos?",
+    "gone": "Esta entrada ya no está en el historial",
+    "noWindows": "No hay ventanas en las que pegar",
+    "ocr": "Reconocer el texto de la imagen",
+    "pasteInto": "Pegar en ventanas…",
+    "pasteIntoPlain": "Pegar en ventanas como texto sin formato…",
+    "pastedInto": "Pegado en ventanas: {count}",
+    "period": "Período",
+    "periods": {
+      "any": "Todo el tiempo",
+      "today": "Hoy",
+      "week": "7 días",
+      "month": "30 días"
+    },
+    "pinnedOnly": "Solo fijadas",
+    "qr": "Código QR",
+    "qrRead": "Leer el código QR",
+    "secretHidden": "Un secreto. Solo se muestra cuando usted lo pide.",
+    "sort": "Orden",
+    "sortBy": {
+      "recent": "Primero las recientes",
+      "frequent": "Primero las más usadas",
+      "largest": "Primero las más grandes"
+    }
+  },
+  "overlay": {
+    "search": "Buscar…",
+    "empty": "Aún no hay nada",
+    "emptyHint": "Copie algo y aparecerá aquí.",
+    "nothingFound": "No se encontró nada",
+    "paste": "Pegar",
+    "copy": "Copiar sin pegar",
+    "secret": "Secreto",
+    "openMain": "Abrir ClipIt",
+    "incognitoOn": "Registro en pausa: lo que copie no se añade al historial.",
+    "hintMove": "seleccionar",
+    "hintPaste": "pegar",
+    "hintQuick": "por número",
+    "hintClose": "cerrar",
+    "allowPaste": "Permitir",
+    "copyOnly": "La entrada está en el portapapeles: péguela a mano.",
+    "hintBack": "atrás",
+    "hintMore": "más",
+    "hintTab": "plantillas",
+    "more": "Más",
+    "noPastePermission": "ClipIt aún no puede pegar en otros programas.",
+    "pasteWith": "Pegar con «{name}»",
+    "searchSnippets": "Buscar plantillas…",
+    "showInMain": "Mostrar en ClipIt",
+    "snippetsHint": "Las plantillas se crean en la ventana principal."
+  },
+  "welcome": {
+    "title": "Le damos la bienvenida a ClipIt",
+    "text": "Elija el atajo que abre la superposición de pegado rápido. Podrá cambiarlo después en los ajustes.",
+    "continue": "Continuar",
+    "noHotkey": "Sin atajo",
+    "own": "Propio",
+    "ownHint": "Haga clic en el campo y pulse las teclas.",
+    "pastePlainWarning": "Muchos programas pegan texto sin formato con este atajo. Mientras ClipIt lo tenga, no les llegará."
+  },
+  "privacy": {
+    "capture": "Registro",
+    "incognito": "No registrar (incógnito)",
+    "secrets": "Secretos",
+    "secretPolicy": "Secretos detectados",
+    "secretNever": "No guardar",
+    "secretMemory": "Mantener en memoria",
+    "secretKeep": "Almacenar bajo una máscara",
+    "secretTtl": "Segundos en memoria",
+    "secretKeepWarn": "Los secretos se escriben en el disco y se muestran bajo una máscara hasta que usted los descubre.",
+    "blacklist": "Programas bloqueados",
+    "addProcess": "Nombre del proceso",
+    "blacklistHint": "Lo que se copia en estos programas no se registra nunca.",
+    "clearWindowsHistory": "Vaciar también el historial del portapapeles de Windows",
+    "clearWindowsHistoryHint": "«Vaciar el portapapeles» vacía también el historial que muestra Win+V.",
+    "incognitoHint": "Mientras está activado, nada de lo copiado entra en el historial.",
+    "incognitoOn": "El registro está en pausa",
+    "osSearch": "Mostrar las entradas en la búsqueda del sistema",
+    "osSearchAllow": "Permitir",
+    "osSearchAsk": "La búsqueda de Windows guardará su propia copia de los primeros caracteres de cada entrada que no sea un secreto. ¿Activarla?",
+    "osSearchAskMac": "Spotlight guardará su propia copia de los primeros caracteres de cada entrada que no sea un secreto. ¿Activarla?",
+    "osSearchHint": "Las entradas se podrán encontrar desde el menú Inicio. Los secretos no se entregan nunca.",
+    "osSearchHintMac": "Las entradas se podrán encontrar en Spotlight. Los secretos no se entregan nunca.",
+    "outside": "Fuera de ClipIt",
+    "passport": "Tratar los números de pasaporte como secretos",
+    "passportHint": "Diez dígitos seguidos a menudo no son un pasaporte, por eso está desactivado de forma predeterminada.",
+    "removeSecretsConfirm": "Eliminar y guardar",
+    "removeSecretsText": "El historial guarda secretos que los nuevos ajustes no permiten: {count}. Se eliminarán para siempre.",
+    "removeSecretsTitle": "¿Eliminar los secretos guardados?",
+    "screenProtection": "Ocultar las ventanas de ClipIt en capturas y al compartir la pantalla",
+    "screenProtectionHint": "Otros programas ven una ventana vacía en lugar del historial.",
+    "secretMemoryHint": "Un secreto permanece en memoria el tiempo indicado abajo y nunca se escribe en el disco.",
+    "secretNeverHint": "Un secreto copiado no deja rastro en ClipIt.",
+    "weakSecrets": "Guardar lo que solo parece una contraseña",
+    "weakSecretsHint": "Esas copias se guardan bajo una máscara. Desactivado: no se guardan en absoluto."
+  },
+  "snippets": {
+    "new": "Nueva plantilla",
+    "body": "Texto",
+    "empty": "Aún no hay plantillas",
+    "delete": "Eliminar",
+    "asks": "Pregunta",
+    "deleteText": "¿Eliminar la plantilla «{name}»?",
+    "emptyHint": "Guarde aquí los textos que escribe una y otra vez: una dirección, una firma, una respuesta.",
+    "preview": "Resultado",
+    "search": "Buscar plantillas",
+    "syntax": "Variables: {date}, {time}, {datetime}, {clipboard}, {uuid}, {cursor}; cualquier otro {name} o {name=valor} se pregunta antes de pegar."
+  },
+  "guide": {
+    "overlay": {
+      "title": "Pegado rápido",
+      "text": "Pulse {keys} en cualquier programa: sobre él se abre la superposición con las últimas entradas. Escriba para buscar, elija con las flechas y pulse Enter: la entrada se pega donde estaba escribiendo.\nShift+Enter pega como texto sin formato, {mod}+Enter solo copia, {mod}+1…9 pega por número, {mod}+K muestra todo lo que se puede hacer con la entrada y Tab pasa a las plantillas."
+    },
+    "search": {
+      "title": "Búsqueda",
+      "text": "Por palabras: palabras enteras y sus comienzos, la más rápida. Aproximada: las letras en orden pero no seguidas; «gthb» encuentra «github». Expresión regular: para patrones exactos.\nEn la ventana principal la búsqueda se acota por tipo, fecha, etiqueta y fijación, y la lista se ordena por fecha, por uso o por tamaño."
+    },
+    "snippets": {
+      "title": "Plantillas",
+      "text": "Una plantilla es un texto que se guarda para pegarlo de nuevo. Las variables entre llaves se rellenan al pegar: {date}, {time} y {datetime} son el momento del pegado (tras dos puntos puede ir un formato: {date:%d.%m.%Y}), {clipboard} es el texto del portapapeles, {uuid} es un identificador nuevo y {cursor} es el lugar donde queda el cursor. Cualquier otro nombre, como {name} o {city=Riga}, se pregunta antes de pegar. Las llaves dobles {{name}} escriben las llaves tal cual."
+    },
+    "actions": {
+      "title": "Acciones y scripts",
+      "text": "Una acción es una cadena de pasos que se aplican a un texto antes de pegarlo: cambiar mayúsculas y minúsculas, quitar espacios, codificar, dar formato a JSON, reemplazar con una expresión regular o ejecutar su propio script.\nUn script se escribe en Lua: recibe el texto en la variable text y devuelve el nuevo. No tiene acceso a los archivos, a la red ni al sistema."
+    },
+    "batch": {
+      "title": "Reunir copias",
+      "text": "Active la reunión, copie varios fragmentos seguidos y desactívela: se convierten en una sola entrada, unidos por el separador de los ajustes."
+    },
+    "privacy": {
+      "title": "Secretos y privacidad",
+      "text": "ClipIt reconoce contraseñas, tokens y números de tarjeta y, según los ajustes, no los guarda, los mantiene poco tiempo en memoria o los almacena bajo una máscara. Lo que los gestores de contraseñas marcan como oculto no se registra nunca. El modo incógnito pausa el registro por completo, y los programas de la lista de bloqueo no se registran nunca."
+    },
+    "cli": {
+      "title": "Línea de comandos",
+      "text": "El historial está disponible para scripts mediante el programa clipit-cli que acompaña a ClipIt: list, search, get, copy, add, export, import y otros comandos. La lista completa la muestra «clipit-cli help»; --json imprime el resultado para otros programas."
+    }
+  },
+  "hotkeys": {
+    "title": "Atajos de teclado",
+    "press": "Pulse un atajo…",
+    "none": "Ninguno",
+    "hint": "Haga clic en un campo y pulse las teclas. Retroceso quita el atajo.",
+    "someTaken": "Algunos están ocupados",
+    "quickOff": "Desactivado",
+    "quickHint": "Pega la entrada con ese número sin abrir la superposición.",
+    "quickTaken": "Ocupados por otro programa: {keys}",
+    "usedBy": "ClipIt ya lo usa: {name}",
+    "state": {
+      "free": "Libre",
+      "taken": "Ocupado por otro programa"
+    },
+    "name": {
+      "hotkeyOverlay": "Abrir la superposición",
+      "hotkeyOpenMain": "Abrir la ventana principal",
+      "hotkeyPastePlain": "Pegar lo último como texto sin formato",
+      "hotkeyClearClipboard": "Vaciar el portapapeles",
+      "hotkeyIncognito": "Activar y desactivar el modo incógnito",
+      "hotkeyBatch": "Reunir copias",
+      "quickPasteModifiers": "Pegado por número"
+    }
+  },
+  "search": {
+    "mode": {
+      "words": "Palabras",
+      "fuzzy": "Aproximada",
+      "regex": "Regex"
+    }
+  },
+  "secret": {
+    "none": "Secreto",
+    "password": "Contraseña",
+    "token": "Token de acceso",
+    "creditCard": "Número de tarjeta",
+    "inn": "Número fiscal",
+    "snils": "Número de seguro",
+    "passport": "Número de pasaporte"
+  },
+  "paste": {
+    "plain": "Texto sin formato",
+    "markdown": "Markdown",
+    "html": "Código HTML"
+  },
+  "transform": {
+    "upper": "MAYÚSCULAS",
+    "lower": "minúsculas",
+    "title": "Cada Palabra Con Mayúscula",
+    "sentence": "Como en una frase",
+    "camel": "camelCase",
+    "snake": "snake_case",
+    "kebab": "kebab-case",
+    "trim": "Quitar espacios de los extremos",
+    "trimLines": "Quitar espacios de los extremos de cada línea",
+    "collapseSpace": "Unir espacios repetidos",
+    "base64Encode": "Codificar en Base64",
+    "base64Decode": "Decodificar de Base64",
+    "urlEncode": "Codificar para una URL",
+    "urlDecode": "Decodificar de una URL",
+    "jsonPretty": "Dar formato a JSON",
+    "jsonCompact": "Compactar JSON",
+    "regexReplace": "Reemplazar con una expresión regular"
+  },
+  "batch": {
+    "active": "Reuniendo copias: {count}. Desactive la reunión para unirlas en una entrada.",
+    "empty": "No se copió nada",
+    "finish": "Terminar la reunión",
+    "joined": "Reunidas en una entrada: {count}",
+    "start": "Reunir varias copias en una entrada"
+  },
+  "actions": {
+    "addStep": "Añadir un paso",
+    "delete": "Eliminar la acción",
+    "deleteText": "¿Eliminar la acción «{name}»?",
+    "empty": "Aún no hay acciones",
+    "emptyHint": "Una acción cambia un texto por el camino: una entrada se puede pegar a través de ella desde la superposición.",
+    "moveDown": "Bajar",
+    "moveUp": "Subir",
+    "new": "Nueva acción",
+    "pattern": "Expresión regular",
+    "replacement": "Reemplazo",
+    "result": "Resultado",
+    "sample": "Probar con un texto",
+    "scriptStep": "Script: {name}",
+    "stepCount": "Pasos: {count}",
+    "steps": "Pasos"
+  },
+  "scripts": {
+    "delete": "Eliminar el script",
+    "deleteText": "¿Eliminar el script «{name}»?",
+    "empty": "Aún no hay scripts",
+    "emptyHint": "Un script es su propia transformación en Lua, que puede ser un paso de una acción.",
+    "hint": "Lua 5.4. El texto está en la variable text; devuelva el texto nuevo. Hay cadenas, tablas, math y utf8; sin archivos ni red; 0,5 s y 16 MB como máximo.",
+    "new": "Nuevo script",
+    "source": "Código",
+    "title": "Scripts"
+  },
+  "tags": {
+    "add": "Añadir una etiqueta",
+    "delete": "Eliminar la etiqueta",
+    "deleteText": "¿Eliminar la etiqueta «{name}»? Las entradas que la llevan se quedan: {count}.",
+    "empty": "Aún no hay etiquetas",
+    "emptyHint": "Las etiquetas se ponen a las entradas del historial para encontrarlas después.",
+    "entries": "Entradas: {count}",
+    "hint": "El nombre se cambia en su propio campo. Una etiqueta eliminada se quita de las entradas; las entradas se quedan.",
+    "ofEntry": "Etiquetas",
+    "typeHint": "Separadas por comas."
+  },
+  "journal": {
+    "about": "Entrada",
+    "app": "Programa",
+    "clear": "Vaciar el registro",
+    "clearText": "Se eliminarán todas las líneas del registro. El historial se queda.",
+    "cleared": "Líneas eliminadas: {count}",
+    "empty": "El registro está vacío",
+    "entries": "Entradas: {count}",
+    "hint": "El registro cuenta qué se copió, se pegó y se eliminó, y cuándo. El texto de un secreto no entra nunca en él.",
+    "keep": "Llevar el registro de acciones",
+    "more": "Mostrar anteriores",
+    "off": "El registro está desactivado",
+    "offHint": "Actívelo para ver qué pasó con el historial y cuándo.",
+    "size": "Tamaño",
+    "what": "Acción",
+    "when": "Cuándo",
+    "kind": {
+      "copied": "Copiado",
+      "pasted": "Pegado",
+      "deleted": "Eliminado",
+      "historyCleared": "Historial vaciado",
+      "clipboardCleared": "Portapapeles vaciado",
+      "exported": "Exportación",
+      "imported": "Importación",
+      "incognitoOn": "Registro en pausa",
+      "incognitoOff": "Registro reanudado"
+    }
+  },
+  "transfer": {
+    "export": "Exportar",
+    "exported": "Exportadas: {count}",
+    "import": "Importar",
+    "imported": "Añadidas: {added}, omitidas: {skipped}",
+    "format": {
+      "json": "JSON: todo, se puede importar de nuevo",
+      "csv": "CSV: una tabla",
+      "txt": "TXT: solo los textos"
     }
   }
 }

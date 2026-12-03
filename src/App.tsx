@@ -1,20 +1,31 @@
-// The shell of the main window: boot, navigation, shared state, dialogs and toasts.
+// The shell of the main window: navigation, shared state, dialogs and toasts.
 
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { api, toAppError } from "./api";
 import { useAppEvent } from "./api/events";
-import { AppContext, type AppContextValue, type ConfirmOptions } from "./app/context";
+import type { Boot } from "./app/boot";
+import { AppContext, type AppContextValue, type ConfirmOptions, type Wanted } from "./app/context";
 import { hashOf, pageOf, PAGES, type Page } from "./app/pages";
-import AboutPage from "./features/help/About";
+import { applyTheme } from "./app/theme";
 import { parseChangelog, type Release } from "./features/help/changelog";
 import { ReleaseNotes } from "./features/help/ReleaseNotes";
-import SettingsPage from "./features/settings/Settings";
+import HistoryPage from "./features/history/History";
+import { hotkeyLabel } from "./features/settings/hotkey";
 import { updatePending, versionToAsk } from "./features/settings/update";
+import { WelcomeDialog } from "./features/welcome/Welcome";
 import { I18nProvider, useT } from "./i18n";
-import { setPlatform } from "./lib/platform";
 import type { AppInfo, Settings, UpdateStatus } from "./types";
 import { Button, cx, Modal } from "./ui";
 import { BrandMark } from "./ui/icons";
+
+// The history is what the window opens with; the other pages are read when they are first opened.
+const AboutPage = lazy(() => import("./features/help/About"));
+const ActionsPage = lazy(() => import("./features/actions/Actions"));
+const JournalPage = lazy(() => import("./features/journal/Journal"));
+const PrivacyPage = lazy(() => import("./features/privacy/Privacy"));
+const SettingsPage = lazy(() => import("./features/settings/Settings"));
+const SnippetsPage = lazy(() => import("./features/snippets/Snippets"));
+const TagsPage = lazy(() => import("./features/tags/Tags"));
 
 interface Toast {
   id: number;
@@ -22,9 +33,7 @@ interface Toast {
   error: boolean;
 }
 
-interface Boot {
-  info: AppInfo;
-  settings: Settings;
+export interface MainBoot extends Boot {
   update: UpdateStatus;
 }
 
@@ -86,6 +95,18 @@ function UpdateDialog({
 
 function PageView({ page }: { page: Page }) {
   switch (page) {
+    case "history":
+      return <HistoryPage />;
+    case "snippets":
+      return <SnippetsPage />;
+    case "actions":
+      return <ActionsPage />;
+    case "tags":
+      return <TagsPage />;
+    case "journal":
+      return <JournalPage />;
+    case "privacy":
+      return <PrivacyPage />;
     case "settings":
       return <SettingsPage />;
     case "about":
@@ -97,7 +118,7 @@ function PageView({ page }: { page: Page }) {
   }
 }
 
-function Shell({ boot, onInfo }: { boot: Boot; onInfo: (info: AppInfo) => void }) {
+function Shell({ boot, onInfo }: { boot: MainBoot; onInfo: (info: AppInfo) => void }) {
   const { t, td, error: errorText } = useT();
   const [settings, setSettings] = useState(boot.settings);
   const [update, setUpdate] = useState(boot.update);
@@ -110,8 +131,11 @@ function Shell({ boot, onInfo }: { boot: Boot; onInfo: (info: AppInfo) => void }
   const [news, setNews] = useState<Release | null>(null);
   /** The version the user put off until the next start. */
   const [postponed, setPostponed] = useState<string | null>(null);
+  const [wanted, setWanted] = useState<Wanted | null>(null);
 
   const nextToast = useRef(1);
+  const language = useRef(settings.language);
+  language.current = settings.language;
 
   const navigate = useCallback((next: Page) => {
     window.location.hash = hashOf(next);
@@ -128,13 +152,7 @@ function Shell({ boot, onInfo }: { boot: Boot; onInfo: (info: AppInfo) => void }
   }, []);
 
   useEffect(() => {
-    const root = document.documentElement;
-    if (settings.theme === "system") {
-      delete root.dataset.theme;
-    } else {
-      root.dataset.theme = settings.theme;
-    }
-    root.dataset.accent = settings.accent;
+    applyTheme({ theme: settings.theme, accent: settings.accent });
   }, [settings.theme, settings.accent]);
 
   const pushToast = useCallback((text: string, error: boolean) => {
@@ -148,9 +166,13 @@ function Shell({ boot, onInfo }: { boot: Boot; onInfo: (info: AppInfo) => void }
   const showError = useCallback(
     (error: unknown) => {
       const appError = toAppError(error);
-      if (appError.code !== "cancelled") {
-        pushToast(errorText(appError), true);
+      if (appError.code === "cancelled") {
+        return;
       }
+      // A shortcut is told the way the keyboard shows it, not the way it is stored.
+      const keys = appError.params?.keys;
+      const shown = keys === undefined ? appError : { ...appError, params: { ...appError.params, keys: hotkeyLabel(keys) } };
+      pushToast(errorText(shown), true);
     },
     [errorText, pushToast],
   );
@@ -169,25 +191,67 @@ function Shell({ boot, onInfo }: { boot: Boot; onInfo: (info: AppInfo) => void }
     [],
   );
 
+  // The core tells about every change of the settings, whoever made it.
+  const settingsChanged = useCallback(
+    (saved: Settings) => {
+      setSettings(saved);
+      if (saved.language !== language.current) {
+        void api.appInfo().then(onInfo);
+      }
+    },
+    [onInfo],
+  );
+
   const saveSettings = useCallback(
     async (next: Settings) => {
       try {
-        const saved = await api.settingsSet(next);
-        setSettings(saved);
-        if (saved.language !== settings.language) {
-          onInfo(await api.appInfo());
-        }
+        settingsChanged(await api.settingsSet(next));
         return true;
       } catch (error) {
-        showError(error);
-        return false;
+        const appError = toAppError(error);
+        if (appError.code !== "secretsWillBeRemoved") {
+          showError(error);
+          return false;
+        }
+        const agreed = await confirm({
+          title: t("privacy.removeSecretsTitle"),
+          text: t("privacy.removeSecretsText", { count: appError.params?.count ?? "" }),
+          confirmLabel: t("privacy.removeSecretsConfirm"),
+          danger: true,
+        });
+        if (!agreed) {
+          return false;
+        }
+        try {
+          settingsChanged(await api.settingsSet(next, true));
+          return true;
+        } catch (again) {
+          showError(again);
+          return false;
+        }
       }
     },
-    [onInfo, settings.language, showError],
+    [confirm, settingsChanged, showError, t],
   );
 
-  useAppEvent("settings:changed", setSettings);
+  useAppEvent("settings:changed", settingsChanged);
   useAppEvent("update:status", setUpdate);
+
+  // An entry asked for from outside: the search of the system, a `clipit://` link.
+  const showWanted = useCallback(() => {
+    void api
+      .entryPending()
+      .then((id) => {
+        if (id !== null) {
+          setWanted((current) => ({ id, turn: (current?.turn ?? 0) + 1 }));
+          navigate("history");
+        }
+      })
+      .catch(showError);
+  }, [navigate, showError]);
+
+  useAppEvent("entry:open", showWanted);
+  useEffect(showWanted, [showWanted]);
 
   // The news of a new version, shown once after an update.
   useEffect(() => {
@@ -210,13 +274,13 @@ function Shell({ boot, onInfo }: { boot: Boot; onInfo: (info: AppInfo) => void }
   }, []);
 
   const context = useMemo<AppContextValue>(
-    () => ({ info: boot.info, settings, saveSettings, update, page, navigate, confirm, notify, showError }),
-    [boot.info, settings, saveSettings, update, page, navigate, confirm, notify, showError],
+    () => ({ info: boot.info, settings, saveSettings, update, page, navigate, wanted, confirm, notify, showError }),
+    [boot.info, settings, saveSettings, update, page, navigate, wanted, confirm, notify, showError],
   );
 
   // An installed copy can update itself, so it asks; a portable one only tells.
   const offered = versionToAsk(update, settings, null);
-  const asking = news === null ? versionToAsk(update, settings, postponed) : null;
+  const asking = news === null && settings.welcomeDone ? versionToAsk(update, settings, postponed) : null;
 
   const answerUpdate = (answer: UpdateAnswer) => {
     switch (answer) {
@@ -271,18 +335,26 @@ function Shell({ boot, onInfo }: { boot: Boot; onInfo: (info: AppInfo) => void }
               key={item}
               type="button"
               className={cx("sidebar-item", item === page && "sidebar-item-active")}
+              aria-current={item === page ? "page" : undefined}
               onClick={() => navigate(item)}
             >
               {td(`nav.${item}`)}
             </button>
           ))}
           <div className="sidebar-spacer" />
+          {settings.incognito ? (
+            <button type="button" className="sidebar-note" onClick={() => navigate("privacy")}>
+              {t("privacy.incognitoOn")}
+            </button>
+          ) : null}
           {updateNote}
         </nav>
         <main className="app-main">
           {visited.map((item) => (
             <div key={item} className="app-page" hidden={item !== page}>
-              <PageView page={item} />
+              <Suspense fallback={null}>
+                <PageView page={item} />
+              </Suspense>
             </div>
           ))}
         </main>
@@ -302,10 +374,11 @@ function Shell({ boot, onInfo }: { boot: Boot; onInfo: (info: AppInfo) => void }
           <ReleaseNotes release={news} />
         </Modal>
       ) : null}
+      {settings.welcomeDone ? null : <WelcomeDialog />}
       {asking !== null ? <UpdateDialog version={asking} current={boot.info.version} onDone={answerUpdate} /> : null}
       {confirming ? <ConfirmDialog options={confirming.options} onDone={confirming.done} /> : null}
 
-      <div className="toasts">
+      <div className="toasts" role="status">
         {toasts.map((toast) => (
           <div key={toast.id} className={cx("toast", toast.error && "toast-error")}>
             {toast.text}
@@ -316,28 +389,12 @@ function Shell({ boot, onInfo }: { boot: Boot; onInfo: (info: AppInfo) => void }
   );
 }
 
-export default function App() {
-  const [boot, setBoot] = useState<Boot | null>(null);
-  const [failure, setFailure] = useState<string | null>(null);
-
-  useEffect(() => {
-    Promise.all([api.appInfo(), api.settingsGet(), api.updateStatus()])
-      .then(([info, settings, update]) => {
-        setPlatform(info.platform);
-        setBoot({ info, settings, update });
-      })
-      .catch((error: unknown) => setFailure(toAppError(error).params?.message ?? toAppError(error).code));
-  }, []);
-
-  if (failure) {
-    return <div className="boot-error">{failure}</div>;
-  }
-  if (!boot) {
-    return null;
-  }
+export default function App({ boot }: { boot: MainBoot }) {
+  const [info, setInfo] = useState(boot.info);
+  const current = useMemo(() => ({ ...boot, info }), [boot, info]);
   return (
-    <I18nProvider language={boot.info.language}>
-      <Shell boot={boot} onInfo={(info) => setBoot((current) => (current ? { ...current, info } : current))} />
+    <I18nProvider language={info.language}>
+      <Shell boot={current} onInfo={setInfo} />
     </I18nProvider>
   );
 }

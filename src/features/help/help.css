@@ -18,6 +18,13 @@
   color: var(--text-dim);
 }
 
+.about-guide {
+  max-width: 760px;
+  white-space: pre-line;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
 .notes-heading {
   margin: 10px 0 4px;
   font-size: 14px;

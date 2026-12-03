@@ -1,0 +1,49 @@
+/* The actions page: chains of steps and the scripts they may use. */
+
+.actions-tab {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.actions-steps {
+  width: 100%;
+}
+
+.actions-step {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.actions-step-no {
+  width: 18px;
+  color: var(--text-dim);
+  text-align: right;
+}
+
+.actions-step-tools {
+  display: inline-flex;
+  margin-left: auto;
+}
+
+.actions-result {
+  width: 100%;
+  min-height: 34px;
+  max-height: 160px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  overflow: auto;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.actions-result-failed {
+  border-color: var(--danger);
+  color: var(--danger);
+}

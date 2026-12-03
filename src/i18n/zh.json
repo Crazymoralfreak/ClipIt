@@ -3,11 +3,28 @@
     "cancel": "取消",
     "close": "关闭",
     "ok": "确定",
-    "openFolder": "打开文件夹"
+    "openFolder": "打开文件夹",
+    "copy": "复制",
+    "save": "保存",
+    "saved": "已保存",
+    "delete": "删除",
+    "remove": "移除",
+    "add": "添加",
+    "name": "名称",
+    "seconds": "秒",
+    "days": "天",
+    "kb": "KB",
+    "mb": "MB"
   },
   "nav": {
     "settings": "设置",
-    "about": "关于"
+    "about": "关于",
+    "history": "历史记录",
+    "privacy": "隐私",
+    "snippets": "模板",
+    "actions": "操作",
+    "tags": "标签",
+    "journal": "日志"
   },
   "update": {
     "state": {
@@ -34,7 +51,8 @@
     "noNews": "更新日志为空",
     "licenses": "许可证",
     "libraries": "程序包含的库：{count}",
-    "filter": "筛选"
+    "filter": "筛选",
+    "guide": "帮助"
   },
   "settings": {
     "interface": "界面",
@@ -73,7 +91,33 @@
     "data": "数据",
     "dataFolder": "数据文件夹",
     "portable": "便携版",
-    "logs": "日志文件"
+    "logs": "日志文件",
+    "history": "历史记录",
+    "keep": "保留",
+    "keepHint": "过旧和超出数量的记录会自动删除。固定的记录永远不会删除。",
+    "maxAge": "最长保留",
+    "maxEntries": "最多记录数",
+    "blobsMax": "图片占用空间",
+    "blobsMaxHint": "图片占用超过此值时，会删除最旧的图片。",
+    "maxText": "最大文本",
+    "maxSizeHint": "更大的复制内容不会进入历史记录。",
+    "maxImage": "最大图片",
+    "pasting": "粘贴",
+    "batchSeparator": "收集的内容之间",
+    "batchSeparatorHint": "合并成一条记录的文本之间插入的内容。",
+    "separator": {
+      "line": "换行",
+      "blankLine": "空行",
+      "space": "空格",
+      "comma": "逗号",
+      "tab": "制表符",
+      "nothing": "无"
+    },
+    "ocrLanguage": "图片中文字的语言",
+    "ocrLanguageAuto": "由系统选择",
+    "ocrLanguageHint": "识别图片中的文字时使用。",
+    "transfer": "文件中的历史记录",
+    "transferHint": "导出会把记录写入文件；导入会添加文件中的记录并跳过已有的记录。机密不会被导出。"
   },
   "errors": {
     "unknown": "错误：{message}",
@@ -83,13 +127,54 @@
     "badFile": "文件已损坏或结构未知",
     "io": "无法读取或写入文件",
     "newerFile": "该文件由更新版本的 ClipIt 创建",
-    "notFound": "找不到文件或文件夹",
-    "updatePortable": "便携版需要手动更新"
+    "notFound": "找不到文件、文件夹或记录",
+    "updatePortable": "便携版需要手动更新",
+    "db": "历史记录数据库出错",
+    "badImage": "无法读取图片",
+    "pasteFailed": "无法粘贴到当前窗口。条目已在剪贴板中，请手动粘贴。",
+    "clipboardBusy": "剪贴板正被其他程序占用，请重试。",
+    "clipboardUnsupported": "ClipIt 暂不支持在此系统上使用剪贴板",
+    "pasteUnsupported": "ClipIt 暂不支持在此系统上粘贴到其他窗口",
+    "badBase64": "文本不是有效的 Base64",
+    "badJson": "文本不是有效的 JSON",
+    "badRegex": "正则表达式有误",
+    "dragFailed": "无法开始拖动",
+    "dragUnsupported": "此系统不支持向外拖动",
+    "emptyName": "请输入名称",
+    "fileFailed": "无法读取或写入文件",
+    "hotkeyDuplicate": "两个操作使用了相同的快捷键",
+    "hotkeyTaken": "快捷键 {keys} 已被其他程序占用",
+    "hotkeyMalformed": "{keys} 不是快捷键",
+    "hotkeyNeedsModifier": "快捷键 {keys} 需要 Ctrl、Alt 或系统键",
+    "noSteps": "操作中没有步骤",
+    "notText": "记录中没有文本",
+    "ocrFailed": "无法识别图片中的文字",
+    "ocrUnavailable": "系统未安装用于识别图片文字的语言",
+    "ocrUnsupported": "此系统不支持识别图片中的文字",
+    "osSearchFailed": "无法更新系统搜索",
+    "pasteNotAllowed": "ClipIt 未获准向其他程序粘贴。记录已在剪贴板中，请手动粘贴。",
+    "qrEmpty": "图片中没有找到二维码",
+    "qrFailed": "无法生成二维码",
+    "qrTooLong": "文本太长，无法生成二维码",
+    "scriptError": "脚本出错",
+    "scriptInUse": "脚本正被操作“{name}”使用",
+    "scriptMemory": "脚本占用内存过多，已被停止",
+    "scriptMissing": "操作使用的脚本已不存在",
+    "scriptNoResult": "脚本没有返回文本",
+    "scriptTimeout": "脚本运行时间过长，已被停止",
+    "secretHidden": "该记录是机密：请先显示它",
+    "secretsWillBeRemoved": "已保存的机密将被删除：{count}",
+    "tooLarge": "内容过大：上限为 {max} KB",
+    "tooManySteps": "步骤过多：最多 {max} 个"
   },
   "native": {
     "tray": {
       "open": "打开 ClipIt",
-      "quit": "退出"
+      "quit": "退出",
+      "image": "图片，{size}",
+      "empty": "历史记录为空",
+      "pause": "暂停记录",
+      "clear": "清空剪贴板"
     },
     "menu": {
       "about": "关于 ClipIt",
@@ -115,7 +200,341 @@
       "updateAvailableText": "版本 {version} 已发布。请从 ClipIt 发布页面下载。",
       "updateAskText": "版本 {version} 已发布。打开 ClipIt 即可安装。",
       "updateInstalling": "ClipIt 正在更新",
-      "updateInstallingText": "正在安装版本 {version}。"
+      "updateInstallingText": "正在安装版本 {version}。",
+      "hotkeyTaken": "快捷键已被其他程序占用：{keys}",
+      "copyOnly": "记录已在剪贴板中。ClipIt 暂时无法粘贴，请手动粘贴。",
+      "noEntry": "没有编号为 {slot} 的记录",
+      "nothingToPaste": "历史记录中没有可粘贴的文本",
+      "clipboardCleared": "剪贴板已清空",
+      "incognitoOn": "记录已暂停",
+      "incognitoOff": "记录已恢复",
+      "batchStarted": "收集复制内容：复制各段内容后再按一次快捷键",
+      "batchJoined": "已合并为一条记录：{count}",
+      "batchEmpty": "没有复制任何内容：收集已关闭"
+    },
+    "dialog": {
+      "exportHistory": "导出历史记录",
+      "importHistory": "导入历史记录",
+      "exportSnippets": "导出模板",
+      "importSnippets": "导入模板"
+    }
+  },
+  "history": {
+    "search": "搜索历史记录",
+    "empty": "历史记录为空",
+    "copied": "已复制到剪贴板",
+    "clearClipboard": "清空剪贴板",
+    "clearHistory": "清空历史记录",
+    "clipboardCleared": "剪贴板已清空",
+    "cleared": "已删除记录：{count}",
+    "pin": "固定",
+    "unpin": "取消固定",
+    "delete": "删除",
+    "reveal": "显示",
+    "hide": "隐藏",
+    "kind": {
+      "text": "文本",
+      "link": "链接",
+      "code": "代码",
+      "image": "图片",
+      "html": "富文本",
+      "rtf": "RTF 文本",
+      "files": "文件",
+      "color": "颜色",
+      "email": "邮箱",
+      "path": "路径"
+    },
+    "title": "历史记录 · {count}",
+    "clearHistoryText": "所有未固定的记录都将被删除。此操作无法撤销。",
+    "copiedAt": "复制于 {when}",
+    "usedAt": "使用于 {when}",
+    "usedTimes": "使用次数：{count}",
+    "copyAs": "复制为",
+    "transform": "转换",
+    "deletePinned": "该记录已固定。仍要删除吗？",
+    "gone": "历史记录中已没有这条记录",
+    "noWindows": "没有可以粘贴的窗口",
+    "ocr": "识别图片中的文字",
+    "pasteInto": "粘贴到窗口…",
+    "pasteIntoPlain": "以纯文本粘贴到窗口…",
+    "pastedInto": "已粘贴到的窗口数：{count}",
+    "period": "时间范围",
+    "periods": {
+      "any": "全部时间",
+      "today": "今天",
+      "week": "7 天",
+      "month": "30 天"
+    },
+    "pinnedOnly": "仅显示已固定",
+    "qr": "二维码",
+    "qrRead": "读取二维码",
+    "secretHidden": "机密。只有在你要求时才显示。",
+    "sort": "排序",
+    "sortBy": {
+      "recent": "最近的在前",
+      "frequent": "最常用的在前",
+      "largest": "最大的在前"
+    }
+  },
+  "overlay": {
+    "search": "搜索…",
+    "empty": "这里还没有内容",
+    "emptyHint": "复制一些内容，它就会出现在这里。",
+    "nothingFound": "未找到任何内容",
+    "paste": "粘贴",
+    "copy": "仅复制，不粘贴",
+    "secret": "机密",
+    "openMain": "打开 ClipIt",
+    "incognitoOn": "记录已暂停：复制的内容不会加入历史记录。",
+    "hintMove": "选择",
+    "hintPaste": "粘贴",
+    "hintQuick": "按编号",
+    "hintClose": "关闭",
+    "allowPaste": "允许",
+    "copyOnly": "记录已在剪贴板中，请手动粘贴。",
+    "hintBack": "返回",
+    "hintMore": "更多",
+    "hintTab": "模板",
+    "more": "更多",
+    "noPastePermission": "ClipIt 暂时无法向其他程序粘贴。",
+    "pasteWith": "通过“{name}”粘贴",
+    "searchSnippets": "搜索模板…",
+    "showInMain": "在 ClipIt 中显示",
+    "snippetsHint": "模板在主窗口中创建。"
+  },
+  "welcome": {
+    "title": "欢迎使用 ClipIt",
+    "text": "请选择用来打开快速粘贴浮层的快捷键。以后可以在设置中更改。",
+    "continue": "继续",
+    "noHotkey": "不使用快捷键",
+    "own": "自定义",
+    "ownHint": "点击输入框并按下按键。",
+    "pastePlainWarning": "许多程序用这个快捷键粘贴无格式文本。只要 ClipIt 占用它，这些程序就收不到。"
+  },
+  "privacy": {
+    "capture": "记录",
+    "incognito": "不记录（无痕）",
+    "secrets": "机密",
+    "secretPolicy": "识别出的机密",
+    "secretNever": "不保存",
+    "secretMemory": "保留在内存中",
+    "secretKeep": "遮盖后存储",
+    "secretTtl": "在内存中保留的秒数",
+    "secretKeepWarn": "机密会写入磁盘，并在你显示之前以遮盖的形式呈现。",
+    "blacklist": "已屏蔽的程序",
+    "addProcess": "进程名称",
+    "blacklistHint": "在这些程序中复制的内容永远不会被记录。",
+    "clearWindowsHistory": "同时清空 Windows 剪贴板历史记录",
+    "clearWindowsHistoryHint": "“清空剪贴板”也会清空 Win+V 显示的历史记录。",
+    "incognitoHint": "开启期间，复制的任何内容都不会进入历史记录。",
+    "incognitoOn": "记录已暂停",
+    "osSearch": "在系统搜索中显示记录",
+    "osSearchAllow": "允许",
+    "osSearchAsk": "Windows 搜索会为每条非机密记录的开头字符保留自己的副本。要开启吗？",
+    "osSearchAskMac": "Spotlight 会为每条非机密记录的开头字符保留自己的副本。要开启吗？",
+    "osSearchHint": "可以从“开始”菜单找到记录。机密永远不会被传出。",
+    "osSearchHintMac": "可以在 Spotlight 中找到记录。机密永远不会被传出。",
+    "outside": "ClipIt 之外",
+    "passport": "将护照号码视为机密",
+    "passportHint": "连续十位数字往往不是护照号码，因此默认关闭。",
+    "removeSecretsConfirm": "删除并保存",
+    "removeSecretsText": "历史记录中保存着新设置不允许的机密：{count}。它们将被永久删除。",
+    "removeSecretsTitle": "要删除已保存的机密吗？",
+    "screenProtection": "在截图和屏幕共享中隐藏 ClipIt 的窗口",
+    "screenProtectionHint": "其他程序看到的是空白窗口，而不是历史记录。",
+    "secretMemoryHint": "机密在内存中保留下方指定的时间，永远不会写入磁盘。",
+    "secretNeverHint": "复制的机密不会在 ClipIt 中留下任何痕迹。",
+    "weakSecrets": "保留只是看起来像密码的内容",
+    "weakSecretsHint": "这类内容会遮盖后保存。关闭时：完全不保存。"
+  },
+  "snippets": {
+    "new": "新建模板",
+    "body": "文本",
+    "empty": "还没有模板",
+    "delete": "删除",
+    "asks": "会询问",
+    "deleteText": "要删除模板“{name}”吗？",
+    "emptyHint": "把反复输入的文本保存在这里：地址、签名、回复。",
+    "preview": "结果",
+    "search": "搜索模板",
+    "syntax": "变量：{date}、{time}、{datetime}、{clipboard}、{uuid}、{cursor}；其他任何 {name} 或 {name=默认值} 会在粘贴前询问。"
+  },
+  "guide": {
+    "overlay": {
+      "title": "快速粘贴",
+      "text": "在任意程序中按 {keys}：浮层会在其上方打开并显示最近的记录。输入文字即可搜索，用方向键选择后按 Enter，记录就会粘贴到你正在输入的位置。\nShift+Enter 以纯文本粘贴，{mod}+Enter 只复制，{mod}+1…9 按编号粘贴，{mod}+K 显示可对记录执行的全部操作，Tab 切换到模板。"
+    },
+    "search": {
+      "title": "搜索",
+      "text": "按词：匹配整个词和词的开头，速度最快。模糊：字母按顺序出现但不必相邻，例如“gthb”能找到“github”。正则表达式：用于精确的模式。\n在主窗口中，可以按类型、日期、标签和是否固定缩小搜索范围，列表可以按日期、使用频率或大小排序。"
+    },
+    "snippets": {
+      "title": "模板",
+      "text": "模板是保存下来以便反复粘贴的文本。花括号中的变量在粘贴时填入：{date}、{time} 和 {datetime} 是粘贴的时刻（冒号后可以写格式：{date:%d.%m.%Y}），{clipboard} 是剪贴板中的文本，{uuid} 是新的标识符，{cursor} 是光标停留的位置。其他任何名称，例如 {name} 或 {city=里加}，会在粘贴前询问。双花括号 {{name}} 会原样写出花括号。"
+    },
+    "actions": {
+      "title": "操作和脚本",
+      "text": "操作是在粘贴前依次应用于文本的一串步骤：改变大小写、去掉空格、编码、格式化 JSON、按正则表达式替换，或者运行你自己的脚本。\n脚本用 Lua 编写：它从变量 text 得到文本并返回新的文本。它无法访问文件、网络和系统。"
+    },
+    "batch": {
+      "title": "收集复制内容",
+      "text": "打开收集，连续复制几段内容，然后关闭收集：它们会合并成一条记录，中间用设置中的分隔符连接。"
+    },
+    "privacy": {
+      "title": "机密和隐私",
+      "text": "ClipIt 能识别密码、令牌和卡号，并根据设置不保存它们、在内存中短暂保留，或者以遮盖的形式存储。密码管理器标记为隐藏的内容永远不会被记录。无痕模式会完全暂停记录，屏蔽列表中的程序则始终不被记录。"
+    },
+    "cli": {
+      "title": "命令行",
+      "text": "脚本可以通过随 ClipIt 提供的 clipit-cli 程序使用历史记录：list、search、get、copy、add、export、import 等命令。运行“clipit-cli help”可查看完整列表；--json 会输出供其他程序使用的结果。"
+    }
+  },
+  "hotkeys": {
+    "title": "快捷键",
+    "press": "请按快捷键…",
+    "none": "无",
+    "hint": "点击输入框并按下按键。Backspace 可清除快捷键。",
+    "someTaken": "部分已被占用",
+    "quickOff": "关闭",
+    "quickHint": "不打开浮层，直接粘贴该编号的记录。",
+    "quickTaken": "已被其他程序占用：{keys}",
+    "usedBy": "ClipIt 中已在使用：{name}",
+    "state": {
+      "free": "可用",
+      "taken": "已被其他程序占用"
+    },
+    "name": {
+      "hotkeyOverlay": "打开浮层",
+      "hotkeyOpenMain": "打开主窗口",
+      "hotkeyPastePlain": "将最近的记录粘贴为纯文本",
+      "hotkeyClearClipboard": "清空剪贴板",
+      "hotkeyIncognito": "开关无痕模式",
+      "hotkeyBatch": "收集复制内容",
+      "quickPasteModifiers": "按编号粘贴"
+    }
+  },
+  "search": {
+    "mode": {
+      "words": "按词",
+      "fuzzy": "模糊",
+      "regex": "正则"
+    }
+  },
+  "secret": {
+    "none": "机密",
+    "password": "密码",
+    "token": "访问令牌",
+    "creditCard": "卡号",
+    "inn": "纳税人识别号",
+    "snils": "保险号码",
+    "passport": "护照号码"
+  },
+  "paste": {
+    "plain": "纯文本",
+    "markdown": "Markdown",
+    "html": "HTML 源码"
+  },
+  "transform": {
+    "upper": "全部大写",
+    "lower": "全部小写",
+    "title": "每个单词首字母大写",
+    "sentence": "句首字母大写",
+    "camel": "camelCase",
+    "snake": "snake_case",
+    "kebab": "kebab-case",
+    "trim": "去掉首尾空格",
+    "trimLines": "去掉每行首尾空格",
+    "collapseSpace": "合并连续空格",
+    "base64Encode": "编码为 Base64",
+    "base64Decode": "解码 Base64",
+    "urlEncode": "进行 URL 编码",
+    "urlDecode": "进行 URL 解码",
+    "jsonPretty": "格式化 JSON",
+    "jsonCompact": "压缩 JSON",
+    "regexReplace": "按正则表达式替换"
+  },
+  "batch": {
+    "active": "正在收集复制内容：{count}。关闭收集即可将它们合并为一条记录。",
+    "empty": "没有复制任何内容",
+    "finish": "结束收集",
+    "joined": "已合并为一条记录：{count}",
+    "start": "将多次复制的内容收集为一条记录"
+  },
+  "actions": {
+    "addStep": "添加步骤",
+    "delete": "删除操作",
+    "deleteText": "要删除操作“{name}”吗？",
+    "empty": "还没有操作",
+    "emptyHint": "操作会在途中改变文本：可以在浮层中通过它粘贴记录。",
+    "moveDown": "下移",
+    "moveUp": "上移",
+    "new": "新建操作",
+    "pattern": "正则表达式",
+    "replacement": "替换为",
+    "result": "结果",
+    "sample": "用一段文本试试",
+    "scriptStep": "脚本：{name}",
+    "stepCount": "步骤数：{count}",
+    "steps": "步骤"
+  },
+  "scripts": {
+    "delete": "删除脚本",
+    "deleteText": "要删除脚本“{name}”吗？",
+    "empty": "还没有脚本",
+    "emptyHint": "脚本是你自己用 Lua 编写的转换，可以作为操作的一个步骤。",
+    "hint": "Lua 5.4。文本在变量 text 中；请返回新的文本。可使用字符串、表、math 和 utf8；不能访问文件和网络；最长 0.5 秒，最多 16 MB。",
+    "new": "新建脚本",
+    "source": "代码",
+    "title": "脚本"
+  },
+  "tags": {
+    "add": "添加标签",
+    "delete": "删除标签",
+    "deleteText": "要删除标签“{name}”吗？带有它的记录会保留：{count}。",
+    "empty": "还没有标签",
+    "emptyHint": "给历史记录中的记录加上标签，方便以后查找。",
+    "entries": "记录数：{count}",
+    "hint": "直接在输入框中修改名称。删除的标签会从记录上移除，记录本身会保留。",
+    "ofEntry": "标签",
+    "typeHint": "用逗号分隔。"
+  },
+  "journal": {
+    "about": "记录",
+    "app": "程序",
+    "clear": "清空日志",
+    "clearText": "日志的所有行都将被删除。历史记录本身会保留。",
+    "cleared": "已删除行数：{count}",
+    "empty": "日志为空",
+    "entries": "记录数：{count}",
+    "hint": "日志会说明何时复制、粘贴和删除了什么。机密的文本永远不会进入日志。",
+    "keep": "记录操作日志",
+    "more": "显示更早的",
+    "off": "日志已关闭",
+    "offHint": "开启后可以查看历史记录在何时发生了什么。",
+    "size": "大小",
+    "what": "操作",
+    "when": "时间",
+    "kind": {
+      "copied": "已复制",
+      "pasted": "已粘贴",
+      "deleted": "已删除",
+      "historyCleared": "已清空历史记录",
+      "clipboardCleared": "已清空剪贴板",
+      "exported": "导出",
+      "imported": "导入",
+      "incognitoOn": "记录已暂停",
+      "incognitoOff": "记录已恢复"
+    }
+  },
+  "transfer": {
+    "export": "导出",
+    "exported": "已导出：{count}",
+    "import": "导入",
+    "imported": "已添加：{added}，已跳过：{skipped}",
+    "format": {
+      "json": "JSON：全部内容，可重新导入",
+      "csv": "CSV：表格",
+      "txt": "TXT：仅文本"
     }
   }
 }

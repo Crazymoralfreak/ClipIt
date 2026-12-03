@@ -1,19 +1,11 @@
 // Dictionaries and the lookup of texts in them. `ru.json` defines the key
 // set; every other dictionary must have exactly the same shape (checked by
 // the compiler below and by `npm run i18n:check`).
+//
+// A window loads the one language it shows: the other ten stay on disk.
 
 import type { AppError, Language } from "../types";
-import de from "./de.json";
-import en from "./en.json";
-import es from "./es.json";
-import fr from "./fr.json";
-import ja from "./ja.json";
-import ko from "./ko.json";
-import pl from "./pl.json";
-import pt from "./pt.json";
-import ru from "./ru.json";
-import tr from "./tr.json";
-import zh from "./zh.json";
+import type ru from "./ru.json";
 
 type Dictionary = typeof ru;
 
@@ -25,10 +17,31 @@ type LeafKeys<T, Prefix extends string = ""> = T extends string
 export type TKey = LeafKeys<Dictionary>;
 export type TParams = Record<string, string | number>;
 
-const dictionaries: Record<Language, Dictionary> = { ru, en, de, es, fr, pt, pl, tr, zh, ja, ko };
+const loaders: Record<Language, () => Promise<{ default: Dictionary }>> = {
+  ru: () => import("./ru.json"),
+  en: () => import("./en.json"),
+  de: () => import("./de.json"),
+  es: () => import("./es.json"),
+  fr: () => import("./fr.json"),
+  pt: () => import("./pt.json"),
+  pl: () => import("./pl.json"),
+  tr: () => import("./tr.json"),
+  zh: () => import("./zh.json"),
+  ja: () => import("./ja.json"),
+  ko: () => import("./ko.json"),
+};
 
-function lookup(dictionary: Dictionary, key: string): string | undefined {
-  let node: unknown = dictionary;
+const loaded = new Map<Language, Dictionary>();
+
+/** Reads the dictionary of a language; texts of it can be looked up once this resolves. */
+export async function loadDictionary(language: Language): Promise<void> {
+  if (!loaded.has(language)) {
+    loaded.set(language, (await loaders[language]()).default);
+  }
+}
+
+function lookup(language: Language, key: string): string | undefined {
+  let node: unknown = loaded.get(language);
   for (const part of key.split(".")) {
     if (typeof node !== "object" || node === null) {
       return undefined;
@@ -48,7 +61,7 @@ export function fill(template: string, params?: TParams): string {
 
 /** Looks a key up without type checking; returns `fallback` (or the key) when it is missing. */
 export function translate(language: Language, key: string, params?: TParams, fallback?: string): string {
-  const template = lookup(dictionaries[language], key);
+  const template = lookup(language, key);
   return template === undefined ? (fallback ?? key) : fill(template, params);
 }
 
@@ -57,7 +70,7 @@ const ERROR_DETAILS = ["path", "detail"];
 
 /** Text of an error returned by a command. */
 export function errorText(language: Language, error: AppError): string {
-  const template = lookup(dictionaries[language], `errors.${error.code}`);
+  const template = lookup(language, `errors.${error.code}`);
   if (template === undefined) {
     return translate(language, "errors.unknown", { message: error.code });
   }

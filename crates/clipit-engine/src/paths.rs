@@ -108,13 +108,21 @@ impl Paths {
         self.root.join("settings.json")
     }
 
+    pub fn history_db(&self) -> PathBuf {
+        self.root.join("history.db")
+    }
+
+    pub fn blobs(&self) -> PathBuf {
+        self.root.join("blobs")
+    }
+
     pub fn logs(&self) -> PathBuf {
         self.root.join("logs")
     }
 
     /// Creates the folders the application writes into.
     pub fn ensure(&self) -> Result<()> {
-        for folder in [self.root.clone(), self.logs()] {
+        for folder in [self.root.clone(), self.logs(), self.blobs()] {
             fs::create_dir_all(folder)?;
         }
         Ok(())
@@ -132,7 +140,12 @@ mod tests {
     #[test]
     fn files_live_under_the_root() {
         let paths = Paths::at("/data");
-        for path in [paths.settings(), paths.logs()] {
+        for path in [
+            paths.settings(),
+            paths.history_db(),
+            paths.blobs(),
+            paths.logs(),
+        ] {
             assert!(path.starts_with("/data"), "{path:?}");
         }
     }

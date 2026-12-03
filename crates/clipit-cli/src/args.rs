@@ -74,15 +74,19 @@ impl Args {
     }
 
     /// The value of an option; the last one wins when it is given twice.
-    #[cfg_attr(
-        not(test),
-        expect(dead_code, reason = "no command takes an option with a value yet")
-    )]
     pub fn option(&self, name: &str) -> Option<&str> {
         self.options
             .iter()
             .rev()
             .find(|(option, _)| option == name)
+            .map(|(_, value)| value.as_str())
+    }
+
+    /// Every value of an option that may be given several times, in order.
+    pub fn options_all<'a>(&'a self, name: &'a str) -> impl Iterator<Item = &'a str> {
+        self.options
+            .iter()
+            .filter(move |(option, _)| option == name)
             .map(|(_, value)| value.as_str())
     }
 }
@@ -115,6 +119,8 @@ mod tests {
     fn a_value_may_be_attached_and_the_last_one_wins() {
         let args = Args::parse(&words("a --limit=5 --limit 7"), &SPEC).unwrap();
         assert_eq!(args.option("limit"), Some("7"));
+        assert_eq!(args.options_all("limit").collect::<Vec<_>>(), ["5", "7"]);
+        assert_eq!(args.options_all("json").count(), 0);
     }
 
     #[test]

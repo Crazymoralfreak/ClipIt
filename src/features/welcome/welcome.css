@@ -1,0 +1,13 @@
+/* The first start. */
+
+.welcome-keys {
+  font-family: var(--mono);
+}
+
+.welcome-warning {
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--warning-soft);
+  color: var(--warning);
+  font-size: 13px;
+}

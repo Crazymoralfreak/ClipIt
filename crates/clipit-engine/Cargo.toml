@@ -10,15 +10,38 @@ repository.workspace = true
 
 [dependencies]
 clipit-core.workspace = true
+clipit-classifier.workspace = true
+clipit-storage.workspace = true
+clipit-capture.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 fastrand.workspace = true
+image.workspace = true
 tracing.workspace = true
 tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "std", "registry"] }
 tracing-appender = "0.2"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+mlua = { version = "0.12", features = ["lua54", "vendored"] }
+qrcode = { version = "0.15", default-features = false }
+rqrr = "0.11"
+syntect = { version = "5.3", default-features = false, features = ["parsing", "regex-fancy", "dump-load"] }
+
+[target.'cfg(windows)'.dependencies.windows]
+workspace = true
+features = [
+  "Foundation",
+  "Foundation_Collections",
+  "Globalization",
+  "Graphics_Imaging",
+  "Media_Ocr",
+  "Security_Cryptography",
+  "Storage_Streams",
+]
 
 [dev-dependencies]
 tempfile.workspace = true
+proptest.workspace = true
+syntect = { version = "5.3", default-features = false, features = ["parsing", "regex-fancy", "dump-load", "dump-create", "default-syntaxes", "yaml-load"] }
 
 [lints]
 workspace = true

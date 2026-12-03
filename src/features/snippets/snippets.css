@@ -1,0 +1,16 @@
+/* The snippets page. */
+
+.snippet-preview {
+  width: 100%;
+  max-height: 160px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  overflow: auto;
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

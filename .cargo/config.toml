@@ -1,0 +1,18 @@
+# How the SQLite that ClipIt carries is built.
+#
+# The search by letters and by a pattern looks through the history on
+# several connections at once. Two defaults of the bundled build make every
+# connection wait for one lock shared by all of them:
+#
+# - SQLITE_ENABLE_MEMORY_MANAGEMENT keeps the pages of every connection in
+#   one cache behind one lock. ClipIt never asks SQLite to give memory back
+#   through it, so it is turned off and every connection has a cache of
+#   its own.
+# - The count of allocated memory (MEMSTATUS) takes a lock on every
+#   allocation. ClipIt does not read that count.
+#
+# The parts of SQLite that ClipIt does not use (the old full-text index,
+# R-trees, the table of page statistics, soundex) are left out of the
+# program, which keeps it smaller.
+[env]
+LIBSQLITE3_FLAGS = "-USQLITE_ENABLE_MEMORY_MANAGEMENT -DSQLITE_DEFAULT_MEMSTATUS=0 -USQLITE_ENABLE_FTS3 -USQLITE_ENABLE_FTS3_PARENTHESIS -USQLITE_ENABLE_RTREE -USQLITE_ENABLE_DBSTAT_VTAB -USQLITE_SOUNDEX"

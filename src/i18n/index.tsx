@@ -1,8 +1,8 @@
 // The translation hook of the interface.
 
-import { createContext, useContext, useMemo, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { AppError, Language } from "../types";
-import { errorText, translate, type TKey, type TParams } from "./translate";
+import { errorText, loadDictionary, translate, type TKey, type TParams } from "./translate";
 
 export interface Translator {
   language: Language;
@@ -25,8 +25,27 @@ function createTranslator(language: Language): Translator {
 
 const I18nContext = createContext<Translator>(createTranslator("en"));
 
+/**
+ * Gives the screens below the texts of `language`. The dictionary of the
+ * first language is read before the window is drawn; after a change the old
+ * texts stay until the new dictionary has arrived.
+ */
 export function I18nProvider({ language, children }: { language: Language; children: ReactNode }) {
-  const translator = useMemo(() => createTranslator(language), [language]);
+  const [shown, setShown] = useState(language);
+
+  useEffect(() => {
+    let cancelled = false;
+    void loadDictionary(language).then(() => {
+      if (!cancelled) {
+        setShown(language);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [language]);
+
+  const translator = useMemo(() => createTranslator(shown), [shown]);
   return <I18nContext.Provider value={translator}>{children}</I18nContext.Provider>;
 }
 

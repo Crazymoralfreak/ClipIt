@@ -1,0 +1,26 @@
+/* The journal of actions. */
+
+.journal {
+  padding: 4px 8px 8px;
+  font-size: 13px;
+}
+
+.journal-when {
+  white-space: nowrap;
+  color: var(--text-dim);
+}
+
+.journal-about {
+  max-width: 360px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 12.5px;
+}
+
+.journal-more {
+  display: flex;
+  justify-content: center;
+  padding-top: 10px;
+}

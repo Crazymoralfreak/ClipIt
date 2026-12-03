@@ -1,6 +1,7 @@
 //! What ClipIt shows outside its main window: the tray icon, the menu bar of
 //! macOS and notifications, with texts from the dictionaries of the interface.
 
+pub mod hotkeys;
 pub mod menu;
 pub mod text;
 pub mod tray;

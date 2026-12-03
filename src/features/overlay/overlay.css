@@ -1,0 +1,392 @@
+/* The overlay window. */
+
+:root[data-view="overlay"] body {
+  background: var(--surface);
+}
+
+.overlay {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--surface);
+  font-size: 13px;
+}
+
+/* Search and quick actions */
+
+.overlay-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 10px 6px;
+}
+
+.overlay-search {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 4px 0 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--text-dim);
+  cursor: text;
+}
+
+.overlay-search:focus-within {
+  border-color: var(--accent);
+}
+
+.overlay-search svg {
+  flex-shrink: 0;
+}
+
+.overlay-search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.overlay-search-input::placeholder {
+  color: var(--text-dim);
+}
+
+.overlay-tools {
+  display: flex;
+  gap: 2px;
+}
+
+.overlay-tool,
+.overlay-action,
+.overlay-mode {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.overlay-tool {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+}
+
+.overlay-tool:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.overlay-tool-active,
+.overlay-tool-active:hover {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+/* How the search reads what is typed. */
+.overlay-mode {
+  min-width: 34px;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+
+.overlay-mode:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* History or snippets */
+
+.overlay-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.overlay-tab {
+  padding: 5px 10px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.overlay-tab-active {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Notes under the search */
+
+.overlay-banner,
+.overlay-status {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.overlay-banner {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.overlay-banner-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.overlay-status {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.overlay-status-error {
+  background: var(--danger-soft);
+  color: var(--danger);
+  overflow-wrap: anywhere;
+}
+
+/* Entries */
+
+.overlay-list {
+  flex: 1;
+  min-height: 0;
+  padding: 0 6px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.overlay-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 54px;
+  margin-top: 2px;
+  padding: 0 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.overlay-row-active {
+  background: var(--accent-soft);
+}
+
+.overlay-row-active .entry-icon {
+  background: var(--surface);
+  color: var(--accent);
+}
+
+.overlay-row-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.overlay-row-title,
+.overlay-row-meta {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.overlay-row-title {
+  font-size: 13.5px;
+}
+
+.overlay-row-code .overlay-row-title {
+  font-family: var(--mono);
+  font-size: 12.5px;
+}
+
+.overlay-row-meta {
+  color: var(--text-dim);
+  font-size: 11.5px;
+}
+
+.overlay-row-side {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.overlay-row-pinned {
+  display: inline-flex;
+  color: var(--accent);
+}
+
+.overlay-row-digit,
+.overlay-hint kbd {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface-2);
+  color: var(--text-dim);
+  font-family: inherit;
+  font-size: 11px;
+}
+
+.overlay-row-digit {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  line-height: 18px;
+  text-align: center;
+}
+
+/* The chosen row shows its actions where the others show their digit. */
+.overlay-row-actions {
+  display: none;
+  gap: 2px;
+}
+
+.overlay-row-active .overlay-row-actions {
+  display: flex;
+}
+
+.overlay-row-active .overlay-row-digit,
+.overlay-row-active .overlay-row-pinned {
+  display: none;
+}
+
+.overlay-action {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+}
+
+.overlay-action:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.overlay-action-active {
+  color: var(--accent);
+}
+
+.overlay-action-danger:hover {
+  color: var(--danger);
+}
+
+/* What can be done with the chosen entry */
+
+.overlay-choosing {
+  padding: 8px 8px 6px;
+  color: var(--text-dim);
+  font-size: 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.overlay-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.overlay-choice.overlay-row-active .overlay-row-digit {
+  display: inline-block;
+}
+
+/* The values of a snippet */
+
+.overlay-form {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  overflow-y: auto;
+}
+
+.overlay-form-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.overlay-form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.overlay-form-name {
+  color: var(--text-dim);
+  font-size: 12px;
+}
+
+.overlay-form-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.overlay-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 24px;
+  color: var(--text-dim);
+  text-align: center;
+}
+
+.overlay-empty-title {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Keys */
+
+.overlay-foot {
+  display: flex;
+  gap: 14px;
+  padding: 7px 12px;
+  border-top: 1px solid var(--border);
+  color: var(--text-dim);
+  font-size: 11.5px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.overlay-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.overlay-hint kbd {
+  padding: 1px 5px;
+}

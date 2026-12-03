@@ -2,6 +2,10 @@
 //! created when it is asked for and let go when it is closed, so the web view
 //! holds no memory in between.
 //!
+//! The overlay is the other window: a small list at hand. It is made hidden
+//! at the start and kept, so the shortcut shows it at once. It loads a page
+//! of its own, much lighter than the one of the main window.
+//!
 //! The size and place the user chose are stored in the settings and put back
 //! the next time the window opens.
 
@@ -11,20 +15,25 @@ use std::thread;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use tauri::{
-    AppHandle, LogicalPosition, LogicalSize, Manager, WebviewUrl, WebviewWindow,
-    WebviewWindowBuilder,
+    AppHandle, Emitter, LogicalPosition, LogicalSize, Manager, PhysicalPosition, WebviewUrl,
+    WebviewWindow, WebviewWindowBuilder,
 };
 
 use clipit_engine::settings::{MIN_WINDOW_HEIGHT, MIN_WINDOW_WIDTH};
 
-use crate::app::Core;
+use crate::app::{with_core, Core};
 
 pub const MAIN: &str = "main";
+pub const OVERLAY: &str = "overlay";
 
 const TITLE: &str = "ClipIt";
+/// The page of the overlay: a bundle of its own beside the main one.
+const OVERLAY_PAGE: &str = "overlay.html";
 /// The size of a window nobody has resized yet, in logical pixels.
 const DEFAULT_WIDTH: f64 = 1080.0;
 const DEFAULT_HEIGHT: f64 = 700.0;
+const OVERLAY_WIDTH: f64 = 480.0;
+const OVERLAY_HEIGHT: f64 = 560.0;
 /// A drag reports many sizes; the settings are written once it has settled.
 const SAVE_PAUSE: Duration = Duration::from_millis(400);
 
@@ -59,6 +68,105 @@ pub fn show_main(app: &AppHandle) {
     let _ = window.set_focus();
 }
 
+/// Whether the windows are to be kept out of screenshots and recordings.
+fn protected(app: &AppHandle) -> bool {
+    app.try_state::<Arc<Core>>()
+        .is_some_and(|core| core.engine.settings().screen_protection)
+}
+
+/// Keeps the windows of ClipIt out of screenshots and screen recordings, or
+/// lets them in again.
+pub fn protect(app: &AppHandle, protected: bool) {
+    for label in [MAIN, OVERLAY] {
+        if let Some(window) = app.get_webview_window(label) {
+            let _ = window.set_content_protected(protected);
+        }
+    }
+}
+
+/// Ensures the overlay window exists (created hidden at startup for fast open).
+pub fn ensure_overlay(app: &AppHandle) {
+    if app.get_webview_window(OVERLAY).is_some() {
+        return;
+    }
+    match WebviewWindowBuilder::new(app, OVERLAY, WebviewUrl::App(OVERLAY_PAGE.into()))
+        .title(TITLE)
+        .inner_size(OVERLAY_WIDTH, OVERLAY_HEIGHT)
+        .resizable(false)
+        .maximizable(false)
+        .minimizable(false)
+        .decorations(false)
+        .shadow(true)
+        .always_on_top(true)
+        .skip_taskbar(true)
+        .content_protected(protected(app))
+        .visible(false)
+        .build()
+    {
+        Ok(_) => {}
+        Err(error) => tracing::error!("the overlay window could not be created: {error}"),
+    }
+}
+
+/// Where the overlay goes on a screen: in the middle, a third of the way
+/// down, in physical pixels. `screen` is the position and the size of the
+/// screen, `scale` its pixels per logical pixel.
+fn overlay_place(screen: (i32, i32, u32, u32), scale: f64) -> PhysicalPosition<i32> {
+    let (left, top, width, height) = screen;
+    let own_width = OVERLAY_WIDTH * scale;
+    let own_height = OVERLAY_HEIGHT * scale;
+    let x = f64::from(left) + ((f64::from(width) - own_width) / 2.0).max(0.0);
+    let y = f64::from(top) + ((f64::from(height) - own_height) / 3.0).max(0.0);
+    PhysicalPosition::new(x.round() as i32, y.round() as i32)
+}
+
+/// Shows the overlay on the screen the pointer is on, or hides it. The window
+/// the user was typing in is remembered first: a chosen entry is pasted there.
+pub fn toggle_overlay(app: &AppHandle) {
+    ensure_overlay(app);
+    let Some(window) = app.get_webview_window(OVERLAY) else {
+        return;
+    };
+    if window.is_visible().unwrap_or(false) {
+        let _ = window.hide();
+        return;
+    }
+    with_core(app, |core| core.remember_paste_target());
+    let monitor = app
+        .cursor_position()
+        .ok()
+        .and_then(|pointer| app.monitor_from_point(pointer.x, pointer.y).ok().flatten())
+        .or_else(|| window.current_monitor().ok().flatten());
+    if let Some(monitor) = monitor {
+        let (position, size) = (monitor.position(), monitor.size());
+        let place = overlay_place(
+            (position.x, position.y, size.width, size.height),
+            monitor.scale_factor().max(0.1),
+        );
+        let _ = window.set_position(place);
+    }
+    let _ = window.show();
+    let _ = window.set_focus();
+    // The window is kept between uses: it starts every time from a clean search.
+    let _ = app.emit_to(OVERLAY, "overlay:shown", ());
+}
+
+pub fn hide_overlay(app: &AppHandle) {
+    if let Some(window) = app.get_webview_window(OVERLAY) {
+        let _ = window.hide();
+    }
+}
+
+pub fn overlay_visible(app: &AppHandle) -> bool {
+    app.get_webview_window(OVERLAY)
+        .is_some_and(|window| window.is_visible().unwrap_or(false))
+}
+
+/// Whether the main window exists, shown or not.
+pub fn main_exists(app: &AppHandle) -> bool {
+    app.get_webview_window(MAIN).is_some()
+}
+
 /// A minimized window still reports itself as visible, so both are checked.
 pub fn main_visible(app: &AppHandle) -> bool {
     app.get_webview_window(MAIN).is_some_and(|window| {
@@ -72,6 +180,7 @@ fn create(app: &AppHandle) -> tauri::Result<WebviewWindow> {
         .title(TITLE)
         .inner_size(DEFAULT_WIDTH, DEFAULT_HEIGHT)
         .min_inner_size(f64::from(MIN_WINDOW_WIDTH), f64::from(MIN_WINDOW_HEIGHT))
+        .content_protected(protected(app))
         .visible(false)
         .build()?;
     restore(app, &window);
@@ -183,4 +292,20 @@ fn millis() -> u64 {
         .map_or(0, |time| {
             u64::try_from(time.as_millis()).unwrap_or(u64::MAX)
         })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_overlay_opens_on_the_screen_it_is_asked_for() {
+        // A second screen to the left of the main one, at 150 %.
+        let place = overlay_place((-2560, 0, 2560, 1440), 1.5);
+        assert_eq!(place.x, -2560 + (2560 - 720) / 2);
+        assert_eq!(place.y, (1440 - 840) / 3);
+        // A screen smaller than the overlay: the corner stays on the screen.
+        let small = overlay_place((100, 50, 300, 200), 1.0);
+        assert_eq!((small.x, small.y), (100, 50));
+    }
 }

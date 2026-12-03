@@ -2,6 +2,9 @@
 resolver = "2"
 members = [
   "crates/clipit-core",
+  "crates/clipit-classifier",
+  "crates/clipit-storage",
+  "crates/clipit-capture",
   "crates/clipit-engine",
   "crates/clipit-cli",
   "src-tauri",
@@ -19,14 +22,22 @@ repository = "https://github.com/Crazymoralfreak/ClipIt"
 
 [workspace.dependencies]
 clipit-core = { path = "crates/clipit-core" }
+clipit-classifier = { path = "crates/clipit-classifier" }
+clipit-storage = { path = "crates/clipit-storage" }
+clipit-capture = { path = "crates/clipit-capture" }
 clipit-engine = { path = "crates/clipit-engine" }
 clipit-cli = { path = "crates/clipit-cli" }
 
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+blake3 = "1.8"
 fastrand = "2"
+image = { version = "0.25", default-features = false, features = ["bmp", "png"] }
+regex = "1"
+rusqlite = { version = "0.37", features = ["bundled"] }
 tracing = "0.1"
 tempfile = "3.27"
+proptest = "1.12"
 
 [workspace.dependencies.windows]
 version = "0.62"

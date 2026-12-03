@@ -36,6 +36,12 @@
   "kind": "rust"
  },
  {
+  "name": "arrayvec",
+  "version": "0.7.9",
+  "license": "MIT OR Apache-2.0",
+  "kind": "rust"
+ },
+ {
   "name": "atomic-waker",
   "version": "1.1.2",
   "license": "Apache-2.0 OR MIT",
@@ -60,8 +66,20 @@
   "kind": "rust"
  },
  {
+  "name": "bincode",
+  "version": "1.3.3",
+  "license": "MIT",
+  "kind": "rust"
+ },
+ {
   "name": "bit-set",
   "version": "0.11.1",
+  "license": "Apache-2.0 OR MIT",
+  "kind": "rust"
+ },
+ {
+  "name": "bit-set",
+  "version": "0.8.0",
   "license": "Apache-2.0 OR MIT",
   "kind": "rust"
  },
@@ -72,15 +90,39 @@
   "kind": "rust"
  },
  {
+  "name": "bit-vec",
+  "version": "0.8.0",
+  "license": "Apache-2.0 OR MIT",
+  "kind": "rust"
+ },
+ {
   "name": "bitflags",
   "version": "2.13.2",
   "license": "MIT OR Apache-2.0",
   "kind": "rust"
  },
  {
+  "name": "blake3",
+  "version": "1.8.9",
+  "license": "CC0-1.0 OR Apache-2.0 OR Apache-2.0 WITH LLVM-exception",
+  "kind": "rust"
+ },
+ {
   "name": "block-buffer",
   "version": "0.12.1",
   "license": "MIT OR Apache-2.0",
+  "kind": "rust"
+ },
+ {
+  "name": "borsh",
+  "version": "1.8.1",
+  "license": "MIT OR Apache-2.0",
+  "kind": "rust"
+ },
+ {
+  "name": "borsh-derive",
+  "version": "1.8.1",
+  "license": "Apache-2.0",
   "kind": "rust"
  },
  {
@@ -99,6 +141,12 @@
   "name": "bs58",
   "version": "0.5.1",
   "license": "MIT/Apache-2.0",
+  "kind": "rust"
+ },
+ {
+  "name": "bstr",
+  "version": "1.14.0",
+  "license": "MIT OR Apache-2.0",
   "kind": "rust"
  },
  {
@@ -162,6 +210,12 @@
   "kind": "rust"
  },
  {
+  "name": "cfg_aliases",
+  "version": "0.2.2",
+  "license": "MIT",
+  "kind": "rust"
+ },
+ {
   "name": "cfg-if",
   "version": "1.0.5",
   "license": "MIT OR Apache-2.0",
@@ -195,6 +249,12 @@
   "name": "cookie",
   "version": "0.18.3",
   "license": "MIT OR Apache-2.0",
+  "kind": "rust"
+ },
+ {
+  "name": "core_detect",
+  "version": "1.0.0",
+  "license": "MIT/Apache-2.0",
   "kind": "rust"
  },
  {
@@ -342,6 +402,12 @@
   "kind": "rust"
  },
  {
+  "name": "either",
+  "version": "1.19.0",
+  "license": "MIT OR Apache-2.0",
+  "kind": "rust"
+ },
+ {
   "name": "embed-resource",
   "version": "3.0.12",
   "license": "MIT",
@@ -357,6 +423,24 @@
   "name": "erased-serde",
   "version": "0.4.11",
   "license": "MIT OR Apache-2.0",
+  "kind": "rust"
+ },
+ {
+  "name": "fallible-iterator",
+  "version": "0.3.0",
+  "license": "MIT/Apache-2.0",
+  "kind": "rust"
+ },
+ {
+  "name": "fallible-streaming-iterator",
+  "version": "0.1.9",
+  "license": "MIT/Apache-2.0",
+  "kind": "rust"
+ },
+ {
+  "name": "fancy-regex",
+  "version": "0.16.2",
+  "license": "MIT",
   "kind": "rust"
  },
  {
@@ -387,6 +471,12 @@
   "name": "fnv",
   "version": "1.0.7",
   "license": "Apache-2.0 / MIT",
+  "kind": "rust"
+ },
+ {
+  "name": "foldhash",
+  "version": "0.1.5",
+  "license": "Zlib",
   "kind": "rust"
  },
  {
@@ -444,6 +534,24 @@
   "kind": "rust"
  },
  {
+  "name": "g2gen",
+  "version": "1.2.2",
+  "license": "MIT/Apache-2.0",
+  "kind": "rust"
+ },
+ {
+  "name": "g2p",
+  "version": "1.2.2",
+  "license": "MIT/Apache-2.0",
+  "kind": "rust"
+ },
+ {
+  "name": "g2poly",
+  "version": "1.2.2",
+  "license": "MIT/Apache-2.0",
+  "kind": "rust"
+ },
+ {
   "name": "getrandom",
   "version": "0.2.17",
   "license": "MIT OR Apache-2.0",
@@ -468,6 +576,12 @@
   "kind": "rust"
  },
  {
+  "name": "global-hotkey",
+  "version": "0.8.0",
+  "license": "Apache-2.0 OR MIT",
+  "kind": "rust"
+ },
+ {
   "name": "hashbrown",
   "version": "0.12.3",
   "license": "MIT OR Apache-2.0",
@@ -475,7 +589,19 @@
  },
  {
   "name": "hashbrown",
+  "version": "0.15.5",
+  "license": "MIT OR Apache-2.0",
+  "kind": "rust"
+ },
+ {
+  "name": "hashbrown",
   "version": "0.17.2",
+  "license": "MIT OR Apache-2.0",
+  "kind": "rust"
+ },
+ {
+  "name": "hashlink",
+  "version": "0.10.0",
   "license": "MIT OR Apache-2.0",
   "kind": "rust"
  },
@@ -709,6 +835,12 @@
  },
  {
   "name": "keyboard-types",
+  "version": "0.7.0",
+  "license": "MIT OR Apache-2.0",
+  "kind": "rust"
+ },
+ {
+  "name": "keyboard-types",
   "version": "0.8.3",
   "license": "MIT OR Apache-2.0",
   "kind": "rust"
@@ -723,6 +855,18 @@
   "name": "libc",
   "version": "0.2.191",
   "license": "MIT OR Apache-2.0",
+  "kind": "rust"
+ },
+ {
+  "name": "libsqlite3-sys",
+  "version": "0.35.0",
+  "license": "MIT",
+  "kind": "rust"
+ },
+ {
+  "name": "linked-hash-map",
+  "version": "0.5.6",
+  "license": "MIT/Apache-2.0",
   "kind": "rust"
  },
  {
@@ -744,9 +888,33 @@
   "kind": "rust"
  },
  {
+  "name": "lru",
+  "version": "0.18.5",
+  "license": "MIT",
+  "kind": "rust"
+ },
+ {
+  "name": "lua-src",
+  "version": "551.1.1",
+  "license": "MIT",
+  "kind": "rust"
+ },
+ {
+  "name": "luajit-src",
+  "version": "210.7.5+63c8f1a",
+  "license": "MIT",
+  "kind": "rust"
+ },
+ {
   "name": "markup5ever",
   "version": "0.40.0",
   "license": "MIT OR Apache-2.0",
+  "kind": "rust"
+ },
+ {
+  "name": "maybe-dangling",
+  "version": "0.1.2",
+  "license": "Zlib OR MIT OR Apache-2.0",
   "kind": "rust"
  },
  {
@@ -782,6 +950,18 @@
  {
   "name": "mio",
   "version": "1.2.5",
+  "license": "MIT",
+  "kind": "rust"
+ },
+ {
+  "name": "mlua",
+  "version": "0.12.3",
+  "license": "MIT",
+  "kind": "rust"
+ },
+ {
+  "name": "mlua-sys",
+  "version": "0.14.0",
   "license": "MIT",
   "kind": "rust"
  },
@@ -894,6 +1074,12 @@
   "kind": "rust"
  },
  {
+  "name": "pkg-config",
+  "version": "0.3.34",
+  "license": "MIT OR Apache-2.0",
+  "kind": "rust"
+ },
+ {
   "name": "plist",
   "version": "1.10.5",
   "license": "MIT",
@@ -924,8 +1110,20 @@
   "kind": "rust"
  },
  {
+  "name": "proc-macro-crate",
+  "version": "3.5.0",
+  "license": "MIT OR Apache-2.0",
+  "kind": "rust"
+ },
+ {
   "name": "proc-macro2",
   "version": "1.0.107",
+  "license": "MIT OR Apache-2.0",
+  "kind": "rust"
+ },
+ {
+  "name": "proptest",
+  "version": "1.12.0",
   "license": "MIT OR Apache-2.0",
   "kind": "rust"
  },
@@ -933,6 +1131,18 @@
   "name": "pxfm",
   "version": "0.1.30",
   "license": "BSD-3-Clause OR Apache-2.0",
+  "kind": "rust"
+ },
+ {
+  "name": "qrcode",
+  "version": "0.15.0",
+  "license": "MIT OR Apache-2.0",
+  "kind": "rust"
+ },
+ {
+  "name": "quick-error",
+  "version": "1.2.3",
+  "license": "MIT/Apache-2.0",
   "kind": "rust"
  },
  {
@@ -956,6 +1166,12 @@
  {
   "name": "rand_core",
   "version": "0.10.1",
+  "license": "MIT OR Apache-2.0",
+  "kind": "rust"
+ },
+ {
+  "name": "rand_xorshift",
+  "version": "0.5.0",
   "license": "MIT OR Apache-2.0",
   "kind": "rust"
  },
@@ -1014,9 +1230,27 @@
   "kind": "rust"
  },
  {
+  "name": "rfd",
+  "version": "0.17.2",
+  "license": "MIT",
+  "kind": "rust"
+ },
+ {
   "name": "ring",
   "version": "0.17.14",
   "license": "Apache-2.0 AND ISC",
+  "kind": "rust"
+ },
+ {
+  "name": "rqrr",
+  "version": "0.11.0",
+  "license": "(MIT OR Apache-2.0) AND ISC",
+  "kind": "rust"
+ },
+ {
+  "name": "rusqlite",
+  "version": "0.37.0",
+  "license": "MIT",
   "kind": "rust"
  },
  {
@@ -1059,6 +1293,12 @@
   "name": "rustversion",
   "version": "1.0.23",
   "license": "MIT OR Apache-2.0",
+  "kind": "rust"
+ },
+ {
+  "name": "rusty-fork",
+  "version": "0.3.1",
+  "license": "MIT/Apache-2.0",
   "kind": "rust"
  },
  {
@@ -1308,6 +1548,12 @@
   "kind": "rust"
  },
  {
+  "name": "syntect",
+  "version": "5.3.0",
+  "license": "MIT",
+  "kind": "rust"
+ },
+ {
   "name": "tao",
   "version": "0.38.0",
   "license": "Apache-2.0",
@@ -1346,6 +1592,12 @@
  {
   "name": "tauri-plugin-autostart",
   "version": "2.7.0",
+  "license": "Apache-2.0 OR MIT",
+  "kind": "rust"
+ },
+ {
+  "name": "tauri-plugin-global-shortcut",
+  "version": "2.4.1",
   "license": "Apache-2.0 OR MIT",
   "kind": "rust"
  },
@@ -1488,6 +1740,12 @@
   "kind": "rust"
  },
  {
+  "name": "toml_edit",
+  "version": "0.25.21+spec-1.1.0",
+  "license": "MIT OR Apache-2.0",
+  "kind": "rust"
+ },
+ {
   "name": "toml_parser",
   "version": "1.1.7+spec-1.1.0",
   "license": "MIT OR Apache-2.0",
@@ -1584,6 +1842,12 @@
   "kind": "rust"
  },
  {
+  "name": "unarray",
+  "version": "0.1.4",
+  "license": "MIT OR Apache-2.0",
+  "kind": "rust"
+ },
+ {
   "name": "unicode-ident",
   "version": "1.0.27",
   "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
@@ -1632,6 +1896,12 @@
   "kind": "rust"
  },
  {
+  "name": "vcpkg",
+  "version": "0.2.15",
+  "license": "MIT/Apache-2.0",
+  "kind": "rust"
+ },
+ {
   "name": "version_check",
   "version": "0.9.5",
   "license": "MIT/Apache-2.0",
@@ -1647,6 +1917,12 @@
   "name": "vswhom-sys",
   "version": "0.1.3",
   "license": "MIT",
+  "kind": "rust"
+ },
+ {
+  "name": "wait-timeout",
+  "version": "0.2.1",
+  "license": "MIT/Apache-2.0",
   "kind": "rust"
  },
  {
@@ -1692,6 +1968,12 @@
   "kind": "rust"
  },
  {
+  "name": "which",
+  "version": "8.0.6",
+  "license": "MIT",
+  "kind": "rust"
+ },
+ {
   "name": "winapi-util",
   "version": "0.1.11",
   "license": "Unlicense OR MIT",
@@ -1706,6 +1988,12 @@
  {
   "name": "windows",
   "version": "0.62.2",
+  "license": "MIT OR Apache-2.0",
+  "kind": "rust"
+ },
+ {
+  "name": "windows_x86_64_msvc",
+  "version": "0.52.6",
   "license": "MIT OR Apache-2.0",
   "kind": "rust"
  },
@@ -1783,7 +2071,19 @@
  },
  {
   "name": "windows-sys",
+  "version": "0.59.0",
+  "license": "MIT OR Apache-2.0",
+  "kind": "rust"
+ },
+ {
+  "name": "windows-sys",
   "version": "0.61.2",
+  "license": "MIT OR Apache-2.0",
+  "kind": "rust"
+ },
+ {
+  "name": "windows-targets",
+  "version": "0.52.6",
   "license": "MIT OR Apache-2.0",
   "kind": "rust"
  },
@@ -1821,6 +2121,12 @@
   "name": "wry",
   "version": "0.58.2",
   "license": "Apache-2.0 OR MIT",
+  "kind": "rust"
+ },
+ {
+  "name": "yaml-rust",
+  "version": "0.4.5",
+  "license": "MIT/Apache-2.0",
   "kind": "rust"
  },
  {

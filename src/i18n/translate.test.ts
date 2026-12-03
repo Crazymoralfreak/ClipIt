@@ -1,6 +1,10 @@
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { LANGUAGES } from "../types";
-import { errorText, fill, translate } from "./translate";
+import { errorText, fill, loadDictionary, translate } from "./translate";
+
+beforeAll(async () => {
+  await Promise.all(LANGUAGES.map(({ code }) => loadDictionary(code)));
+});
 
 describe("texts", () => {
   it("come in the language asked for", () => {

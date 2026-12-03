@@ -2,6 +2,7 @@
 
 import {
   useEffect,
+  useRef,
   useState,
   type ButtonHTMLAttributes,
   type InputHTMLAttributes,
@@ -77,18 +78,36 @@ interface TextAreaProps {
   rows?: number;
   placeholder?: string;
   disabled?: boolean;
+  /** Code and templates: a fixed-width font, no spell checking. */
+  mono?: boolean;
+  readOnly?: boolean;
+  label?: string;
   onBlur?: () => void;
   onKeyDown?: (event: ReactKeyboardEvent<HTMLTextAreaElement>) => void;
 }
 
-export function TextArea({ value, onChange, rows = 3, placeholder, disabled, onBlur, onKeyDown }: TextAreaProps) {
+export function TextArea({
+  value,
+  onChange,
+  rows = 3,
+  placeholder,
+  disabled,
+  mono,
+  readOnly,
+  label,
+  onBlur,
+  onKeyDown,
+}: TextAreaProps) {
   return (
     <textarea
-      className="input textarea"
+      className={cx("input", "textarea", mono && "textarea-mono")}
       value={value}
       rows={rows}
       placeholder={placeholder}
       disabled={disabled}
+      readOnly={readOnly}
+      aria-label={label}
+      spellCheck={mono ? false : undefined}
       onBlur={onBlur}
       onKeyDown={onKeyDown}
       onChange={(event) => onChange(event.target.value)}
@@ -108,9 +127,26 @@ interface NumberInputProps {
   suffix?: string;
   wide?: boolean;
   title?: string;
+  /**
+   * The number is handed over when the field is left or Enter is pressed,
+   * not while it is typed: for values that are saved at once and have a
+   * lower limit the first digit would not pass.
+   */
+  lazy?: boolean;
 }
 
-export function NumberInput({ value, onChange, min, max, step = 1, disabled, suffix, wide, title }: NumberInputProps) {
+export function NumberInput({
+  value,
+  onChange,
+  min,
+  max,
+  step = 1,
+  disabled,
+  suffix,
+  wide,
+  title,
+  lazy,
+}: NumberInputProps) {
   const [text, setText] = useState(String(value));
 
   useEffect(() => {
@@ -118,6 +154,20 @@ export function NumberInput({ value, onChange, min, max, step = 1, disabled, suf
   }, [value]);
 
   const clamp = (number: number) => Math.min(max ?? Infinity, Math.max(min ?? -Infinity, number));
+  const read = (typed: string): number | null => {
+    const parsed = Number(typed);
+    if (typed.trim() === "" || !Number.isFinite(parsed)) {
+      return null;
+    }
+    return clamp(Number.isInteger(step) ? Math.trunc(parsed) : parsed);
+  };
+  const commit = () => {
+    const typed = read(text);
+    setText(String(typed ?? value));
+    if (lazy && typed !== null && typed !== value) {
+      onChange(typed);
+    }
+  };
 
   const input = (
     <input
@@ -132,12 +182,17 @@ export function NumberInput({ value, onChange, min, max, step = 1, disabled, suf
       onChange={(event) => {
         const next = event.target.value;
         setText(next);
-        const parsed = Number(next);
-        if (next.trim() !== "" && Number.isFinite(parsed)) {
-          onChange(clamp(Number.isInteger(step) ? Math.trunc(parsed) : parsed));
+        const typed = read(next);
+        if (!lazy && typed !== null) {
+          onChange(typed);
         }
       }}
-      onBlur={() => setText(String(value))}
+      onBlur={() => (lazy ? commit() : setText(String(value)))}
+      onKeyDown={(event) => {
+        if (lazy && event.key === "Enter") {
+          commit();
+        }
+      }}
     />
   );
   if (!suffix) {
@@ -399,6 +454,98 @@ export function Progress({ done, total }: { done: number; total: number }) {
   return (
     <div className={cx("progress", total <= 0 && "progress-busy")} role="progressbar">
       <div className="progress-fill" style={{ width: `${share * 100}%` }} />
+    </div>
+  );
+}
+
+export interface MenuItem {
+  key: string;
+  label: string;
+  onSelect: () => void;
+  disabled?: boolean;
+  danger?: boolean;
+  /** A line is drawn above the item: it starts a new group. */
+  group?: boolean;
+}
+
+/** A button that opens a list of things to do. */
+export function Menu({
+  label,
+  items,
+  children,
+  small,
+  disabled,
+  align = "left",
+}: {
+  /** The accessible name of the button, and its tooltip when it shows an icon. */
+  label: string;
+  items: MenuItem[];
+  /** What the button shows; the label when nothing is given. */
+  children?: ReactNode;
+  small?: boolean;
+  disabled?: boolean;
+  align?: "left" | "right";
+}) {
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+    const onDown = (event: MouseEvent) => {
+      if (event.target instanceof Node && !box.current?.contains(event.target)) {
+        setOpen(false);
+      }
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.stopPropagation();
+        setOpen(false);
+      }
+    };
+    window.addEventListener("mousedown", onDown);
+    window.addEventListener("keydown", onKey, true);
+    return () => {
+      window.removeEventListener("mousedown", onDown);
+      window.removeEventListener("keydown", onKey, true);
+    };
+  }, [open]);
+
+  return (
+    <div className="menu" ref={box}>
+      <Button
+        small={small}
+        disabled={disabled || items.length === 0}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label={label}
+        title={children ? label : undefined}
+        className="btn-with-icon"
+        onClick={() => setOpen((current) => !current)}
+      >
+        {children ?? label}
+        <span className="menu-mark" aria-hidden="true" />
+      </Button>
+      {open ? (
+        <div className={cx("menu-list", align === "right" && "menu-list-right")} role="menu">
+          {items.map((item) => (
+            <button
+              key={item.key}
+              type="button"
+              role="menuitem"
+              className={cx("menu-item", item.danger && "menu-item-danger", item.group && "menu-item-group")}
+              disabled={item.disabled}
+              onClick={() => {
+                setOpen(false);
+                item.onSelect();
+              }}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+      ) : null}
     </div>
   );
 }

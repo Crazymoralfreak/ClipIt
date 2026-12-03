@@ -1,0 +1,28 @@
+/* The tags page. */
+
+.tags-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tags-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tags-hash {
+  color: var(--text-dim);
+}
+
+.tags-count {
+  flex-shrink: 0;
+  min-width: 90px;
+  color: var(--text-dim);
+  font-size: 12.5px;
+  text-align: right;
+}

@@ -3,11 +3,28 @@
     "cancel": "취소",
     "close": "닫기",
     "ok": "확인",
-    "openFolder": "폴더 열기"
+    "openFolder": "폴더 열기",
+    "copy": "복사",
+    "save": "저장",
+    "saved": "저장됨",
+    "delete": "삭제",
+    "remove": "제거",
+    "add": "추가",
+    "name": "이름",
+    "seconds": "초",
+    "days": "일",
+    "kb": "KB",
+    "mb": "MB"
   },
   "nav": {
     "settings": "설정",
-    "about": "정보"
+    "about": "정보",
+    "history": "기록",
+    "privacy": "개인정보 보호",
+    "snippets": "템플릿",
+    "actions": "동작",
+    "tags": "태그",
+    "journal": "기록 일지"
   },
   "update": {
     "state": {
@@ -34,7 +51,8 @@
     "noNews": "변경 내역이 비어 있습니다",
     "licenses": "라이선스",
     "libraries": "프로그램에 포함된 라이브러리: {count}",
-    "filter": "필터"
+    "filter": "필터",
+    "guide": "도움말"
   },
   "settings": {
     "interface": "인터페이스",
@@ -73,7 +91,33 @@
     "data": "데이터",
     "dataFolder": "데이터 폴더",
     "portable": "포터블 버전",
-    "logs": "로그 파일"
+    "logs": "로그 파일",
+    "history": "기록",
+    "keep": "보관",
+    "keepHint": "오래되었거나 한도를 넘은 항목은 자동으로 삭제됩니다. 고정한 항목은 절대 삭제되지 않습니다.",
+    "maxAge": "보관 기간",
+    "maxEntries": "최대 항목 수",
+    "blobsMax": "그림 저장 공간",
+    "blobsMaxHint": "그림이 이보다 많이 차지하면 가장 오래된 것부터 삭제됩니다.",
+    "maxText": "가장 큰 텍스트",
+    "maxSizeHint": "이보다 큰 복사본은 기록에 들어가지 않습니다.",
+    "maxImage": "가장 큰 그림",
+    "pasting": "붙여넣기",
+    "batchSeparator": "모은 복사본 사이",
+    "batchSeparatorHint": "한 항목으로 모은 텍스트 사이에 넣는 것입니다.",
+    "separator": {
+      "line": "줄 바꿈",
+      "blankLine": "빈 줄",
+      "space": "공백",
+      "comma": "쉼표",
+      "tab": "탭",
+      "nothing": "없음"
+    },
+    "ocrLanguage": "그림 속 텍스트의 언어",
+    "ocrLanguageAuto": "시스템이 선택",
+    "ocrLanguageHint": "그림에서 텍스트를 인식할 때 사용합니다.",
+    "transfer": "파일로 기록 옮기기",
+    "transferHint": "내보내기는 항목을 파일에 씁니다. 가져오기는 파일의 항목을 추가하고 이미 있는 것은 건너뜁니다. 비밀 정보는 내보내지 않습니다."
   },
   "errors": {
     "unknown": "오류: {message}",
@@ -83,13 +127,54 @@
     "badFile": "파일이 손상되었거나 구조를 알 수 없습니다",
     "io": "파일을 읽거나 쓰지 못했습니다",
     "newerFile": "더 최신 버전의 ClipIt에서 만든 파일입니다",
-    "notFound": "파일 또는 폴더를 찾을 수 없습니다",
-    "updatePortable": "포터블 버전은 직접 업데이트해야 합니다"
+    "notFound": "파일, 폴더 또는 항목을 찾을 수 없습니다",
+    "updatePortable": "포터블 버전은 직접 업데이트해야 합니다",
+    "db": "기록 데이터베이스 오류",
+    "badImage": "이미지를 읽을 수 없습니다",
+    "pasteFailed": "활성 창에 붙여넣지 못했습니다. 항목이 클립보드에 있으니 직접 붙여넣으세요.",
+    "clipboardBusy": "다른 프로그램이 클립보드를 사용 중입니다. 다시 시도하세요.",
+    "clipboardUnsupported": "이 시스템에서는 ClipIt이 아직 클립보드를 사용할 수 없습니다",
+    "pasteUnsupported": "이 시스템에서는 ClipIt이 아직 다른 창에 붙여넣을 수 없습니다",
+    "badBase64": "텍스트가 올바른 Base64가 아닙니다",
+    "badJson": "텍스트가 올바른 JSON이 아닙니다",
+    "badRegex": "정규식에 오류가 있습니다",
+    "dragFailed": "끌기를 시작할 수 없습니다",
+    "dragUnsupported": "이 시스템에서는 밖으로 끌어 놓을 수 없습니다",
+    "emptyName": "이름을 입력하세요",
+    "fileFailed": "파일을 읽거나 쓸 수 없습니다",
+    "hotkeyDuplicate": "두 동작의 단축키가 같습니다",
+    "hotkeyTaken": "단축키 {keys}는 다른 프로그램이 사용 중입니다",
+    "hotkeyMalformed": "{keys}는 단축키가 아닙니다",
+    "hotkeyNeedsModifier": "단축키 {keys}에는 Ctrl, Alt 또는 시스템 키가 필요합니다",
+    "noSteps": "동작에 단계가 없습니다",
+    "notText": "항목에 텍스트가 없습니다",
+    "ocrFailed": "그림의 텍스트를 인식할 수 없습니다",
+    "ocrUnavailable": "그림의 텍스트를 인식할 언어가 시스템에 설치되어 있지 않습니다",
+    "ocrUnsupported": "이 시스템에서는 그림의 텍스트를 인식할 수 없습니다",
+    "osSearchFailed": "시스템 검색을 업데이트할 수 없습니다",
+    "pasteNotAllowed": "ClipIt은 다른 프로그램에 붙여넣을 권한이 없습니다. 항목은 클립보드에 있으니 직접 붙여넣으세요.",
+    "qrEmpty": "그림에서 QR 코드를 찾지 못했습니다",
+    "qrFailed": "QR 코드를 만들 수 없습니다",
+    "qrTooLong": "텍스트가 QR 코드로 만들기에 너무 깁니다",
+    "scriptError": "스크립트 오류",
+    "scriptInUse": "스크립트가 “{name}” 동작에서 사용 중입니다",
+    "scriptMemory": "스크립트가 메모리를 너무 많이 사용해 중지되었습니다",
+    "scriptMissing": "동작이 더 이상 없는 스크립트를 사용합니다",
+    "scriptNoResult": "스크립트가 텍스트를 돌려주지 않았습니다",
+    "scriptTimeout": "스크립트가 너무 오래 실행되어 중지되었습니다",
+    "secretHidden": "항목이 비밀 정보입니다. 먼저 표시하세요",
+    "secretsWillBeRemoved": "저장된 비밀 정보가 삭제됩니다: {count}",
+    "tooLarge": "너무 큽니다. 한도는 {max} KB입니다",
+    "tooManySteps": "단계가 너무 많습니다. 최대 {max}개입니다"
   },
   "native": {
     "tray": {
       "open": "ClipIt 열기",
-      "quit": "끝내기"
+      "quit": "끝내기",
+      "image": "그림, {size}",
+      "empty": "기록이 비어 있습니다",
+      "pause": "기록 일시 중지",
+      "clear": "클립보드 비우기"
     },
     "menu": {
       "about": "ClipIt에 관하여",
@@ -115,7 +200,341 @@
       "updateAvailableText": "버전 {version}이(가) 나왔습니다. ClipIt 릴리스 페이지에서 내려받으세요.",
       "updateAskText": "버전 {version}이(가) 나왔습니다. ClipIt을 열어 설치하세요.",
       "updateInstalling": "ClipIt을 업데이트하는 중입니다",
-      "updateInstallingText": "버전 {version}을(를) 설치하고 있습니다."
+      "updateInstallingText": "버전 {version}을(를) 설치하고 있습니다.",
+      "hotkeyTaken": "다른 프로그램이 사용 중인 단축키: {keys}",
+      "copyOnly": "항목은 클립보드에 있습니다. ClipIt은 아직 붙여넣을 수 없으니 직접 붙여넣으세요.",
+      "noEntry": "{slot}번 항목이 없습니다",
+      "nothingToPaste": "기록에 붙여넣을 텍스트가 없습니다",
+      "clipboardCleared": "클립보드를 비웠습니다",
+      "incognitoOn": "기록이 일시 중지되었습니다",
+      "incognitoOff": "기록이 다시 진행됩니다",
+      "batchStarted": "복사 모으기: 조각들을 복사한 뒤 단축키를 다시 누르세요",
+      "batchJoined": "한 항목으로 모음: {count}",
+      "batchEmpty": "복사된 것이 없습니다. 모으기를 껐습니다"
+    },
+    "dialog": {
+      "exportHistory": "기록 내보내기",
+      "importHistory": "기록 가져오기",
+      "exportSnippets": "템플릿 내보내기",
+      "importSnippets": "템플릿 가져오기"
+    }
+  },
+  "history": {
+    "search": "기록 검색",
+    "empty": "기록이 비어 있습니다",
+    "copied": "클립보드에 복사했습니다",
+    "clearClipboard": "클립보드 지우기",
+    "clearHistory": "기록 지우기",
+    "clipboardCleared": "클립보드를 지웠습니다",
+    "cleared": "삭제된 항목: {count}",
+    "pin": "고정",
+    "unpin": "고정 해제",
+    "delete": "삭제",
+    "reveal": "표시",
+    "hide": "숨기기",
+    "kind": {
+      "text": "텍스트",
+      "link": "링크",
+      "code": "코드",
+      "image": "이미지",
+      "html": "서식 있는 텍스트",
+      "rtf": "RTF 텍스트",
+      "files": "파일",
+      "color": "색상",
+      "email": "이메일",
+      "path": "경로"
+    },
+    "title": "기록 · {count}",
+    "clearHistoryText": "고정되지 않은 항목이 모두 삭제됩니다. 되돌릴 수 없습니다.",
+    "copiedAt": "복사: {when}",
+    "usedAt": "사용: {when}",
+    "usedTimes": "사용 횟수: {count}",
+    "copyAs": "다른 형식으로 복사",
+    "transform": "변환",
+    "deletePinned": "고정된 항목입니다. 그래도 삭제할까요?",
+    "gone": "이 항목은 더 이상 기록에 없습니다",
+    "noWindows": "붙여넣을 창이 없습니다",
+    "ocr": "그림의 텍스트 인식",
+    "pasteInto": "창에 붙여넣기…",
+    "pasteIntoPlain": "일반 텍스트로 창에 붙여넣기…",
+    "pastedInto": "붙여넣은 창: {count}",
+    "period": "기간",
+    "periods": {
+      "any": "전체 기간",
+      "today": "오늘",
+      "week": "7일",
+      "month": "30일"
+    },
+    "pinnedOnly": "고정된 항목만",
+    "qr": "QR 코드",
+    "qrRead": "QR 코드 읽기",
+    "secretHidden": "비밀 정보입니다. 요청할 때만 표시됩니다.",
+    "sort": "정렬",
+    "sortBy": {
+      "recent": "최근 항목 먼저",
+      "frequent": "자주 쓴 항목 먼저",
+      "largest": "큰 항목 먼저"
+    }
+  },
+  "overlay": {
+    "search": "검색…",
+    "empty": "아직 아무것도 없습니다",
+    "emptyHint": "무언가를 복사하면 여기에 표시됩니다.",
+    "nothingFound": "찾은 항목이 없습니다",
+    "paste": "붙여넣기",
+    "copy": "붙여넣지 않고 복사",
+    "secret": "비밀",
+    "openMain": "ClipIt 열기",
+    "incognitoOn": "기록이 일시 중지되었습니다. 복사한 내용이 기록에 추가되지 않습니다.",
+    "hintMove": "선택",
+    "hintPaste": "붙여넣기",
+    "hintQuick": "번호로",
+    "hintClose": "닫기",
+    "allowPaste": "허용",
+    "copyOnly": "항목은 클립보드에 있습니다. 직접 붙여넣으세요.",
+    "hintBack": "뒤로",
+    "hintMore": "더 보기",
+    "hintTab": "템플릿",
+    "more": "더 보기",
+    "noPastePermission": "ClipIt은 아직 다른 프로그램에 붙여넣을 수 없습니다.",
+    "pasteWith": "“{name}” 동작으로 붙여넣기",
+    "searchSnippets": "템플릿 검색…",
+    "showInMain": "ClipIt에서 보기",
+    "snippetsHint": "템플릿은 기본 창에서 만듭니다."
+  },
+  "welcome": {
+    "title": "ClipIt에 오신 것을 환영합니다",
+    "text": "빠른 붙여넣기 오버레이를 여는 단축키를 고르세요. 나중에 설정에서 바꿀 수 있습니다.",
+    "continue": "계속",
+    "noHotkey": "단축키 없이",
+    "own": "직접 지정",
+    "ownHint": "입력란을 클릭하고 키를 누르세요.",
+    "pastePlainWarning": "많은 프로그램이 이 단축키로 서식 없는 텍스트를 붙여넣습니다. ClipIt이 쓰는 동안에는 그 프로그램들에 전달되지 않습니다."
+  },
+  "privacy": {
+    "capture": "기록",
+    "incognito": "기록 안 함(시크릿)",
+    "secrets": "비밀 정보",
+    "secretPolicy": "감지된 비밀 정보",
+    "secretNever": "저장하지 않음",
+    "secretMemory": "메모리에 보관",
+    "secretKeep": "가린 상태로 저장",
+    "secretTtl": "메모리에 두는 시간(초)",
+    "secretKeepWarn": "비밀 정보는 디스크에 기록되며 직접 표시할 때까지 가려진 상태로 보입니다.",
+    "blacklist": "차단한 프로그램",
+    "addProcess": "프로세스 이름",
+    "blacklistHint": "이 프로그램들에서 복사한 것은 절대 기록하지 않습니다.",
+    "clearWindowsHistory": "Windows 클립보드 기록도 비우기",
+    "clearWindowsHistoryHint": "“클립보드 비우기”가 Win+V에 보이는 기록도 함께 비웁니다.",
+    "incognitoHint": "켜져 있는 동안에는 복사한 것이 기록에 들어가지 않습니다.",
+    "incognitoOn": "기록이 일시 중지되었습니다",
+    "osSearch": "시스템 검색에 항목 표시",
+    "osSearchAllow": "허용",
+    "osSearchAsk": "Windows 검색이 비밀 정보가 아닌 각 항목의 앞 글자들을 따로 보관합니다. 켤까요?",
+    "osSearchAskMac": "Spotlight가 비밀 정보가 아닌 각 항목의 앞 글자들을 따로 보관합니다. 켤까요?",
+    "osSearchHint": "시작 메뉴에서 항목을 찾을 수 있습니다. 비밀 정보는 절대 전달되지 않습니다.",
+    "osSearchHintMac": "Spotlight에서 항목을 찾을 수 있습니다. 비밀 정보는 절대 전달되지 않습니다.",
+    "outside": "ClipIt 밖",
+    "passport": "여권 번호를 비밀 정보로 취급",
+    "passportHint": "연속된 열 자리 숫자는 여권이 아닌 경우가 많아 기본적으로 꺼져 있습니다.",
+    "removeSecretsConfirm": "삭제하고 저장",
+    "removeSecretsText": "새 설정이 허용하지 않는 비밀 정보가 기록에 있습니다: {count}. 영구적으로 삭제됩니다.",
+    "removeSecretsTitle": "저장된 비밀 정보를 삭제할까요?",
+    "screenProtection": "스크린샷과 화면 공유에서 ClipIt 창 숨기기",
+    "screenProtectionHint": "다른 프로그램에는 기록 대신 빈 창이 보입니다.",
+    "secretMemoryHint": "비밀 정보는 아래에 정한 시간 동안 메모리에 남고 디스크에는 기록되지 않습니다.",
+    "secretNeverHint": "복사한 비밀 정보는 ClipIt에 흔적을 남기지 않습니다.",
+    "weakSecrets": "비밀번호처럼 보이기만 하는 것도 보관",
+    "weakSecretsHint": "이런 복사본은 가린 상태로 보관합니다. 끄면 전혀 보관하지 않습니다."
+  },
+  "snippets": {
+    "new": "새 템플릿",
+    "body": "텍스트",
+    "empty": "아직 템플릿이 없습니다",
+    "delete": "삭제",
+    "asks": "물어보는 값",
+    "deleteText": "“{name}” 템플릿을 삭제할까요?",
+    "emptyHint": "되풀이해서 입력하는 텍스트를 여기에 보관하세요. 주소, 서명, 답장 같은 것들입니다.",
+    "preview": "결과",
+    "search": "템플릿 검색",
+    "syntax": "변수: {date}, {time}, {datetime}, {clipboard}, {uuid}, {cursor}. 그 밖의 {name}이나 {name=기본값}은 붙여넣기 전에 물어봅니다."
+  },
+  "guide": {
+    "overlay": {
+      "title": "빠른 붙여넣기",
+      "text": "어느 프로그램에서든 {keys}를 누르면 최근 항목이 담긴 오버레이가 그 위에 열립니다. 입력해서 검색하고 화살표로 고른 뒤 Enter를 누르면 입력하던 곳에 항목이 붙여넣어집니다.\nShift+Enter는 일반 텍스트로 붙여넣고, {mod}+Enter는 복사만 하며, {mod}+1…9는 번호로 붙여넣고, {mod}+K는 항목으로 할 수 있는 모든 작업을 보여 주고, Tab은 템플릿으로 전환합니다."
+    },
+    "search": {
+      "title": "검색",
+      "text": "단어: 단어 전체와 단어의 앞부분을 찾으며 가장 빠릅니다. 퍼지: 글자가 순서대로 있되 붙어 있지 않아도 됩니다. “gthb”로 “github”를 찾습니다. 정규식: 정확한 패턴에 씁니다.\n기본 창에서는 종류, 날짜, 태그, 고정 여부로 검색을 좁히고 목록을 날짜, 사용 빈도, 크기 순으로 정렬할 수 있습니다."
+    },
+    "snippets": {
+      "title": "템플릿",
+      "text": "템플릿은 다시 붙여넣으려고 보관하는 텍스트입니다. 중괄호 안의 변수는 붙여넣을 때 채워집니다. {date}, {time}, {datetime}은 붙여넣는 시점이고(콜론 뒤에 형식을 쓸 수 있습니다: {date:%d.%m.%Y}), {clipboard}는 클립보드의 텍스트, {uuid}는 새 식별자, {cursor}는 커서가 남는 자리입니다. {name}이나 {city=리가} 같은 다른 이름은 붙여넣기 전에 물어봅니다. 이중 중괄호 {{name}}은 중괄호를 그대로 씁니다."
+    },
+    "actions": {
+      "title": "동작과 스크립트",
+      "text": "동작은 붙여넣기 전에 텍스트에 차례로 적용되는 단계들의 묶음입니다. 대소문자 바꾸기, 공백 제거, 인코딩, JSON 정리, 정규식으로 바꾸기, 직접 만든 스크립트 실행이 가능합니다.\n스크립트는 Lua로 작성합니다. 변수 text로 텍스트를 받아 새 텍스트를 돌려줍니다. 파일, 네트워크, 시스템에는 접근할 수 없습니다."
+    },
+    "batch": {
+      "title": "복사 모으기",
+      "text": "모으기를 켜고 여러 조각을 연달아 복사한 뒤 끄면, 설정의 구분자로 이어진 하나의 항목이 됩니다."
+    },
+    "privacy": {
+      "title": "비밀 정보와 개인정보 보호",
+      "text": "ClipIt은 비밀번호, 토큰, 카드 번호를 알아보고 설정에 따라 저장하지 않거나, 잠시 메모리에만 두거나, 가린 상태로 저장합니다. 비밀번호 관리자가 숨김으로 표시한 것은 절대 기록하지 않습니다. 시크릿 모드는 기록을 완전히 멈추고, 차단 목록의 프로그램은 전혀 기록하지 않습니다."
+    },
+    "cli": {
+      "title": "명령줄",
+      "text": "ClipIt과 함께 제공되는 clipit-cli 프로그램으로 스크립트에서 기록을 쓸 수 있습니다. list, search, get, copy, add, export, import 등의 명령이 있습니다. 전체 목록은 “clipit-cli help”로 볼 수 있고, --json은 다른 프로그램을 위한 결과를 출력합니다."
+    }
+  },
+  "hotkeys": {
+    "title": "단축키",
+    "press": "단축키를 누르세요…",
+    "none": "없음",
+    "hint": "입력란을 클릭하고 키를 누르세요. Backspace는 단축키를 지웁니다.",
+    "someTaken": "일부가 사용 중입니다",
+    "quickOff": "끔",
+    "quickHint": "오버레이를 열지 않고 해당 번호의 항목을 붙여넣습니다.",
+    "quickTaken": "다른 프로그램이 사용 중: {keys}",
+    "usedBy": "ClipIt에서 이미 사용 중: {name}",
+    "state": {
+      "free": "사용 가능",
+      "taken": "다른 프로그램이 사용 중"
+    },
+    "name": {
+      "hotkeyOverlay": "오버레이 열기",
+      "hotkeyOpenMain": "기본 창 열기",
+      "hotkeyPastePlain": "최근 항목을 일반 텍스트로 붙여넣기",
+      "hotkeyClearClipboard": "클립보드 비우기",
+      "hotkeyIncognito": "시크릿 모드 켜고 끄기",
+      "hotkeyBatch": "복사 모으기",
+      "quickPasteModifiers": "번호로 붙여넣기"
+    }
+  },
+  "search": {
+    "mode": {
+      "words": "단어",
+      "fuzzy": "퍼지",
+      "regex": "정규식"
+    }
+  },
+  "secret": {
+    "none": "비밀 정보",
+    "password": "비밀번호",
+    "token": "액세스 토큰",
+    "creditCard": "카드 번호",
+    "inn": "납세자 번호",
+    "snils": "보험 번호",
+    "passport": "여권 번호"
+  },
+  "paste": {
+    "plain": "일반 텍스트",
+    "markdown": "Markdown",
+    "html": "HTML 소스"
+  },
+  "transform": {
+    "upper": "모두 대문자",
+    "lower": "모두 소문자",
+    "title": "단어마다 첫 글자 대문자",
+    "sentence": "문장 첫 글자 대문자",
+    "camel": "camelCase",
+    "snake": "snake_case",
+    "kebab": "kebab-case",
+    "trim": "양 끝 공백 제거",
+    "trimLines": "각 줄의 양 끝 공백 제거",
+    "collapseSpace": "연속된 공백 합치기",
+    "base64Encode": "Base64로 인코딩",
+    "base64Decode": "Base64 디코딩",
+    "urlEncode": "URL용으로 인코딩",
+    "urlDecode": "URL 디코딩",
+    "jsonPretty": "JSON 정리",
+    "jsonCompact": "JSON 압축",
+    "regexReplace": "정규식으로 바꾸기"
+  },
+  "batch": {
+    "active": "복사를 모으는 중: {count}. 끄면 한 항목으로 합쳐집니다.",
+    "empty": "복사된 것이 없습니다",
+    "finish": "모으기 끝내기",
+    "joined": "한 항목으로 모음: {count}",
+    "start": "여러 복사본을 한 항목으로 모으기"
+  },
+  "actions": {
+    "addStep": "단계 추가",
+    "delete": "동작 삭제",
+    "deleteText": "“{name}” 동작을 삭제할까요?",
+    "empty": "아직 동작이 없습니다",
+    "emptyHint": "동작은 도중에 텍스트를 바꿉니다. 오버레이에서 항목을 동작을 거쳐 붙여넣을 수 있습니다.",
+    "moveDown": "아래로",
+    "moveUp": "위로",
+    "new": "새 동작",
+    "pattern": "정규식",
+    "replacement": "바꿀 내용",
+    "result": "결과",
+    "sample": "텍스트로 시험",
+    "scriptStep": "스크립트: {name}",
+    "stepCount": "단계: {count}",
+    "steps": "단계"
+  },
+  "scripts": {
+    "delete": "스크립트 삭제",
+    "deleteText": "“{name}” 스크립트를 삭제할까요?",
+    "empty": "아직 스크립트가 없습니다",
+    "emptyHint": "스크립트는 Lua로 직접 만드는 변환이며 동작의 단계가 될 수 있습니다.",
+    "hint": "Lua 5.4. 텍스트는 변수 text에 있습니다. 새 텍스트를 돌려주세요. 문자열, 테이블, math, utf8을 쓸 수 있고 파일과 네트워크는 쓸 수 없습니다. 최대 0.5초, 16 MB입니다.",
+    "new": "새 스크립트",
+    "source": "코드",
+    "title": "스크립트"
+  },
+  "tags": {
+    "add": "태그 추가",
+    "delete": "태그 삭제",
+    "deleteText": "“{name}” 태그를 삭제할까요? 이 태그가 붙은 항목은 남습니다: {count}.",
+    "empty": "아직 태그가 없습니다",
+    "emptyHint": "태그는 나중에 찾기 쉽도록 기록의 항목에 붙입니다.",
+    "entries": "항목: {count}",
+    "hint": "이름은 입력란에서 바로 바꿉니다. 삭제한 태그는 항목에서 떼어지고 항목은 남습니다.",
+    "ofEntry": "태그",
+    "typeHint": "쉼표로 구분합니다."
+  },
+  "journal": {
+    "about": "항목",
+    "app": "프로그램",
+    "clear": "일지 지우기",
+    "clearText": "일지의 모든 줄이 삭제됩니다. 기록 자체는 남습니다.",
+    "cleared": "삭제된 줄: {count}",
+    "empty": "일지가 비어 있습니다",
+    "entries": "항목: {count}",
+    "hint": "일지는 무엇이 언제 복사되고 붙여넣어지고 삭제되었는지 알려 줍니다. 비밀 정보의 텍스트는 절대 들어가지 않습니다.",
+    "keep": "동작 일지 남기기",
+    "more": "이전 내용 보기",
+    "off": "일지가 꺼져 있습니다",
+    "offHint": "켜면 기록에 언제 무슨 일이 있었는지 볼 수 있습니다.",
+    "size": "크기",
+    "what": "동작",
+    "when": "시각",
+    "kind": {
+      "copied": "복사",
+      "pasted": "붙여넣기",
+      "deleted": "삭제",
+      "historyCleared": "기록 지움",
+      "clipboardCleared": "클립보드 비움",
+      "exported": "내보내기",
+      "imported": "가져오기",
+      "incognitoOn": "기록 일시 중지",
+      "incognitoOff": "기록 재개"
+    }
+  },
+  "transfer": {
+    "export": "내보내기",
+    "exported": "내보낸 항목: {count}",
+    "import": "가져오기",
+    "imported": "추가: {added}, 건너뜀: {skipped}",
+    "format": {
+      "json": "JSON: 전체, 다시 가져올 수 있음",
+      "csv": "CSV: 표",
+      "txt": "TXT: 텍스트만"
     }
   }
 }

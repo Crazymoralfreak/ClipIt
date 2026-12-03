@@ -19,15 +19,23 @@ tauri-build = { version = "2", features = [] }
 [dependencies]
 clipit-core.workspace = true
 clipit-engine.workspace = true
+clipit-capture.workspace = true
 clipit-cli.workspace = true
 tauri = { version = "2", features = ["tray-icon", "image-png"] }
 tauri-plugin-single-instance = "2"
 tauri-plugin-autostart = "2"
 tauri-plugin-notification = "2"
 tauri-plugin-updater = "2"
+tauri-plugin-global-shortcut = "2"
+# The file dialogs. Without the default features there is no GTK in the
+# dependency tree, which Tauri brings in a version of its own.
+rfd = { version = "0.17", default-features = false }
 serde.workspace = true
 serde_json.workspace = true
 tracing.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.56"
 
 [target.'cfg(windows)'.dependencies.windows]
 workspace = true
@@ -35,7 +43,13 @@ features = [
   "Win32_Foundation",
   "Win32_Globalization",
   "Win32_System_Console",
+  "Win32_System_DataExchange",
+  "Win32_System_Memory",
+  "Win32_UI_WindowsAndMessaging",
 ]
+
+[dev-dependencies]
+tempfile.workspace = true
 
 [lints]
 workspace = true

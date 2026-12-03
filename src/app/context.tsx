@@ -12,15 +12,27 @@ export interface ConfirmOptions {
   danger?: boolean;
 }
 
+/** An entry the main window was asked to show, e.g. from the search of the system. */
+export interface Wanted {
+  id: number;
+  /** Tells two requests for the same entry apart. */
+  turn: number;
+}
+
 export interface AppContextValue {
   info: AppInfo;
   settings: Settings;
-  /** Saves and applies settings; shows the error and resolves to `false` when the core refuses. */
+  /**
+   * Saves and applies settings; shows the error and resolves to `false` when
+   * the core refuses. When the new settings would remove kept secrets the
+   * user is asked first.
+   */
   saveSettings: (next: Settings) => Promise<boolean>;
   update: UpdateStatus;
 
   page: Page;
   navigate: (page: Page) => void;
+  wanted: Wanted | null;
 
   confirm: (options: ConfirmOptions) => Promise<boolean>;
   notify: (text: string) => void;

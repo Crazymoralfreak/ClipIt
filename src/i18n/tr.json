@@ -3,11 +3,28 @@
     "cancel": "İptal",
     "close": "Kapat",
     "ok": "Tamam",
-    "openFolder": "Klasör aç"
+    "openFolder": "Klasör aç",
+    "copy": "Kopyala",
+    "save": "Kaydet",
+    "saved": "Kaydedildi",
+    "delete": "Sil",
+    "remove": "Kaldır",
+    "add": "Ekle",
+    "name": "Ad",
+    "seconds": "sn",
+    "days": "gün",
+    "kb": "KB",
+    "mb": "MB"
   },
   "nav": {
     "settings": "Ayarlar",
-    "about": "Hakkında"
+    "about": "Hakkında",
+    "history": "Geçmiş",
+    "privacy": "Gizlilik",
+    "snippets": "Şablonlar",
+    "actions": "Eylemler",
+    "tags": "Etiketler",
+    "journal": "Günlük"
   },
   "update": {
     "state": {
@@ -34,7 +51,8 @@
     "noNews": "Değişiklik listesi boş",
     "licenses": "Lisanslar",
     "libraries": "Programdaki kitaplıklar: {count}",
-    "filter": "Süzgeç"
+    "filter": "Süzgeç",
+    "guide": "Yardım"
   },
   "settings": {
     "interface": "Arayüz",
@@ -73,7 +91,33 @@
     "data": "Veriler",
     "dataFolder": "Veri klasörü",
     "portable": "Taşınabilir sürüm",
-    "logs": "Günlük dosyaları"
+    "logs": "Günlük dosyaları",
+    "history": "Geçmiş",
+    "keep": "Saklama",
+    "keepHint": "Eski ve fazla kayıtlar kendiliğinden silinir. Sabitlenenler hiçbir zaman silinmez.",
+    "maxAge": "En fazla",
+    "maxEntries": "En fazla kayıt sayısı",
+    "blobsMax": "Resimler için alan",
+    "blobsMaxHint": "Resimler daha fazla yer kapladığında en eskileri silinir.",
+    "maxText": "En büyük metin",
+    "maxSizeHint": "Daha büyük bir kopya geçmişe alınmaz.",
+    "maxImage": "En büyük resim",
+    "pasting": "Yapıştırma",
+    "batchSeparator": "Toplanan kopyaların arasında",
+    "batchSeparatorHint": "Tek kayıtta toplanan metinlerin arasına konulan şey.",
+    "separator": {
+      "line": "Yeni satır",
+      "blankLine": "Boş satır",
+      "space": "Boşluk",
+      "comma": "Virgül",
+      "tab": "Sekme",
+      "nothing": "Hiçbir şey"
+    },
+    "ocrLanguage": "Resimlerdeki metnin dili",
+    "ocrLanguageAuto": "Sistem seçer",
+    "ocrLanguageHint": "Resimdeki metin tanınırken kullanılır.",
+    "transfer": "Dosyada geçmiş",
+    "transferHint": "Dışa aktarma kayıtları bir dosyaya yazar; içe aktarma dosyadaki kayıtları ekler ve zaten bulunanları atlar. Gizli veriler dışa aktarılmaz."
   },
   "errors": {
     "unknown": "Hata: {message}",
@@ -83,13 +127,54 @@
     "badFile": "Dosya bozuk veya yapısı bilinmiyor",
     "io": "Dosya okunamadı veya yazılamadı",
     "newerFile": "Dosya, ClipIt’in daha yeni bir sürümüyle oluşturulmuş",
-    "notFound": "Dosya veya klasör bulunamadı",
-    "updatePortable": "Taşınabilir sürüm elle güncellenir"
+    "notFound": "Dosya, klasör veya kayıt bulunamadı",
+    "updatePortable": "Taşınabilir sürüm elle güncellenir",
+    "db": "Geçmiş veritabanı hatası",
+    "badImage": "Görsel okunamadı",
+    "pasteFailed": "Etkin pencereye yapıştırılamadı. Kayıt panoda — elle yapıştırın.",
+    "clipboardBusy": "Pano başka bir program tarafından kullanılıyor. Yeniden deneyin.",
+    "clipboardUnsupported": "ClipIt bu sistemde panoyla henüz çalışamıyor",
+    "pasteUnsupported": "ClipIt bu sistemde başka pencerelere henüz yapıştıramıyor",
+    "badBase64": "Metin geçerli bir Base64 değil",
+    "badJson": "Metin geçerli bir JSON değil",
+    "badRegex": "Düzenli ifade hatalı",
+    "dragFailed": "Sürükleme başlatılamadı",
+    "dragUnsupported": "Dışarı sürükleme bu sistemde kullanılamıyor",
+    "emptyName": "Bir ad girin",
+    "fileFailed": "Dosya okunamadı veya yazılamadı",
+    "hotkeyDuplicate": "İki eylemin kısayolu aynı",
+    "hotkeyTaken": "{keys} kısayolunu başka bir program kullanıyor",
+    "hotkeyMalformed": "{keys} bir kısayol değil",
+    "hotkeyNeedsModifier": "{keys} kısayolu için Ctrl, Alt veya sistem tuşu gerekir",
+    "noSteps": "Eylemde adım yok",
+    "notText": "Kayıtta metin yok",
+    "ocrFailed": "Resimdeki metin tanınamadı",
+    "ocrUnavailable": "Sistemde resimlerdeki metni tanımak için bir dil yüklü değil",
+    "ocrUnsupported": "Resimlerdeki metni tanıma bu sistemde kullanılamıyor",
+    "osSearchFailed": "Sistemin araması güncellenemedi",
+    "pasteNotAllowed": "ClipIt’in başka programlara yapıştırma izni yok. Kayıt panoda; elle yapıştırın.",
+    "qrEmpty": "Resimde QR kodu bulunamadı",
+    "qrFailed": "QR kodu oluşturulamadı",
+    "qrTooLong": "Metin bir QR kodu için fazla uzun",
+    "scriptError": "Betik hatası",
+    "scriptInUse": "Betik “{name}” eyleminde kullanılıyor",
+    "scriptMemory": "Betik çok fazla bellek kullandı ve durduruldu",
+    "scriptMissing": "Eylem artık var olmayan bir betiği kullanıyor",
+    "scriptNoResult": "Betik metin döndürmedi",
+    "scriptTimeout": "Betik çok uzun çalıştı ve durduruldu",
+    "secretHidden": "Kayıt gizli bir veri: önce gösterin",
+    "secretsWillBeRemoved": "Saklanan gizli veriler silinecek: {count}",
+    "tooLarge": "Çok büyük: sınır {max} KB",
+    "tooManySteps": "Çok fazla adım: en çok {max}"
   },
   "native": {
     "tray": {
       "open": "ClipIt’i aç",
-      "quit": "Çıkış"
+      "quit": "Çıkış",
+      "image": "Resim, {size}",
+      "empty": "Geçmiş boş",
+      "pause": "Kaydı duraklat",
+      "clear": "Panoyu temizle"
     },
     "menu": {
       "about": "ClipIt Hakkında",
@@ -115,7 +200,341 @@
       "updateAvailableText": "{version} sürümü çıktı. ClipIt sürümler sayfasından indirin.",
       "updateAskText": "{version} sürümü yayımlandı. Kurmak için ClipIt’i açın.",
       "updateInstalling": "ClipIt güncelleniyor",
-      "updateInstallingText": "{version} sürümü kuruluyor."
+      "updateInstallingText": "{version} sürümü kuruluyor.",
+      "hotkeyTaken": "Kısayolları başka programlar kullanıyor: {keys}",
+      "copyOnly": "Kayıt panoda. ClipIt henüz yapıştıramıyor; elle yapıştırın.",
+      "noEntry": "{slot} numaralı kayıt yok",
+      "nothingToPaste": "Geçmişte yapıştırılacak metin yok",
+      "clipboardCleared": "Pano temizlendi",
+      "incognitoOn": "Kayıt duraklatıldı",
+      "incognitoOff": "Kayıt yeniden sürüyor",
+      "batchStarted": "Kopyaları toplama: parçaları kopyalayın ve kısayola yeniden basın",
+      "batchJoined": "Tek kayıtta toplandı: {count}",
+      "batchEmpty": "Hiçbir şey kopyalanmadı: toplama kapalı"
+    },
+    "dialog": {
+      "exportHistory": "Geçmişi dışa aktar",
+      "importHistory": "Geçmişi içe aktar",
+      "exportSnippets": "Şablonları dışa aktar",
+      "importSnippets": "Şablonları içe aktar"
+    }
+  },
+  "history": {
+    "search": "Geçmişte ara",
+    "empty": "Geçmiş boş",
+    "copied": "Panoya kopyalandı",
+    "clearClipboard": "Panoyu temizle",
+    "clearHistory": "Geçmişi temizle",
+    "clipboardCleared": "Pano temizlendi",
+    "cleared": "Silinen kayıt: {count}",
+    "pin": "Sabitle",
+    "unpin": "Sabitlemeyi kaldır",
+    "delete": "Sil",
+    "reveal": "Göster",
+    "hide": "Gizle",
+    "kind": {
+      "text": "Metin",
+      "link": "Bağlantı",
+      "code": "Kod",
+      "image": "Görsel",
+      "html": "Biçimli metin",
+      "rtf": "RTF metni",
+      "files": "Dosyalar",
+      "color": "Renk",
+      "email": "E-posta",
+      "path": "Yol"
+    },
+    "title": "Geçmiş · {count}",
+    "clearHistoryText": "Sabitlenmemiş tüm kayıtlar silinecek. Bu geri alınamaz.",
+    "copiedAt": "Kopyalandı: {when}",
+    "usedAt": "kullanıldı: {when}",
+    "usedTimes": "kullanım: {count}",
+    "copyAs": "Şu biçimde kopyala",
+    "transform": "Dönüştür",
+    "deletePinned": "Kayıt sabitlenmiş. Yine de silinsin mi?",
+    "gone": "Bu kayıt artık geçmişte yok",
+    "noWindows": "Yapıştırılabilecek pencere yok",
+    "ocr": "Resimdeki metni tanı",
+    "pasteInto": "Pencerelere yapıştır…",
+    "pasteIntoPlain": "Pencerelere düz metin olarak yapıştır…",
+    "pastedInto": "Yapıştırılan pencere: {count}",
+    "period": "Dönem",
+    "periods": {
+      "any": "Tüm zamanlar",
+      "today": "Bugün",
+      "week": "7 gün",
+      "month": "30 gün"
+    },
+    "pinnedOnly": "Yalnızca sabitlenenler",
+    "qr": "QR kodu",
+    "qrRead": "QR kodunu oku",
+    "secretHidden": "Gizli veri. Yalnızca siz istediğinizde gösterilir.",
+    "sort": "Sıra",
+    "sortBy": {
+      "recent": "Önce yeniler",
+      "frequent": "Önce sık kullanılanlar",
+      "largest": "Önce büyükler"
+    }
+  },
+  "overlay": {
+    "search": "Ara…",
+    "empty": "Henüz bir şey yok",
+    "emptyHint": "Bir şey kopyalayın, burada görünecek.",
+    "nothingFound": "Sonuç bulunamadı",
+    "paste": "Yapıştır",
+    "copy": "Yapıştırmadan kopyala",
+    "secret": "Gizli veri",
+    "openMain": "ClipIt’i aç",
+    "incognitoOn": "Kayıt duraklatıldı: kopyaladıklarınız geçmişe eklenmiyor.",
+    "hintMove": "seç",
+    "hintPaste": "yapıştır",
+    "hintQuick": "numarayla",
+    "hintClose": "kapat",
+    "allowPaste": "İzin ver",
+    "copyOnly": "Kayıt panoda; elle yapıştırın.",
+    "hintBack": "geri",
+    "hintMore": "daha fazla",
+    "hintTab": "şablonlar",
+    "more": "Daha fazla",
+    "noPastePermission": "ClipIt henüz başka programlara yapıştıramıyor.",
+    "pasteWith": "“{name}” ile yapıştır",
+    "searchSnippets": "Şablonlarda ara…",
+    "showInMain": "ClipIt’te göster",
+    "snippetsHint": "Şablonlar ana pencerede oluşturulur."
+  },
+  "welcome": {
+    "title": "ClipIt’e hoş geldiniz",
+    "text": "Hızlı yapıştırma katmanını açan kısayolu seçin. Sonradan ayarlardan değiştirebilirsiniz.",
+    "continue": "Devam",
+    "noHotkey": "Kısayol olmadan",
+    "own": "Kendi kısayolunuz",
+    "ownHint": "Alana tıklayın ve tuşlara basın.",
+    "pastePlainWarning": "Birçok program bu kısayolla metni biçimlendirmesiz yapıştırır. ClipIt onu tuttuğu sürece onlara ulaşmaz."
+  },
+  "privacy": {
+    "capture": "Kayıt",
+    "incognito": "Kaydetme (gizli mod)",
+    "secrets": "Gizli veriler",
+    "secretPolicy": "Tanınan gizli veriler",
+    "secretNever": "Saklama",
+    "secretMemory": "Bellekte tut",
+    "secretKeep": "Maske altında sakla",
+    "secretTtl": "Bellekte kalma süresi, saniye",
+    "secretKeepWarn": "Gizli veriler diske yazılır ve siz açana kadar maske altında gösterilir.",
+    "blacklist": "Engellenen programlar",
+    "addProcess": "İşlem adı",
+    "blacklistHint": "Bu programlarda kopyalananlar hiçbir zaman kaydedilmez.",
+    "clearWindowsHistory": "Windows pano geçmişini de temizle",
+    "clearWindowsHistoryHint": "“Panoyu temizle”, Win+V’nin gösterdiği geçmişi de boşaltır.",
+    "incognitoHint": "Açık olduğu sürece kopyalanan hiçbir şey geçmişe girmez.",
+    "incognitoOn": "Kayıt duraklatıldı",
+    "osSearch": "Kayıtları sistemin aramasında göster",
+    "osSearchAllow": "İzin ver",
+    "osSearchAsk": "Windows Arama, gizli veri olmayan her kaydın ilk karakterlerinin kendi kopyasını saklayacak. Açılsın mı?",
+    "osSearchAskMac": "Spotlight, gizli veri olmayan her kaydın ilk karakterlerinin kendi kopyasını saklayacak. Açılsın mı?",
+    "osSearchHint": "Kayıtlar Başlat menüsünden bulunabilir. Gizli veriler hiçbir zaman aktarılmaz.",
+    "osSearchHintMac": "Kayıtlar Spotlight’ta bulunabilir. Gizli veriler hiçbir zaman aktarılmaz.",
+    "outside": "ClipIt’in dışında",
+    "passport": "Pasaport numaralarını gizli veri say",
+    "passportHint": "Art arda on rakam çoğu zaman pasaport değildir; bu yüzden varsayılan olarak kapalıdır.",
+    "removeSecretsConfirm": "Sil ve kaydet",
+    "removeSecretsText": "Geçmişte yeni ayarların izin vermediği gizli veriler var: {count}. Kalıcı olarak silinecekler.",
+    "removeSecretsTitle": "Saklanan gizli veriler silinsin mi?",
+    "screenProtection": "ClipIt pencerelerini ekran görüntülerinden ve ekran paylaşımından gizle",
+    "screenProtectionHint": "Diğer programlar geçmiş yerine boş bir pencere görür.",
+    "secretMemoryHint": "Gizli veri aşağıda belirtilen süre boyunca bellekte kalır ve diske hiç yazılmaz.",
+    "secretNeverHint": "Kopyalanan gizli veri ClipIt’te iz bırakmaz.",
+    "weakSecrets": "Yalnızca parolaya benzeyenleri sakla",
+    "weakSecretsHint": "Bu kopyalar maske altında saklanır. Kapalıysa hiç saklanmaz."
+  },
+  "snippets": {
+    "new": "Yeni şablon",
+    "body": "Metin",
+    "empty": "Henüz şablon yok",
+    "delete": "Sil",
+    "asks": "Sorar",
+    "deleteText": "“{name}” şablonu silinsin mi?",
+    "emptyHint": "Tekrar tekrar yazdığınız metinleri burada saklayın: bir adres, bir imza, bir yanıt.",
+    "preview": "Sonuç",
+    "search": "Şablonlarda ara",
+    "syntax": "Değişkenler: {date}, {time}, {datetime}, {clipboard}, {uuid}, {cursor}; başka her {name} veya {name=değer} yapıştırmadan önce sorulur."
+  },
+  "guide": {
+    "overlay": {
+      "title": "Hızlı yapıştırma",
+      "text": "Herhangi bir programda {keys} tuşlarına basın: son kayıtların bulunduğu katman programın üzerinde açılır. Aramak için yazın, oklarla seçin ve Enter’a basın; kayıt, yazdığınız yere yapıştırılır.\nShift+Enter düz metin olarak yapıştırır, {mod}+Enter yalnızca kopyalar, {mod}+1…9 numaraya göre yapıştırır, {mod}+K kayıtla yapılabilecek her şeyi gösterir, Tab şablonlara geçer."
+    },
+    "search": {
+      "title": "Arama",
+      "text": "Sözcüklerle: tam sözcükler ve sözcük başları, en hızlısı. Bulanık: harfler sırayla ama yan yana olmadan; “gthb”, “github”ı bulur. Düzenli ifade: kesin kalıplar için.\nAna pencerede arama türe, tarihe, etikete ve sabitlemeye göre daraltılır; liste tarihe, kullanım sıklığına veya boyuta göre sıralanır."
+    },
+    "snippets": {
+      "title": "Şablonlar",
+      "text": "Şablon, yeniden yapıştırmak için saklanan bir metindir. Süslü parantez içindeki değişkenler yapıştırırken doldurulur: {date}, {time} ve {datetime} yapıştırma anıdır (iki noktadan sonra biçim verilebilir: {date:%d.%m.%Y}), {clipboard} panodaki metindir, {uuid} yeni bir kimliktir, {cursor} imlecin kalacağı yerdir. {name} veya {city=Riga} gibi başka her ad yapıştırmadan önce sorulur. Çift parantez {{name}} parantezleri olduğu gibi yazar."
+    },
+    "actions": {
+      "title": "Eylemler ve betikler",
+      "text": "Eylem, metne yapıştırılmadan önce uygulanan adımlar zinciridir: büyük-küçük harfi değiştirmek, boşlukları kırpmak, kodlamak, JSON biçimlendirmek, düzenli ifadeyle değiştirmek veya kendi betiğinizi çalıştırmak.\nBetik Lua ile yazılır: metni text değişkeninde alır ve yenisini döndürür. Dosyalara, ağa ve sisteme erişimi yoktur."
+    },
+    "batch": {
+      "title": "Kopyaları toplama",
+      "text": "Toplamayı açın, art arda birkaç parça kopyalayın ve kapatın: ayarlardaki ayırıcıyla birleştirilmiş tek bir kayıt olurlar."
+    },
+    "privacy": {
+      "title": "Gizli veriler ve gizlilik",
+      "text": "ClipIt parolaları, belirteçleri ve kart numaralarını tanır; ayarlara göre bunları saklamaz, kısa süre bellekte tutar veya maske altında saklar. Parola yöneticilerinin gizli olarak işaretledikleri hiçbir zaman kaydedilmez. Gizli mod kaydı tümüyle duraklatır, engel listesindeki programlar ise hiç kaydedilmez."
+    },
+    "cli": {
+      "title": "Komut satırı",
+      "text": "Geçmiş, ClipIt ile birlikte gelen clipit-cli programı aracılığıyla betiklerin kullanımına açıktır: list, search, get, copy, add, export, import ve diğer komutlar. Tam listeyi “clipit-cli help” gösterir; --json sonucu başka programlar için yazdırır."
+    }
+  },
+  "hotkeys": {
+    "title": "Kısayollar",
+    "press": "Bir kısayola basın…",
+    "none": "Yok",
+    "hint": "Bir alana tıklayın ve tuşlara basın. Backspace kısayolu kaldırır.",
+    "someTaken": "Bazıları kullanımda",
+    "quickOff": "Kapalı",
+    "quickHint": "Katmanı açmadan bu numaradaki kaydı yapıştırır.",
+    "quickTaken": "Başka bir program kullanıyor: {keys}",
+    "usedBy": "ClipIt bunu zaten kullanıyor: {name}",
+    "state": {
+      "free": "Boş",
+      "taken": "Başka bir program kullanıyor"
+    },
+    "name": {
+      "hotkeyOverlay": "Katmanı aç",
+      "hotkeyOpenMain": "Ana pencereyi aç",
+      "hotkeyPastePlain": "Son kaydı düz metin olarak yapıştır",
+      "hotkeyClearClipboard": "Panoyu temizle",
+      "hotkeyIncognito": "Gizli modu aç ve kapat",
+      "hotkeyBatch": "Kopyaları topla",
+      "quickPasteModifiers": "Numaraya göre yapıştırma"
+    }
+  },
+  "search": {
+    "mode": {
+      "words": "Sözcükler",
+      "fuzzy": "Bulanık",
+      "regex": "Regex"
+    }
+  },
+  "secret": {
+    "none": "Gizli veri",
+    "password": "Parola",
+    "token": "Erişim belirteci",
+    "creditCard": "Kart numarası",
+    "inn": "Vergi numarası",
+    "snils": "Sigorta numarası",
+    "passport": "Pasaport numarası"
+  },
+  "paste": {
+    "plain": "Düz metin",
+    "markdown": "Markdown",
+    "html": "HTML kaynağı"
+  },
+  "transform": {
+    "upper": "BÜYÜK HARF",
+    "lower": "küçük harf",
+    "title": "Her Sözcük Büyük Harfle",
+    "sentence": "Cümle düzeni",
+    "camel": "camelCase",
+    "snake": "snake_case",
+    "kebab": "kebab-case",
+    "trim": "Uçlardaki boşlukları kırp",
+    "trimLines": "Satır uçlarındaki boşlukları kırp",
+    "collapseSpace": "Yinelenen boşlukları birleştir",
+    "base64Encode": "Base64 olarak kodla",
+    "base64Decode": "Base64 kodunu çöz",
+    "urlEncode": "URL için kodla",
+    "urlDecode": "URL kodunu çöz",
+    "jsonPretty": "JSON’u biçimlendir",
+    "jsonCompact": "JSON’u sıkıştır",
+    "regexReplace": "Düzenli ifadeyle değiştir"
+  },
+  "batch": {
+    "active": "Kopyalar toplanıyor: {count}. Tek kayıtta birleştirmek için toplamayı kapatın.",
+    "empty": "Hiçbir şey kopyalanmadı",
+    "finish": "Toplamayı bitir",
+    "joined": "Tek kayıtta toplandı: {count}",
+    "start": "Birkaç kopyayı tek kayıtta topla"
+  },
+  "actions": {
+    "addStep": "Adım ekle",
+    "delete": "Eylemi sil",
+    "deleteText": "“{name}” eylemi silinsin mi?",
+    "empty": "Henüz eylem yok",
+    "emptyHint": "Eylem metni yolda değiştirir: bir kayıt katmandan onun aracılığıyla yapıştırılabilir.",
+    "moveDown": "Aşağı",
+    "moveUp": "Yukarı",
+    "new": "Yeni eylem",
+    "pattern": "Düzenli ifade",
+    "replacement": "Yerine konacak metin",
+    "result": "Sonuç",
+    "sample": "Bir metinde dene",
+    "scriptStep": "Betik: {name}",
+    "stepCount": "Adım: {count}",
+    "steps": "Adımlar"
+  },
+  "scripts": {
+    "delete": "Betiği sil",
+    "deleteText": "“{name}” betiği silinsin mi?",
+    "empty": "Henüz betik yok",
+    "emptyHint": "Betik, bir eylemin adımı olabilen, Lua ile yazılmış kendi dönüşümünüzdür.",
+    "hint": "Lua 5.4. Metin text değişkenindedir; yeni metni döndürün. Dizgiler, tablolar, math ve utf8 kullanılabilir; dosya ve ağ yok; en çok 0,5 sn ve 16 MB.",
+    "new": "Yeni betik",
+    "source": "Kod",
+    "title": "Betikler"
+  },
+  "tags": {
+    "add": "Etiket ekle",
+    "delete": "Etiketi sil",
+    "deleteText": "“{name}” etiketi silinsin mi? Etiketi taşıyan kayıtlar kalır: {count}.",
+    "empty": "Henüz etiket yok",
+    "emptyHint": "Etiketler, sonradan bulmak için geçmişteki kayıtlara verilir.",
+    "entries": "Kayıt: {count}",
+    "hint": "Ad doğrudan alanında değiştirilir. Silinen etiket kayıtlardan kaldırılır; kayıtlar kalır.",
+    "ofEntry": "Etiketler",
+    "typeHint": "Virgülle ayırın."
+  },
+  "journal": {
+    "about": "Kayıt",
+    "app": "Program",
+    "clear": "Günlüğü temizle",
+    "clearText": "Günlüğün tüm satırları silinecek. Geçmişin kendisi kalır.",
+    "cleared": "Silinen satır: {count}",
+    "empty": "Günlük boş",
+    "entries": "Kayıt: {count}",
+    "hint": "Günlük neyin ne zaman kopyalandığını, yapıştırıldığını ve silindiğini anlatır. Gizli verinin metni ona hiçbir zaman girmez.",
+    "keep": "Eylem günlüğü tut",
+    "more": "Daha eskileri göster",
+    "off": "Günlük kapalı",
+    "offHint": "Geçmişe ne zaman ne olduğunu görmek için açın.",
+    "size": "Boyut",
+    "what": "Eylem",
+    "when": "Ne zaman",
+    "kind": {
+      "copied": "Kopyalandı",
+      "pasted": "Yapıştırıldı",
+      "deleted": "Silindi",
+      "historyCleared": "Geçmiş temizlendi",
+      "clipboardCleared": "Pano temizlendi",
+      "exported": "Dışa aktarma",
+      "imported": "İçe aktarma",
+      "incognitoOn": "Kayıt duraklatıldı",
+      "incognitoOff": "Kayıt sürdürüldü"
+    }
+  },
+  "transfer": {
+    "export": "Dışa aktar",
+    "exported": "Dışa aktarılan: {count}",
+    "import": "İçe aktar",
+    "imported": "Eklenen: {added}, atlanan: {skipped}",
+    "format": {
+      "json": "JSON: her şey, yeniden içe aktarılabilir",
+      "csv": "CSV: tablo",
+      "txt": "TXT: yalnızca metinler"
     }
   }
 }
