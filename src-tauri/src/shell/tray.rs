@@ -54,9 +54,7 @@ pub fn create(
             }
         });
     if menu_bar {
-        builder = builder
-            .icon(Image::from_bytes(TEMPLATE_ICON)?)
-            .icon_as_template(true);
+        builder = builder.icon_templated(Image::from_bytes(TEMPLATE_ICON)?);
     } else if let Some(icon) = app.default_window_icon() {
         builder = builder.icon(icon.clone());
     }
