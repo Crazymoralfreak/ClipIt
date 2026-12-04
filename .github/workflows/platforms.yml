@@ -37,21 +37,27 @@ jobs:
             arch: x64
             tests: true
             sccache: true
+            pgo: true
           - name: Windows_ARM64
             os: windows-11-arm
             arch: arm64
             tests: false
             sccache: false
+            # The instrumented compiler on this runner dies with
+            # STATUS_ACCESS_VIOLATION; the release is built without a profile.
+            pgo: false
           - name: MacOS_Silicon
             os: macos-latest
             arch: darwin-aarch64
             tests: true
             sccache: true
+            pgo: true
           - name: MacOS_Intel
             os: macos-15-intel
             arch: darwin-x86_64
             tests: false
             sccache: true
+            pgo: true
     defaults:
       run:
         shell: bash
@@ -113,6 +119,7 @@ jobs:
       # run only reports. Everything built after this step, the program and
       # the command line, is compiled with the profile.
       - name: Collect a profile
+        if: matrix.pgo
         run: |
           set -euo pipefail
           # The folders as the compiler and the shell both read them: on
@@ -125,24 +132,8 @@ jobs:
           sysroot=$(folder "$(rustc --print sysroot)")
           mkdir -p "$profiles"
           # A folder of its own: what counts its runs is not what is released.
-          # On Windows ARM the instrumented compiler sometimes dies with
-          # STATUS_ACCESS_VIOLATION; a second or third attempt usually works.
-          code=1
-          for attempt in 1 2 3; do
-            if RUSTFLAGS="-Cprofile-generate=$profiles" \
-              cargo build --release --locked -p clipit-cli --target-dir target/pgo
-            then
-              code=0
-              break
-            fi
-            code=$?
-            echo "profile-generate attempt ${attempt} failed (${code})"
-            rm -rf target/pgo
-            sleep 5
-          done
-          if [ "$code" -ne 0 ]; then
-            exit "$code"
-          fi
+          RUSTFLAGS="-Cprofile-generate=$profiles" \
+            cargo build --release --locked -p clipit-cli --target-dir target/pgo
           target/pgo/release/clipit-cli bench --count 20000 --report-only
           profdata=$(find "$sysroot/lib" -type f -name 'llvm-profdata*' | head -n 1)
           if [ -z "$profdata" ]; then
