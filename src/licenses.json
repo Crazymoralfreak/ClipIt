@@ -547,12 +547,6 @@
  },
  {
   "name": "foldhash",
-  "version": "0.1.5",
-  "license": "Zlib",
-  "kind": "rust"
- },
- {
-  "name": "foldhash",
   "version": "0.2.0",
   "license": "Zlib",
   "kind": "rust"
@@ -667,19 +661,13 @@
  },
  {
   "name": "hashbrown",
-  "version": "0.15.5",
-  "license": "MIT OR Apache-2.0",
-  "kind": "rust"
- },
- {
-  "name": "hashbrown",
   "version": "0.17.2",
   "license": "MIT OR Apache-2.0",
   "kind": "rust"
  },
  {
   "name": "hashlink",
-  "version": "0.10.0",
+  "version": "0.12.2",
   "license": "MIT OR Apache-2.0",
   "kind": "rust"
  },
@@ -943,7 +931,7 @@
  },
  {
   "name": "libsqlite3-sys",
-  "version": "0.35.0",
+  "version": "0.40.0",
   "license": "MIT",
   "kind": "rust"
  },
@@ -1345,7 +1333,7 @@
  },
  {
   "name": "rusqlite",
-  "version": "0.37.0",
+  "version": "0.43.0",
   "license": "MIT",
   "kind": "rust"
  },
