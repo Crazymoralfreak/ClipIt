@@ -941,7 +941,9 @@ fn a_full_history_that_removes_nothing_keeps_no_new_copy() {
         .add_text("made by hand", &fixture.settings)
         .unwrap_err();
     assert_eq!(refused.code, "historyFull");
-    // What is kept already needs no room: it moves up.
+    // What is kept already needs no room: it moves up. The order of the
+    // list is by the millisecond, so the copy is made in a later one.
+    std::thread::sleep(std::time::Duration::from_millis(5));
     assert!(matches!(fixture.take("first"), Taken::Kept(entry) if entry.id == first.id));
     assert_eq!(fixture.all()[0].id, first.id);
     // The limits that are over are left alone as well: nothing is removed.
