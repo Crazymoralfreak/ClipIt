@@ -88,6 +88,20 @@ export interface AppInfo {
   canPaste: boolean;
 }
 
+/** What is done when the history reaches a limit: the oldest entries go, or nothing new is kept. */
+export type Overflow = "deleteOldest" | "stop";
+
+export const OVERFLOWS: readonly Overflow[] = ["deleteOldest", "stop"];
+
+/** How much the history holds. */
+export interface HistoryUsage {
+  entries: number;
+  /** Pictures as their files, texts as their characters. */
+  bytes: number;
+  /** A new copy is not kept: the limits leave no room for it. */
+  full: boolean;
+}
+
 export interface Settings {
   /** A language code, or an empty string for the language of the system. */
   language: string;
@@ -110,7 +124,9 @@ export interface Settings {
   windowMaximized: boolean;
   historyMaxAgeDays: number | null;
   historyMaxEntries: number | null;
-  blobsMaxMb: number;
+  /** The most the history holds, texts and pictures together; `null` for no limit. */
+  historyMaxMb: number | null;
+  historyOverflow: Overflow;
   secretPolicy: SecretPolicy;
   secretTtlSecs: number;
   incognito: boolean;

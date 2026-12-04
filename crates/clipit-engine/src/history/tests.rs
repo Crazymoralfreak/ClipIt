@@ -35,6 +35,13 @@ impl Fixture {
             .unwrap()
     }
 
+    /// What becomes of a text that is copied.
+    fn take(&self, text: &str) -> Taken {
+        self.history
+            .take(RawClip::text(text), &self.settings)
+            .unwrap()
+    }
+
     fn all(&self) -> Vec<Entry> {
         self.history
             .list(&Query {
@@ -72,6 +79,21 @@ fn png(width: u32, height: u32, colour: [u8; 4]) -> Vec<u8> {
     let image = DynamicImage::ImageRgba8(RgbaImage::from_pixel(width, height, Rgba(colour)));
     let mut bytes = Vec::new();
     image
+        .write_to(&mut Cursor::new(&mut bytes), image::ImageFormat::Png)
+        .unwrap();
+    bytes
+}
+
+/// A picture no packing makes smaller: every pixel is its own.
+fn noise(width: u32, height: u32) -> Vec<u8> {
+    let mut state = 0x2545_f491_u32;
+    let image = RgbaImage::from_fn(width, height, |_, _| {
+        state = state.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+        let [red, green, blue, _] = state.to_be_bytes();
+        Rgba([red, green, blue, 255])
+    });
+    let mut bytes = Vec::new();
+    DynamicImage::ImageRgba8(image)
         .write_to(&mut Cursor::new(&mut bytes), image::ImageFormat::Png)
         .unwrap();
     bytes
@@ -866,6 +888,110 @@ fn the_limits_of_the_settings_trim_the_history() {
         .map(|entry| entry.preview)
         .collect();
     assert_eq!(previews, ["entry 5", "entry 4", "entry 3"]);
+}
+
+#[test]
+fn the_size_limit_counts_texts_and_pictures_together() {
+    let mut fixture = fixture();
+    fixture.settings.history_max_mb = Some(1);
+    let picture = fixture
+        .history
+        .ingest(
+            RawClip::image(ImageFormat::Png, noise(300, 300)),
+            &fixture.settings,
+        )
+        .unwrap()
+        .unwrap();
+    let kilobytes = picture.size_bytes / 1024;
+    assert!((250..400).contains(&kilobytes), "{kilobytes} KB");
+    // Three texts of 300 KB: with the picture they are over one megabyte.
+    let text = |index: usize| format!("{index} {}", "word ".repeat(60_000));
+    let first = fixture.copy(&text(1));
+    let second = fixture.copy(&text(2));
+    assert_eq!(fixture.all().len(), 3);
+    let third = fixture.copy(&text(3));
+    // The oldest entry made room, and it was the picture.
+    let ids: Vec<i64> = fixture.all().iter().map(|entry| entry.id).collect();
+    assert_eq!(ids, [third.id, second.id, first.id]);
+    let usage = fixture.history.usage(&fixture.settings).unwrap();
+    assert_eq!(usage.entries, 3);
+    assert!(usage.bytes <= 1024 * 1024 && !usage.full, "{usage:?}");
+    // Without the limit nothing goes.
+    fixture.settings.history_max_mb = None;
+    fixture.copy(&text(4));
+    assert_eq!(fixture.all().len(), 4);
+}
+
+#[test]
+fn a_full_history_that_removes_nothing_keeps_no_new_copy() {
+    let mut fixture = fixture();
+    fixture.settings.history_max_entries = Some(2);
+    fixture.settings.history_overflow = Overflow::Stop;
+    let first = fixture.copy("first");
+    assert!(!fixture.history.usage(&fixture.settings).unwrap().full);
+    fixture.copy("second");
+    assert!(fixture.history.usage(&fixture.settings).unwrap().full);
+
+    assert_eq!(fixture.take("third"), Taken::NoRoom);
+    assert_eq!(fixture.all().len(), 2);
+    assert!(fixture.history.usage(&fixture.settings).unwrap().full);
+    // What the user asks to keep is refused aloud.
+    let refused = fixture
+        .history
+        .add_text("made by hand", &fixture.settings)
+        .unwrap_err();
+    assert_eq!(refused.code, "historyFull");
+    // What is kept already needs no room: it moves up.
+    assert!(matches!(fixture.take("first"), Taken::Kept(entry) if entry.id == first.id));
+    assert_eq!(fixture.all()[0].id, first.id);
+    // The limits that are over are left alone as well: nothing is removed.
+    fixture.settings.history_max_entries = Some(1);
+    assert_eq!(
+        fixture.history.purge(&fixture.settings, now_ms()).unwrap(),
+        0
+    );
+    assert_eq!(fixture.all().len(), 2);
+
+    // The user makes room, and the next copy is kept.
+    fixture.settings.history_max_entries = Some(2);
+    assert_eq!(fixture.take("third"), Taken::NoRoom);
+    assert!(fixture.history.delete(first.id, &fixture.settings).unwrap());
+    assert!(!fixture.history.usage(&fixture.settings).unwrap().full);
+    assert!(matches!(fixture.take("third"), Taken::Kept(_)));
+    assert_eq!(fixture.all().len(), 2);
+}
+
+#[test]
+fn pinned_entries_that_fill_the_history_leave_no_room() {
+    let mut fixture = fixture();
+    fixture.settings.history_max_entries = Some(3);
+    let first = fixture.copy("first");
+    let second = fixture.copy("second");
+    fixture.history.pin(first.id, true).unwrap();
+    fixture.history.pin(second.id, true).unwrap();
+    // One place is left for what is not pinned: the newest copy has it.
+    fixture.copy("third");
+    let fourth = fixture.copy("fourth");
+    let previews = |fixture: &Fixture| -> Vec<String> {
+        fixture
+            .all()
+            .into_iter()
+            .map(|entry| entry.preview)
+            .collect()
+    };
+    assert_eq!(previews(&fixture), ["second", "first", "fourth"]);
+    assert!(!fixture.history.usage(&fixture.settings).unwrap().full);
+
+    // With the last place pinned too, a copy has nowhere to go, and the
+    // entries that are kept are not removed for nothing.
+    fixture.history.pin(fourth.id, true).unwrap();
+    assert_eq!(fixture.take("fifth"), Taken::NoRoom);
+    assert_eq!(previews(&fixture).len(), 3);
+    assert!(fixture.history.usage(&fixture.settings).unwrap().full);
+    fixture.history.pin(fourth.id, false).unwrap();
+    assert!(!fixture.history.usage(&fixture.settings).unwrap().full);
+    fixture.copy("fifth");
+    assert_eq!(previews(&fixture), ["second", "first", "fifth"]);
 }
 
 #[test]

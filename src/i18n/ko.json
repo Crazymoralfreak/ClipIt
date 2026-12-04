@@ -94,11 +94,19 @@
     "logs": "로그 파일",
     "history": "기록",
     "keep": "보관",
-    "keepHint": "오래되었거나 한도를 넘은 항목은 자동으로 삭제됩니다. 고정한 항목은 절대 삭제되지 않습니다.",
     "maxAge": "보관 기간",
     "maxEntries": "최대 항목 수",
-    "blobsMax": "그림 저장 공간",
-    "blobsMaxHint": "그림이 이보다 많이 차지하면 가장 오래된 것부터 삭제됩니다.",
+    "maxSize": "최대 용량",
+    "usage": "현재 기록: 항목 {count}개, {size}",
+    "overflow": "한도에 도달하면",
+    "overflowName": {
+      "deleteOldest": "가장 오래된 항목 삭제",
+      "stop": "새 항목을 저장하지 않음"
+    },
+    "overflowHint": {
+      "deleteOldest": "고정되지 않은 가장 오래된 항목부터 자동으로 삭제됩니다. 고정한 항목은 절대 삭제되지 않습니다. 고정한 항목만으로 한도가 차면 새 복사본은 저장되지 않으며 ClipIt이 알려 줍니다.",
+      "stop": "개수나 용량 때문에 삭제되는 항목은 없습니다. 공간을 비울 때까지 새 복사본은 저장되지 않으며 ClipIt이 알려 줍니다. 보관 기간이 지난 항목은 계속 삭제됩니다."
+    },
     "maxText": "가장 큰 텍스트",
     "maxSizeHint": "이보다 큰 복사본은 기록에 들어가지 않습니다.",
     "maxImage": "가장 큰 그림",
@@ -142,6 +150,7 @@
     "dragUnsupported": "이 시스템에서는 밖으로 끌어 놓을 수 없습니다",
     "emptyName": "이름을 입력하세요",
     "fileFailed": "파일을 읽거나 쓸 수 없습니다",
+    "historyFull": "기록이 가득 찼습니다. 공간을 비우거나 설정에서 한도를 늘리세요",
     "hotkeyDuplicate": "두 동작의 단축키가 같습니다",
     "hotkeyTaken": "단축키 {keys}는 다른 프로그램이 사용 중입니다",
     "hotkeyMalformed": "{keys}는 단축키가 아닙니다",
@@ -210,7 +219,8 @@
       "incognitoOff": "기록이 다시 진행됩니다",
       "batchStarted": "복사 모으기: 조각들을 복사한 뒤 단축키를 다시 누르세요",
       "batchJoined": "한 항목으로 모음: {count}",
-      "batchEmpty": "복사된 것이 없습니다. 모으기를 껐습니다"
+      "batchEmpty": "복사된 것이 없습니다. 모으기를 껐습니다",
+      "historyFull": "기록이 가득 찼습니다. 새 복사본은 저장되지 않습니다. 공간을 비우거나 설정에서 한도를 늘리세요."
     },
     "dialog": {
       "exportHistory": "기록 내보내기",
@@ -246,6 +256,7 @@
     },
     "title": "기록 · {count}",
     "clearHistoryText": "고정되지 않은 항목이 모두 삭제됩니다. 되돌릴 수 없습니다.",
+    "full": "기록이 가득 찼습니다. 새 복사본은 저장되지 않습니다. 필요 없는 항목을 삭제하거나 설정에서 한도를 늘리세요.",
     "copiedAt": "복사: {when}",
     "usedAt": "사용: {when}",
     "usedTimes": "사용 횟수: {count}",

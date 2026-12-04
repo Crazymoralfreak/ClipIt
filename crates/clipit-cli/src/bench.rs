@@ -293,6 +293,7 @@ fn measure(count: u64, folder: &Path) -> Result<Report> {
     let settings = engine.update_settings(|settings| {
         settings.history_max_entries = None;
         settings.history_max_age_days = None;
+        settings.history_max_mb = None;
     })?;
 
     let mut texts = Texts::new();

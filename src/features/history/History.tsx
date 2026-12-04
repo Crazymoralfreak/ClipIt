@@ -24,6 +24,7 @@ import { entryTitle, moveActive, relativeTime, sizeLabel } from "./entryView";
 import { sinceDays, type Filter } from "./list";
 import { Preview } from "./Preview";
 import { useHistoryList } from "./useHistoryList";
+import { useHistoryUsage } from "./useHistoryUsage";
 import "./history.css";
 
 const ROW = 56;
@@ -47,7 +48,6 @@ export default function HistoryPage() {
   const [chosen, setChosen] = useState<number | null>(null);
   const [tags, setTags] = useState<Tag[]>([]);
   const [actions, setActions] = useState<Action[]>([]);
-  const [total, setTotal] = useState<number | null>(null);
   const [now, setNow] = useState(() => Date.now());
   /** The row the keyboard moved to: the list scrolls to keep it in view. */
   const [reveal, setReveal] = useState<number | undefined>(undefined);
@@ -72,13 +72,12 @@ export default function HistoryPage() {
 
   const loadTags = useCallback(() => void api.tagsList().then(setTags).catch(showError), [showError]);
   const loadActions = useCallback(() => void api.actionsList().then(setActions).catch(showError), [showError]);
-  const loadTotal = useCallback(() => void api.historyCount().then(setTotal).catch(showError), [showError]);
+  const usage = useHistoryUsage(showError);
 
   useEffect(() => {
     loadTags();
     loadActions();
-    loadTotal();
-  }, [loadTags, loadActions, loadTotal]);
+  }, [loadTags, loadActions]);
 
   useAppEvent("library:changed", (part) => {
     if (part === "tags") {
@@ -89,10 +88,6 @@ export default function HistoryPage() {
   });
   useAppEvent("history:changed", (change) => {
     setNow(Date.now());
-    // The number changes when an entry comes or goes, not when one is used again.
-    if (change.kind !== "upsert" || !entries.some((entry) => entry.id === change.entry.id)) {
-      loadTotal();
-    }
     // The entry below takes the place of the chosen one that was removed.
     if (change.kind === "removed" && change.id === chosen && at >= 0) {
       const next = entries[at + 1] ?? entries[at - 1];
@@ -226,7 +221,7 @@ export default function HistoryPage() {
 
   return (
     <PageFrame
-      title={total === null ? t("nav.history") : t("history.title", { count: total })}
+      title={usage === null ? t("nav.history") : t("history.title", { count: usage.entries })}
       actions={
         <>
           <Button
@@ -306,6 +301,7 @@ export default function HistoryPage() {
           </div>
         ) : null}
         {history.error !== null ? <div className="field-error">{errorText(history.error)}</div> : null}
+        {usage?.full ? <div className="field-error">{t("history.full")}</div> : null}
       </div>
 
       <div className="history-body">

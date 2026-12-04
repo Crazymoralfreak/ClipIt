@@ -27,7 +27,7 @@ use clipit_core::{Error, Result};
 use rusqlite::Connection;
 
 pub use crate::audit::MAX_AUDIT_ROWS;
-pub use crate::entries::Origin;
+pub use crate::entries::{Origin, Usage};
 pub use crate::library::{MAX_BODY_BYTES, MAX_NAME_CHARS, MAX_STEPS};
 pub use crate::query::{Cursor, Page, Query};
 pub use crate::schema::SCHEMA_VERSION;

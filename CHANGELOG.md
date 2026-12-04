@@ -13,9 +13,11 @@
 
 - What is copied is kept: text, formatted text (HTML and RTF), pictures and lists of files, with the program it was copied from. On Windows a copy is reported by the system; on macOS the clipboard is asked, the less often the longer it stays the same.
 - The same copy is kept once and moves to the top. What ClipIt itself puts on the clipboard does not come back into the history.
-- Pictures are stored as PNG files with a quota of their own; the small copies for lists are made once and removed together with the entry.
+- Pictures are stored as PNG files; the small copies for lists are made once and removed together with the entry.
 - Links, e-mail addresses, colours, paths and code are told apart; code is shown with syntax colours.
-- Entries are removed by age and by count; pinned entries are kept. The largest text and the largest picture to keep are set in the settings.
+- The history has three limits, each of which can be switched off: the age of an entry, the number of entries and the size of all texts and pictures together (100 MB at first). Pinned entries are never removed. When the number or the size reaches its limit, the settings decide what happens: the oldest entries that are not pinned are removed, or new copies are not kept until room is made, and ClipIt tells about it. The settings show how many entries the history holds and how much they take.
+- The history is cleared from the main window and from the overlay, after a confirmation; pinned entries stay.
+- The largest text and the largest picture to keep are set in the settings.
 - Tags are given to entries, renamed and removed.
 
 ### Quick paste

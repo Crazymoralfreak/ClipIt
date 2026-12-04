@@ -27,10 +27,12 @@ use std::time::SystemTime;
 
 use clipit_core::{AuditKind, Entry, Error, NewAuditEvent, Result};
 
-pub use crate::history::{Asker, History, Payload, MASK};
+pub use crate::history::{Asker, History, HistoryUsage, Payload, Taken, MASK};
 pub use crate::os_search::OsSearch;
 pub use crate::paths::Paths;
-pub use crate::settings::{Accent, HotkeyAction, SecretPolicy, Settings, Theme, UpdateChannel};
+pub use crate::settings::{
+    Accent, HotkeyAction, Overflow, SecretPolicy, Settings, Theme, UpdateChannel,
+};
 pub use clipit_capture::{RawClip, RawKind};
 pub use clipit_storage::{Cursor, Page, Query};
 

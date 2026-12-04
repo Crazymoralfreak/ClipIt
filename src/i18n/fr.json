@@ -94,11 +94,19 @@
     "logs": "Fichiers journaux",
     "history": "Historique",
     "keep": "Conserver",
-    "keepHint": "Les entrées anciennes et en trop sont supprimées d’elles-mêmes. Les entrées épinglées ne le sont jamais.",
     "maxAge": "Pas plus de",
     "maxEntries": "Pas plus d’entrées que",
-    "blobsMax": "Place pour les images",
-    "blobsMaxHint": "Quand les images prennent plus, les plus anciennes sont supprimées.",
+    "maxSize": "Pas plus d’espace que",
+    "usage": "Actuellement dans l’historique : {count} entrées, {size}",
+    "overflow": "Quand la limite est atteinte",
+    "overflowName": {
+      "deleteOldest": "Supprimer les plus anciennes",
+      "stop": "Ne rien garder de nouveau"
+    },
+    "overflowHint": {
+      "deleteOldest": "Les entrées non épinglées les plus anciennes sont supprimées d’elles-mêmes. Les entrées épinglées ne le sont jamais : si elles occupent à elles seules la limite, les nouvelles copies ne sont pas gardées et ClipIt vous prévient.",
+      "stop": "Rien n’est supprimé pour le nombre ou la taille : les nouvelles copies ne sont pas gardées tant que vous ne faites pas de place, et ClipIt vous prévient. Les entrées plus anciennes que la durée de conservation sont toujours supprimées."
+    },
     "maxText": "Texte le plus grand",
     "maxSizeHint": "Une copie plus grande n’entre pas dans l’historique.",
     "maxImage": "Image la plus grande",
@@ -142,6 +150,7 @@
     "dragUnsupported": "Le glissement vers l’extérieur n’est pas disponible sur ce système",
     "emptyName": "Saisissez un nom",
     "fileFailed": "Impossible de lire ou d’écrire le fichier",
+    "historyFull": "L’historique est plein : faites de la place ou augmentez la limite dans les paramètres",
     "hotkeyDuplicate": "Deux actions ont le même raccourci",
     "hotkeyTaken": "Le raccourci {keys} est pris par un autre programme",
     "hotkeyMalformed": "{keys} n’est pas un raccourci",
@@ -210,7 +219,8 @@
       "incognitoOff": "L’enregistrement a repris",
       "batchStarted": "Rassemblement : copiez les morceaux, puis appuyez de nouveau sur le raccourci",
       "batchJoined": "Rassemblées en une entrée : {count}",
-      "batchEmpty": "Rien n’a été copié : le rassemblement est désactivé"
+      "batchEmpty": "Rien n’a été copié : le rassemblement est désactivé",
+      "historyFull": "L’historique est plein : les nouvelles copies ne sont pas gardées. Faites de la place ou augmentez la limite dans les paramètres."
     },
     "dialog": {
       "exportHistory": "Exporter l’historique",
@@ -246,6 +256,7 @@
     },
     "title": "Historique · {count}",
     "clearHistoryText": "Toutes les entrées non épinglées seront supprimées. C’est irréversible.",
+    "full": "L’historique est plein : les nouvelles copies ne sont pas gardées. Supprimez ce qui est inutile ou augmentez la limite dans les paramètres.",
     "copiedAt": "Copié {when}",
     "usedAt": "utilisé {when}",
     "usedTimes": "utilisations : {count}",

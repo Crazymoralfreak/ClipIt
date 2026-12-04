@@ -94,11 +94,19 @@
     "logs": "Protokolldateien",
     "history": "Verlauf",
     "keep": "Aufbewahren",
-    "keepHint": "Alte und überzählige Einträge werden von selbst entfernt. Angeheftete werden nie entfernt.",
     "maxAge": "Nicht länger als",
     "maxEntries": "Nicht mehr Einträge als",
-    "blobsMax": "Platz für Bilder",
-    "blobsMaxHint": "Belegen die Bilder mehr, werden die ältesten entfernt.",
+    "maxSize": "Nicht mehr Speicher als",
+    "usage": "Jetzt im Verlauf: {count} Einträge, {size}",
+    "overflow": "Wenn das Limit erreicht ist",
+    "overflowName": {
+      "deleteOldest": "Älteste entfernen",
+      "stop": "Nichts Neues speichern"
+    },
+    "overflowHint": {
+      "deleteOldest": "Die ältesten nicht angehefteten Einträge werden von selbst entfernt. Angeheftete werden nie entfernt: Füllen sie allein das Limit, werden neue Kopien nicht gespeichert, und ClipIt weist darauf hin.",
+      "stop": "Wegen Anzahl oder Größe wird nichts entfernt: Neue Kopien werden nicht gespeichert, bis Sie Platz schaffen, und ClipIt weist darauf hin. Einträge, die älter als die Aufbewahrungsfrist sind, werden weiterhin entfernt."
+    },
     "maxText": "Größter Text",
     "maxSizeHint": "Eine größere Kopie kommt nicht in den Verlauf.",
     "maxImage": "Größtes Bild",
@@ -142,6 +150,7 @@
     "dragUnsupported": "Herausziehen ist auf diesem System nicht verfügbar",
     "emptyName": "Geben Sie einen Namen ein",
     "fileFailed": "Die Datei konnte nicht gelesen oder geschrieben werden",
+    "historyFull": "Der Verlauf ist voll: Schaffen Sie Platz oder erhöhen Sie das Limit in den Einstellungen",
     "hotkeyDuplicate": "Zwei Aktionen haben dasselbe Tastenkürzel",
     "hotkeyTaken": "Das Tastenkürzel {keys} ist von einem anderen Programm belegt",
     "hotkeyMalformed": "{keys} ist kein Tastenkürzel",
@@ -210,7 +219,8 @@
       "incognitoOff": "Die Aufzeichnung läuft wieder",
       "batchStarted": "Kopien sammeln: Kopieren Sie die Stücke und drücken Sie das Kürzel noch einmal",
       "batchJoined": "Zu einem Eintrag gesammelt: {count}",
-      "batchEmpty": "Nichts kopiert: Das Sammeln ist aus"
+      "batchEmpty": "Nichts kopiert: Das Sammeln ist aus",
+      "historyFull": "Der Verlauf ist voll: Neue Kopien werden nicht gespeichert. Schaffen Sie Platz oder erhöhen Sie das Limit in den Einstellungen."
     },
     "dialog": {
       "exportHistory": "Verlauf exportieren",
@@ -246,6 +256,7 @@
     },
     "title": "Verlauf · {count}",
     "clearHistoryText": "Alle nicht angehefteten Einträge werden entfernt. Das lässt sich nicht rückgängig machen.",
+    "full": "Der Verlauf ist voll: Neue Kopien werden nicht gespeichert. Löschen Sie Unnötiges oder erhöhen Sie das Limit in den Einstellungen.",
     "copiedAt": "Kopiert {when}",
     "usedAt": "verwendet {when}",
     "usedTimes": "Verwendungen: {count}",

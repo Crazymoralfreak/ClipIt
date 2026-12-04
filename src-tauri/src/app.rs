@@ -21,7 +21,7 @@ use clipit_capture::{focus, Clipboard};
 use clipit_core::hotkey::QUICK_SLOTS;
 use clipit_core::{ContentKind, Entry, Error, PasteAs, Result, Step};
 use clipit_engine::history::now_ms;
-use clipit_engine::{ocr, Engine, HotkeyAction, Paths, Query, Settings};
+use clipit_engine::{ocr, Engine, HistoryUsage, HotkeyAction, Paths, Query, Settings, Taken};
 
 use crate::links;
 use crate::shell::hotkeys::{BindingStatus, QuickSeries, Registry};
@@ -151,6 +151,9 @@ pub struct Core {
     quick_series: Mutex<QuickSeries>,
     /// An entry the main window is to show as soon as it is ready.
     pending_entry: Mutex<Option<i64>>,
+    /// The user was told that the history has no room; said once until a
+    /// copy is kept again.
+    full_told: AtomicBool,
     chores: Mutex<Sender<Chore>>,
     quitting: AtomicBool,
 }
@@ -224,7 +227,8 @@ fn keeping_differs(old: &Settings, new: &Settings) -> bool {
         || new.store_weak_secrets != old.store_weak_secrets
         || new.history_max_age_days != old.history_max_age_days
         || new.history_max_entries != old.history_max_entries
-        || new.blobs_max_mb != old.blobs_max_mb
+        || new.history_max_mb != old.history_max_mb
+        || new.history_overflow != old.history_overflow
 }
 
 impl Core {
@@ -240,6 +244,7 @@ impl Core {
             paste_target: Mutex::new(None),
             quick_series: Mutex::default(),
             pending_entry: Mutex::new(None),
+            full_told: AtomicBool::new(false),
             chores: Mutex::new(chores),
             quitting: AtomicBool::new(false),
         });
@@ -370,8 +375,26 @@ impl Core {
             let _ = self.app.emit("hotkeys:changed", self.hotkeys.status());
         }
         if keeping_differs(old, new) {
+            // New limits are applied at once, not at the next copy.
+            if let Err(error) = self.engine.history.purge(new, now_ms()) {
+                tracing::warn!("the history was not trimmed: {error}");
+            }
             self.changed(Change::Reset);
         }
+    }
+
+    /// A copy found no room in the history: every window shows it, and the
+    /// user is told once, not at every copy.
+    fn no_room(&self) {
+        let _ = self.app.emit("history:full", ());
+        if !self.full_told.swap(true, Ordering::SeqCst) {
+            self.say("native.notify.historyFull", &[]);
+        }
+    }
+
+    /// How much the history holds and whether a new copy has room in it.
+    pub fn history_usage(&self) -> Result<HistoryUsage> {
+        self.engine.history.usage(&self.engine.settings())
     }
 
     /// Takes in the settings another process saved: the command line pauses
@@ -803,17 +826,19 @@ fn start_clipboard_watch(core: &Arc<Core>) {
         };
         while let Ok(raw) = captures.recv() {
             core.follow_outside_settings();
-            match core.engine.history.ingest(raw, &core.engine.settings()) {
-                Ok(Some(entry)) => {
+            match core.engine.history.take(raw, &core.engine.settings()) {
+                Ok(Taken::Kept(entry)) => {
                     // What was just copied is the first row: the digits of
                     // quick paste are counted anew.
                     lock(&core.quick_series).end();
-                    core.changed(Change::upsert(entry));
+                    core.full_told.store(false, Ordering::SeqCst);
+                    core.changed(Change::Upsert { entry });
                     if core.engine.history.batch_count().is_some() {
                         core.batch_changed();
                     }
                 }
-                Ok(None) => {}
+                Ok(Taken::Skipped) => {}
+                Ok(Taken::NoRoom) => core.no_room(),
                 Err(error) => tracing::warn!("clipboard ingest failed: {error}"),
             }
         }
@@ -1046,6 +1071,8 @@ pub fn window_event(closing: &Window, event: &WindowEvent) {
 
 #[cfg(test)]
 mod tests {
+    use clipit_engine::Overflow;
+
     use super::*;
 
     #[test]
@@ -1114,6 +1141,16 @@ mod tests {
             ..old.clone()
         };
         assert!(keeping_differs(&old, &weak));
+        let smaller = Settings {
+            history_max_mb: Some(10),
+            ..old.clone()
+        };
+        assert!(keeping_differs(&old, &smaller));
+        let nothing_removed = Settings {
+            history_overflow: Overflow::Stop,
+            ..old.clone()
+        };
+        assert!(keeping_differs(&old, &nothing_removed));
     }
 
     #[test]

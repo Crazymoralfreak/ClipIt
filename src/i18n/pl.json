@@ -94,11 +94,19 @@
     "logs": "Pliki dziennika",
     "history": "Historia",
     "keep": "Przechowywanie",
-    "keepHint": "Stare i nadmiarowe wpisy usuwają się same. Przypięte nie są usuwane nigdy.",
     "maxAge": "Nie dłużej niż",
     "maxEntries": "Nie więcej wpisów niż",
-    "blobsMax": "Miejsce na obrazy",
-    "blobsMaxHint": "Gdy obrazy zajmują więcej, usuwane są najstarsze.",
+    "maxSize": "Nie więcej miejsca niż",
+    "usage": "Teraz w historii: wpisów {count}, zajęte {size}",
+    "overflow": "Gdy limit zostanie osiągnięty",
+    "overflowName": {
+      "deleteOldest": "Usuwać najstarsze",
+      "stop": "Nie zapisywać nowych"
+    },
+    "overflowHint": {
+      "deleteOldest": "Najstarsze nieprzypięte wpisy usuwają się same. Przypięte nie są usuwane nigdy: jeśli same zajmują cały limit, nowe kopie nie są zapisywane, a ClipIt o tym informuje.",
+      "stop": "Z powodu liczby ani rozmiaru nic nie jest usuwane: nowe kopie nie są zapisywane, dopóki nie zwolnisz miejsca, a ClipIt o tym informuje. Wpisy starsze niż okres przechowywania nadal są usuwane."
+    },
     "maxText": "Największy tekst",
     "maxSizeHint": "Większa kopia nie trafia do historii.",
     "maxImage": "Największy obraz",
@@ -142,6 +150,7 @@
     "dragUnsupported": "Przeciąganie na zewnątrz nie jest dostępne w tym systemie",
     "emptyName": "Wpisz nazwę",
     "fileFailed": "Nie udało się odczytać lub zapisać pliku",
+    "historyFull": "Historia jest pełna: zwolnij miejsce albo zwiększ limit w ustawieniach",
     "hotkeyDuplicate": "Dwie akcje mają ten sam skrót",
     "hotkeyTaken": "Skrót {keys} jest zajęty przez inny program",
     "hotkeyMalformed": "{keys} nie jest skrótem",
@@ -210,7 +219,8 @@
       "incognitoOff": "Zapis znów trwa",
       "batchStarted": "Zbieranie kopii: skopiuj fragmenty i naciśnij skrót jeszcze raz",
       "batchJoined": "Zebrano w jeden wpis: {count}",
-      "batchEmpty": "Nic nie skopiowano: zbieranie wyłączone"
+      "batchEmpty": "Nic nie skopiowano: zbieranie wyłączone",
+      "historyFull": "Historia jest pełna: nowe kopie nie są zapisywane. Zwolnij miejsce albo zwiększ limit w ustawieniach."
     },
     "dialog": {
       "exportHistory": "Eksport historii",
@@ -246,6 +256,7 @@
     },
     "title": "Historia · {count}",
     "clearHistoryText": "Wszystkie nieprzypięte wpisy zostaną usunięte. Tego nie da się cofnąć.",
+    "full": "Historia jest pełna: nowe kopie nie są zapisywane. Usuń to, co niepotrzebne, albo zwiększ limit w ustawieniach.",
     "copiedAt": "Skopiowano {when}",
     "usedAt": "użyto {when}",
     "usedTimes": "użyć: {count}",

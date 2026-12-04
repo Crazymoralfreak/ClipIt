@@ -94,11 +94,19 @@
     "logs": "Arquivos de log",
     "history": "Histórico",
     "keep": "Guardar",
-    "keepHint": "As entradas antigas e excedentes são removidas sozinhas. As fixadas nunca são removidas.",
     "maxAge": "Não mais que",
     "maxEntries": "Não mais entradas que",
-    "blobsMax": "Espaço para imagens",
-    "blobsMaxHint": "Quando as imagens ocupam mais, as mais antigas são removidas.",
+    "maxSize": "Não mais espaço que",
+    "usage": "Agora no histórico: {count} entradas, {size}",
+    "overflow": "Quando o limite é atingido",
+    "overflowName": {
+      "deleteOldest": "Remover as mais antigas",
+      "stop": "Não guardar o que é novo"
+    },
+    "overflowHint": {
+      "deleteOldest": "As entradas não fixadas mais antigas são removidas sozinhas. As fixadas nunca são removidas: se elas sozinhas ocuparem o limite, as novas cópias não são guardadas e o ClipIt avisa.",
+      "stop": "Nada é removido por quantidade ou tamanho: as novas cópias não são guardadas até você liberar espaço, e o ClipIt avisa. As entradas mais antigas que o prazo de retenção continuam sendo removidas."
+    },
     "maxText": "Maior texto",
     "maxSizeHint": "Uma cópia maior não entra no histórico.",
     "maxImage": "Maior imagem",
@@ -142,6 +150,7 @@
     "dragUnsupported": "Arrastar para fora não está disponível neste sistema",
     "emptyName": "Digite um nome",
     "fileFailed": "Não foi possível ler ou gravar o arquivo",
+    "historyFull": "O histórico está cheio: libere espaço ou aumente o limite nas configurações",
     "hotkeyDuplicate": "Duas ações têm o mesmo atalho",
     "hotkeyTaken": "O atalho {keys} está ocupado por outro programa",
     "hotkeyMalformed": "{keys} não é um atalho",
@@ -210,7 +219,8 @@
       "incognitoOff": "O registro voltou",
       "batchStarted": "Reunir cópias: copie os trechos e pressione o atalho de novo",
       "batchJoined": "Reunidas em uma entrada: {count}",
-      "batchEmpty": "Nada foi copiado: a reunião está desativada"
+      "batchEmpty": "Nada foi copiado: a reunião está desativada",
+      "historyFull": "O histórico está cheio: as novas cópias não são guardadas. Libere espaço ou aumente o limite nas configurações."
     },
     "dialog": {
       "exportHistory": "Exportar o histórico",
@@ -246,6 +256,7 @@
     },
     "title": "Histórico · {count}",
     "clearHistoryText": "Todas as entradas não fixadas serão removidas. Isso não pode ser desfeito.",
+    "full": "O histórico está cheio: as novas cópias não são guardadas. Remova o que não precisa ou aumente o limite nas configurações.",
     "copiedAt": "Copiado {when}",
     "usedAt": "usado {when}",
     "usedTimes": "usos: {count}",

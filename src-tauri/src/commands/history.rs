@@ -12,7 +12,7 @@ use clipit_core::{
     AuditEvent, ContentKind, Entry, Error, PasteAs, Result, SearchMode, Sort, Step, Tag,
 };
 use clipit_engine::highlight::Span;
-use clipit_engine::{actions, Asker, Cursor, Query, Settings};
+use clipit_engine::{actions, Asker, Cursor, HistoryUsage, Query, Settings};
 
 use super::CoreState;
 use crate::app::{Batch, BatchState, Change, Pasted};
@@ -114,9 +114,10 @@ pub fn history_page(core: CoreState<'_>, window: Window, query: PageQuery) -> Re
     })
 }
 
+/// How much the history holds, and whether a new copy has room in it.
 #[tauri::command(async)]
-pub fn history_count(core: CoreState<'_>) -> Result<u64> {
-    core.engine.history.count()
+pub fn history_usage(core: CoreState<'_>) -> Result<HistoryUsage> {
+    core.history_usage()
 }
 
 /// The entry with its text. The text of a secret comes only with `reveal`:

@@ -15,6 +15,9 @@ pub const MIN_WINDOW_WIDTH: u32 = 820;
 pub const MIN_WINDOW_HEIGHT: u32 = 520;
 const MAX_WINDOW_SIDE: u32 = 16_000;
 
+/// The largest size the history can be limited to, in mebibytes: 100 GB.
+pub const MAX_HISTORY_MB: u32 = 102_400;
+
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum Theme {
@@ -92,6 +95,19 @@ pub enum SecretPolicy {
     Keep,
 }
 
+/// What becomes of a new copy when the history has as many entries, or
+/// takes as much room, as the limits of the settings allow.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum Overflow {
+    /// The oldest entries that are not pinned are removed to make room.
+    #[default]
+    DeleteOldest,
+    /// Nothing is removed: the copy is not kept, and the user is told that
+    /// the history is full.
+    Stop,
+}
+
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct Settings {
@@ -123,8 +139,11 @@ pub struct Settings {
     pub history_max_age_days: Option<u32>,
     /// Maximum number of history entries. `None` means no count limit.
     pub history_max_entries: Option<u64>,
-    /// Maximum size of the image blob folder, in mebibytes.
-    pub blobs_max_mb: u32,
+    /// Maximum size of the whole history, texts and pictures together, in
+    /// mebibytes. `None` means no size limit.
+    pub history_max_mb: Option<u32>,
+    /// What is done when the history reaches its count or its size.
+    pub history_overflow: Overflow,
     pub secret_policy: SecretPolicy,
     /// How long a memory-only secret stays available, in seconds.
     pub secret_ttl_secs: u32,
@@ -196,7 +215,8 @@ impl Default for Settings {
             window_maximized: false,
             history_max_age_days: Some(30),
             history_max_entries: Some(10_000),
-            blobs_max_mb: 512,
+            history_max_mb: Some(100),
+            history_overflow: Overflow::DeleteOldest,
             secret_policy: SecretPolicy::Memory,
             secret_ttl_secs: 30,
             incognito: false,
@@ -252,12 +272,14 @@ impl Settings {
             self.window_height = self.window_height.clamp(MIN_WINDOW_HEIGHT, MAX_WINDOW_SIDE);
         }
         self.secret_ttl_secs = self.secret_ttl_secs.clamp(1, 86_400);
-        self.blobs_max_mb = self.blobs_max_mb.clamp(16, 16_384);
+        if let Some(megabytes) = self.history_max_mb {
+            self.history_max_mb = Some(megabytes.clamp(1, MAX_HISTORY_MB));
+        }
         if let Some(days) = self.history_max_age_days {
             self.history_max_age_days = Some(days.clamp(1, 3650));
         }
         if let Some(entries) = self.history_max_entries {
-            self.history_max_entries = Some(entries.clamp(100, 1_000_000));
+            self.history_max_entries = Some(entries.clamp(10, 1_000_000));
         }
         self.blocked_processes = self
             .blocked_processes
@@ -325,6 +347,12 @@ impl Settings {
                     .find(|(_, earlier)| earlier == keys)
                     .map(|(earlier, _)| (*earlier, *action))
             })
+    }
+
+    /// The size limit of the history in bytes.
+    pub fn history_max_bytes(&self) -> Option<u64> {
+        self.history_max_mb
+            .map(|megabytes| u64::from(megabytes) * 1024 * 1024)
     }
 
     /// Whether a capture from `process` should be stored.

@@ -12,6 +12,7 @@ import type {
   Entry,
   ExportFormat,
   Highlighted,
+  HistoryUsage,
   HotkeyChecked,
   Imported,
   Page,
@@ -92,7 +93,8 @@ export const api = {
 
   /** One page of the history, or of a search in it when the query has a text. */
   historyPage: (query: PageQuery) => invoke<Page>("history_page", { query }),
-  historyCount: () => invoke<number>("history_count"),
+  /** How much the history holds and whether a new copy has room in it. */
+  historyUsage: () => invoke<HistoryUsage>("history_usage"),
   /** Removes everything that is not pinned; returns how many entries went. */
   historyClear: () => invoke<number>("history_clear"),
   /** Empties the system clipboard and wipes the secrets kept in memory. */

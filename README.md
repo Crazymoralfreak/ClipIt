@@ -20,7 +20,7 @@ The files are not signed with a code-signing certificate, so Windows SmartScreen
 
 ## What it does
 
-- **History.** Text, formatted text (HTML and RTF), pictures and lists of files are kept as they are copied, with the program they came from. The same copy is kept once and moves to the top. ClipIt tells links, e-mail addresses, colours, paths and code apart; code is shown with syntax colours. Old entries go by age and by count, pinned ones stay.
+- **History.** Text, formatted text (HTML and RTF), pictures and lists of files are kept as they are copied, with the program they came from. The same copy is kept once and moves to the top. ClipIt tells links, e-mail addresses, colours, paths and code apart; code is shown with syntax colours. The age of an entry, the number of entries and the size of the whole history (100 MB at first) are limited in the settings; when a limit is reached, the oldest entries are removed or, if you choose so, new copies are not kept until you make room. Pinned entries always stay.
 - **Quick paste.** A shortcut opens the overlay over the program you are in: type to search, press Enter, and the entry is pasted where you were typing. It can be pasted as it was copied, as plain text, as Markdown or as HTML source, or through an action. The first nine entries are pasted by number, with the overlay or without it. Entries can be dragged out into other programs.
 - **Search.** By words and their beginnings, fuzzy ("gthb" finds "github") or by a regular expression; narrowed by kind, date, tag and pin; ordered by date, by use or by size.
 - **Snippets.** Texts kept to be pasted again, with variables: the date and time in any format, the clipboard, a new UUID, the place of the cursor, and values asked for before pasting.
@@ -171,7 +171,7 @@ Two more workflows run on a schedule:
 
 - `crates/clipit-core` — what needs no input or output: the models, an error with a code the dictionaries translate, the transformations, the snippet templates, the fuzzy match, shortcuts, and the readers of the clipboard formats.
 - `crates/clipit-classifier` — what a copy is and whether it is a secret.
-- `crates/clipit-storage` — the history in SQLite: the schema and its migrations, the lists by pages, the three kinds of search, the pictures and their quota.
+- `crates/clipit-storage` — the history in SQLite: the schema and its migrations, the lists by pages, the three kinds of search, the pictures, the size of the history and the making of room in it.
 - `crates/clipit-capture` — the clipboard of each system behind one trait: watching, reading, writing, the paste keystroke and dragging out.
 - `crates/clipit-engine` — the engine without a window: the data folder and the portable mode, the settings, the path of a copy into the history, secrets, pasting, snippets, actions and Lua scripts, OCR and QR, export and import, the journal, the log.
 - `crates/clipit-cli` — the command line.

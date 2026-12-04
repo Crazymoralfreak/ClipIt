@@ -104,7 +104,7 @@ fn run_window() -> i32 {
             general::main_show,
             general::entry_pending,
             history::history_page,
-            history::history_count,
+            history::history_usage,
             history::history_clear,
             history::clipboard_clear,
             history::entry_get,

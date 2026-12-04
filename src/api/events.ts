@@ -11,6 +11,8 @@ export interface AppEvents {
   "update:status": UpdateStatus;
   /** One change of the history: an entry is new or changed, is gone, or the lists are to be read again. */
   "history:changed": HistoryChange;
+  /** A copy found no room in the history. */
+  "history:full": null;
   /** The gathering of several copies into one entry started, grew or ended. */
   "batch:changed": BatchState;
   /** The shortcuts were asked from the system again. */

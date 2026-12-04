@@ -71,7 +71,7 @@ fn what_is_removed_is_gone_from_the_files_of_the_database() {
         .unwrap();
     store.upsert(NewEntry::text("newer"), 5).unwrap();
     store.upsert(NewEntry::text("newest"), 6).unwrap();
-    assert_eq!(store.purge_expired(7, None, Some(2)).unwrap(), 2);
+    assert_eq!(store.free(2, 0).unwrap(), 2);
     assert!(!on_disk(folder.path(), secret.as_bytes()));
 }
 
@@ -522,7 +522,7 @@ fn old_entries_go_and_pinned_ones_stay() {
     store.pin(keep.id, true).unwrap();
     store.upsert(text_entry("old"), 1000).unwrap();
     store.upsert(text_entry("fresh"), 5000).unwrap();
-    assert_eq!(store.purge_expired(10_000, Some(5_000), None).unwrap(), 1);
+    assert_eq!(store.purge_older(5_000).unwrap(), 1);
     assert!(store.get(keep.id).unwrap().is_some());
 
     for index in 0..10 {
@@ -531,7 +531,8 @@ fn old_entries_go_and_pinned_ones_stay() {
             .unwrap();
     }
     // Twelve rows, five allowed: the seven oldest unpinned ones go.
-    assert_eq!(store.purge_expired(10_000, None, Some(5)).unwrap(), 7);
+    assert_eq!(store.usage().unwrap().entries, 12);
+    assert_eq!(store.free(7, 0).unwrap(), 7);
     assert_eq!(
         previews(&store.list(&all(10)).unwrap()),
         ["keep", "extra 9", "extra 8", "extra 7", "extra 6"]
@@ -571,18 +572,46 @@ fn a_picture_file_lives_as_long_as_its_entry() {
 }
 
 #[test]
-fn the_oldest_pictures_go_when_the_folder_is_over_its_quota() {
+fn the_oldest_entries_go_when_room_is_asked_for() {
     let (_folder, store) = store();
     let (first, _) = store.upsert(image_entry(&[1; 400]), 1).unwrap();
     let (second, _) = store.upsert(image_entry(&[2; 400]), 2).unwrap();
     let (third, _) = store.upsert(image_entry(&[3; 400]), 3).unwrap();
+    let (note, _) = store.upsert(text_entry("a note"), 4).unwrap();
     store.pin(first.id, true).unwrap();
-    assert_eq!(store.purge_blobs_over_quota(2000).unwrap(), 0);
-    assert_eq!(store.purge_blobs_over_quota(900).unwrap(), 1);
+    assert!(store.knows(&note.hash).unwrap() && !store.knows("no such hash").unwrap());
+    assert_eq!(
+        store.usage().unwrap(),
+        Usage {
+            entries: 4,
+            bytes: 1206,
+            pinned_entries: 1,
+            pinned_bytes: 400,
+        }
+    );
+    assert_eq!(store.free(0, 0).unwrap(), 0);
+    // Three hundred bytes are too many: the oldest entry that is not pinned
+    // goes, whole, and its picture with it.
+    assert_eq!(store.free(0, 300).unwrap(), 1);
     assert!(store.get(first.id).unwrap().is_some());
     assert!(store.get(second.id).unwrap().is_none());
     assert!(store.get(third.id).unwrap().is_some());
     assert_eq!(store.blobs_bytes().unwrap(), 800);
+    // Both are asked for: entries go until both are met.
+    assert_eq!(store.free(1, 401).unwrap(), 2);
+    // Nothing but the pinned entry is left, and it stays whatever is asked.
+    assert_eq!(store.free(5, 5000).unwrap(), 0);
+    assert_eq!(
+        store.usage().unwrap(),
+        Usage {
+            entries: 1,
+            bytes: 400,
+            pinned_entries: 1,
+            pinned_bytes: 400,
+        }
+    );
+    let (_empty_folder, empty) = self::store();
+    assert_eq!(empty.usage().unwrap(), Usage::default());
 }
 
 #[test]

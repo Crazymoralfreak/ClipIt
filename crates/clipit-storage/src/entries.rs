@@ -64,6 +64,17 @@ pub struct Origin {
     pub tags: Vec<String>,
 }
 
+/// How much of the history is taken. A picture counts as its file, a text
+/// as its characters.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Usage {
+    pub entries: u64,
+    pub bytes: u64,
+    /// The part of both that is pinned and is never removed to make room.
+    pub pinned_entries: u64,
+    pub pinned_bytes: u64,
+}
+
 impl Store {
     /// Inserts a new entry, or bumps an existing one with the same hash to
     /// the top. The flag says whether the entry was already there.
@@ -296,67 +307,70 @@ impl Store {
         rows.collect::<rusqlite::Result<_>>().map_err(db_error)
     }
 
-    /// Deletes unpinned rows older than `max_age_ms` and, if still over
-    /// `max_entries`, the oldest unpinned ones until the count fits.
-    pub fn purge_expired(
-        &self,
-        now_ms: i64,
-        max_age_ms: Option<i64>,
-        max_entries: Option<u64>,
-    ) -> Result<u64> {
-        let mut removed = 0_u64;
-        if let Some(age) = max_age_ms {
-            let cutoff = now_ms.saturating_sub(age);
-            let ids = self.ids(
-                "SELECT id FROM entries WHERE pinned = 0 AND used_at < ?1",
-                [cutoff],
-            )?;
-            removed += self.remove(&ids, false)?;
-        }
-        if let Some(max) = max_entries {
-            let total = self.count()?;
-            if total > max {
-                let ids = self.ids(
-                    "SELECT id FROM entries WHERE pinned = 0
-                     ORDER BY used_at ASC, id ASC LIMIT ?1",
-                    [(total - max) as i64],
-                )?;
-                removed += self.remove(&ids, false)?;
-            }
-        }
-        Ok(removed)
+    /// How many entries are kept and how much they take. One pass over an
+    /// index that holds everything asked for; the texts are not read.
+    pub fn usage(&self) -> Result<Usage> {
+        self.reader()?
+            .prepare_cached(
+                "SELECT COUNT(*), COALESCE(SUM(size_bytes), 0), COALESCE(SUM(pinned), 0),
+                        COALESCE(SUM(CASE WHEN pinned THEN size_bytes ELSE 0 END), 0)
+                 FROM entries",
+            )
+            .and_then(|mut statement| {
+                statement.query_row([], |row| {
+                    Ok(Usage {
+                        entries: row.get::<_, i64>(0)? as u64,
+                        bytes: row.get::<_, i64>(1)? as u64,
+                        pinned_entries: row.get::<_, i64>(2)? as u64,
+                        pinned_bytes: row.get::<_, i64>(3)? as u64,
+                    })
+                })
+            })
+            .map_err(db_error)
     }
 
-    /// Removes the oldest unpinned pictures until the folder of pictures
-    /// fits under `max_bytes`.
-    pub fn purge_blobs_over_quota(&self, max_bytes: u64) -> Result<u64> {
-        let mut total = self.blobs_bytes()?;
-        if total <= max_bytes {
+    /// Whether an entry with this content is kept already.
+    pub fn knows(&self, hash: &str) -> Result<bool> {
+        Ok(id_by_hash(&*self.reader()?, hash)?.is_some())
+    }
+
+    /// Deletes the unpinned entries that were last used before `cutoff_ms`.
+    pub fn purge_older(&self, cutoff_ms: i64) -> Result<u64> {
+        let ids = self.ids(
+            "SELECT id FROM entries WHERE pinned = 0 AND used_at < ?1",
+            [cutoff_ms],
+        )?;
+        self.remove(&ids, false)
+    }
+
+    /// Removes the oldest unpinned entries until `entries` of them are gone
+    /// and `bytes` of their size with them. Fewer go when there are fewer:
+    /// a pinned entry is never removed. Says how many were removed.
+    pub fn free(&self, entries: u64, bytes: u64) -> Result<u64> {
+        if entries == 0 && bytes == 0 {
             return Ok(0);
         }
-        let pictures: Vec<(i64, String)> = {
+        let doomed: Vec<i64> = {
             let conn = self.reader()?;
             let mut statement = conn
                 .prepare_cached(
-                    "SELECT id, image_path FROM entries
-                     WHERE image_path IS NOT NULL AND pinned = 0
+                    "SELECT id, size_bytes FROM entries WHERE pinned = 0
                      ORDER BY used_at ASC, id ASC",
                 )
                 .map_err(db_error)?;
-            let rows = statement
-                .query_map([], |row| Ok((row.get(0)?, row.get(1)?)))
-                .map_err(db_error)?;
-            rows.collect::<rusqlite::Result<_>>().map_err(db_error)?
-        };
-        let mut doomed = Vec::new();
-        for (id, picture) in pictures {
-            if total <= max_bytes {
-                break;
+            let mut rows = statement.query([]).map_err(db_error)?;
+            let mut doomed = Vec::new();
+            let mut freed = 0_u64;
+            // The rows are read one by one: only the ones that go are looked at.
+            while (doomed.len() as u64) < entries || freed < bytes {
+                let Some(row) = rows.next().map_err(db_error)? else {
+                    break;
+                };
+                doomed.push(row.get(0).map_err(db_error)?);
+                freed += row.get::<_, i64>(1).map_err(db_error)? as u64;
             }
-            let size = fs::metadata(self.blob_path(&picture)).map_or(0, |meta| meta.len());
-            total = total.saturating_sub(size);
-            doomed.push(id);
-        }
+            doomed
+        };
         self.remove(&doomed, false)
     }
 
@@ -433,8 +447,8 @@ pub(crate) fn entry_by_id(conn: &Connection, id: i64) -> Result<Option<Entry>> {
     .map_err(db_error)
 }
 
-fn id_by_hash(tx: &Transaction<'_>, hash: &str) -> Result<Option<i64>> {
-    tx.prepare_cached("SELECT id FROM entries WHERE hash = ?1")
+fn id_by_hash(conn: &Connection, hash: &str) -> Result<Option<i64>> {
+    conn.prepare_cached("SELECT id FROM entries WHERE hash = ?1")
         .and_then(|mut statement| statement.query_row([hash], |row| row.get(0)).optional())
         .map_err(db_error)
 }

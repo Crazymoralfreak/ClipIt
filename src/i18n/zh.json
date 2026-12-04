@@ -94,11 +94,19 @@
     "logs": "日志文件",
     "history": "历史记录",
     "keep": "保留",
-    "keepHint": "过旧和超出数量的记录会自动删除。固定的记录永远不会删除。",
     "maxAge": "最长保留",
     "maxEntries": "最多记录数",
-    "blobsMax": "图片占用空间",
-    "blobsMaxHint": "图片占用超过此值时，会删除最旧的图片。",
+    "maxSize": "最多占用空间",
+    "usage": "当前历史记录：{count} 条，{size}",
+    "overflow": "达到上限时",
+    "overflowName": {
+      "deleteOldest": "删除最旧的记录",
+      "stop": "不保存新内容"
+    },
+    "overflowHint": {
+      "deleteOldest": "最旧的未固定记录会自动删除。固定的记录永远不会删除：如果仅它们就占满了上限，新的复制内容将不会保存，ClipIt 会提醒您。",
+      "stop": "不会因数量或大小删除任何记录：在您腾出空间之前，新的复制内容不会保存，ClipIt 会提醒您。超过保存期限的记录仍会删除。"
+    },
     "maxText": "最大文本",
     "maxSizeHint": "更大的复制内容不会进入历史记录。",
     "maxImage": "最大图片",
@@ -142,6 +150,7 @@
     "dragUnsupported": "此系统不支持向外拖动",
     "emptyName": "请输入名称",
     "fileFailed": "无法读取或写入文件",
+    "historyFull": "历史记录已满：请腾出空间，或在设置中提高上限",
     "hotkeyDuplicate": "两个操作使用了相同的快捷键",
     "hotkeyTaken": "快捷键 {keys} 已被其他程序占用",
     "hotkeyMalformed": "{keys} 不是快捷键",
@@ -210,7 +219,8 @@
       "incognitoOff": "记录已恢复",
       "batchStarted": "收集复制内容：复制各段内容后再按一次快捷键",
       "batchJoined": "已合并为一条记录：{count}",
-      "batchEmpty": "没有复制任何内容：收集已关闭"
+      "batchEmpty": "没有复制任何内容：收集已关闭",
+      "historyFull": "历史记录已满：新的复制内容不会保存。请腾出空间，或在设置中提高上限。"
     },
     "dialog": {
       "exportHistory": "导出历史记录",
@@ -246,6 +256,7 @@
     },
     "title": "历史记录 · {count}",
     "clearHistoryText": "所有未固定的记录都将被删除。此操作无法撤销。",
+    "full": "历史记录已满：新的复制内容不会保存。请删除不需要的记录，或在设置中提高上限。",
     "copiedAt": "复制于 {when}",
     "usedAt": "使用于 {when}",
     "usedTimes": "使用次数：{count}",

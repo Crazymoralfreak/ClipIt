@@ -94,11 +94,19 @@
     "logs": "Günlük dosyaları",
     "history": "Geçmiş",
     "keep": "Saklama",
-    "keepHint": "Eski ve fazla kayıtlar kendiliğinden silinir. Sabitlenenler hiçbir zaman silinmez.",
     "maxAge": "En fazla",
     "maxEntries": "En fazla kayıt sayısı",
-    "blobsMax": "Resimler için alan",
-    "blobsMaxHint": "Resimler daha fazla yer kapladığında en eskileri silinir.",
+    "maxSize": "En fazla yer",
+    "usage": "Şu an geçmişte: {count} kayıt, {size}",
+    "overflow": "Sınıra ulaşıldığında",
+    "overflowName": {
+      "deleteOldest": "En eskileri sil",
+      "stop": "Yenileri kaydetme"
+    },
+    "overflowHint": {
+      "deleteOldest": "Sabitlenmemiş en eski kayıtlar kendiliğinden silinir. Sabitlenenler hiçbir zaman silinmez: sınırı yalnızca onlar dolduruyorsa yeni kopyalar kaydedilmez ve ClipIt bunu bildirir.",
+      "stop": "Sayı veya boyut nedeniyle hiçbir şey silinmez: siz yer açana kadar yeni kopyalar kaydedilmez ve ClipIt bunu bildirir. Saklama süresini aşan kayıtlar yine silinir."
+    },
     "maxText": "En büyük metin",
     "maxSizeHint": "Daha büyük bir kopya geçmişe alınmaz.",
     "maxImage": "En büyük resim",
@@ -142,6 +150,7 @@
     "dragUnsupported": "Dışarı sürükleme bu sistemde kullanılamıyor",
     "emptyName": "Bir ad girin",
     "fileFailed": "Dosya okunamadı veya yazılamadı",
+    "historyFull": "Geçmiş dolu: yer açın veya ayarlardan sınırı yükseltin",
     "hotkeyDuplicate": "İki eylemin kısayolu aynı",
     "hotkeyTaken": "{keys} kısayolunu başka bir program kullanıyor",
     "hotkeyMalformed": "{keys} bir kısayol değil",
@@ -210,7 +219,8 @@
       "incognitoOff": "Kayıt yeniden sürüyor",
       "batchStarted": "Kopyaları toplama: parçaları kopyalayın ve kısayola yeniden basın",
       "batchJoined": "Tek kayıtta toplandı: {count}",
-      "batchEmpty": "Hiçbir şey kopyalanmadı: toplama kapalı"
+      "batchEmpty": "Hiçbir şey kopyalanmadı: toplama kapalı",
+      "historyFull": "Geçmiş dolu: yeni kopyalar kaydedilmiyor. Yer açın veya ayarlardan sınırı yükseltin."
     },
     "dialog": {
       "exportHistory": "Geçmişi dışa aktar",
@@ -246,6 +256,7 @@
     },
     "title": "Geçmiş · {count}",
     "clearHistoryText": "Sabitlenmemiş tüm kayıtlar silinecek. Bu geri alınamaz.",
+    "full": "Geçmiş dolu: yeni kopyalar kaydedilmiyor. Gereksizleri silin veya ayarlardan sınırı yükseltin.",
     "copiedAt": "Kopyalandı: {when}",
     "usedAt": "kullanıldı: {when}",
     "usedTimes": "kullanım: {count}",

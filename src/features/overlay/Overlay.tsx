@@ -28,6 +28,7 @@ import { EntryLead } from "../history/EntryLead";
 import { entryTitle, moveActive, quickIndex, relativeTime, sizeLabel } from "../history/entryView";
 import { EVERYTHING } from "../history/list";
 import { useHistoryList } from "../history/useHistoryList";
+import { useHistoryUsage } from "../history/useHistoryUsage";
 import { initialValues, snippetMatches } from "../snippets/variables";
 import "./overlay.css";
 
@@ -130,6 +131,8 @@ export default function Overlay({
   /** The entry whose list of things to do is open. */
   const [choosing, setChoosing] = useState<Entry | null>(null);
   const [filling, setFilling] = useState<Filling | null>(null);
+  /** The user is asked whether the history is to be cleared. */
+  const [clearing, setClearing] = useState(false);
   const [now, setNow] = useState(() => Date.now());
 
   const input = useRef<HTMLInputElement>(null);
@@ -149,6 +152,7 @@ export default function Overlay({
     [errorText],
   );
   const note = useCallback((text: string) => setStatus({ text, error: false }), []);
+  const usage = useHistoryUsage(fail);
 
   const loadSnippets = useCallback(() => void api.snippetsList().then(setSnippets).catch(fail), [fail]);
   const loadActions = useCallback(() => void api.actionsList().then(setActions).catch(fail), [fail]);
@@ -176,6 +180,7 @@ export default function Overlay({
     setStatus(null);
     setChoosing(null);
     setFilling(null);
+    setClearing(false);
     setNow(Date.now());
     input.current?.focus();
   });
@@ -226,6 +231,15 @@ export default function Overlay({
   // A pin and a delete come back as changes of the history, which move the row.
   const pin = useCallback((entry: Entry) => void api.entryPin(entry.id, !entry.pinned).catch(fail), [fail]);
   const remove = useCallback((entry: Entry) => void api.entryDelete(entry.id).catch(fail), [fail]);
+
+  /** Removes everything that is not pinned, after the user agreed. */
+  const clearHistory = useCallback(() => {
+    setClearing(false);
+    void api
+      .historyClear()
+      .then((removed) => note(t("history.cleared", { count: removed })))
+      .catch(fail);
+  }, [fail, note, t]);
 
   const applySnippet = useCallback(
     (snippet: Snippet, copyOnly: boolean) => {
@@ -312,7 +326,9 @@ export default function Overlay({
       }
       if (event.key === "Escape") {
         event.preventDefault();
-        if (filling !== null) {
+        if (clearing) {
+          setClearing(false);
+        } else if (filling !== null) {
           setFilling(null);
           input.current?.focus();
         } else if (choosing !== null) {
@@ -320,6 +336,14 @@ export default function Overlay({
           setActive(0);
         } else {
           hide();
+        }
+        return;
+      }
+      // The question about the history takes one key: the answer.
+      if (clearing) {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          clearHistory();
         }
         return;
       }
@@ -398,7 +422,24 @@ export default function Overlay({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [entries, foundSnippets, choices, active, count, tab, choosing, filling, hide, paste, copy, pin, remove, applySnippet]);
+  }, [
+    entries,
+    foundSnippets,
+    choices,
+    active,
+    count,
+    tab,
+    choosing,
+    filling,
+    clearing,
+    hide,
+    paste,
+    copy,
+    pin,
+    remove,
+    applySnippet,
+    clearHistory,
+  ]);
 
   const meta = (entry: Entry): string => {
     const parts = [
@@ -518,7 +559,34 @@ export default function Overlay({
   );
 
   let body: ReactNode;
-  if (filling !== null) {
+  if (clearing) {
+    body = (
+      <div className="overlay-form" role="alertdialog" aria-label={t("history.clearHistory")}>
+        <div className="overlay-form-title">{t("history.clearHistory")}</div>
+        <div className="overlay-form-text">{t("history.clearHistoryText")}</div>
+        <div className="overlay-form-foot">
+          <button
+            type="button"
+            className="btn"
+            tabIndex={-1}
+            onMouseDown={(event) => event.preventDefault()}
+            onClick={() => setClearing(false)}
+          >
+            {t("common.cancel")}
+          </button>
+          <button
+            type="button"
+            className="btn btn-danger"
+            tabIndex={-1}
+            onMouseDown={(event) => event.preventDefault()}
+            onClick={clearHistory}
+          >
+            {t("history.clearHistory")}
+          </button>
+        </div>
+      </div>
+    );
+  } else if (filling !== null) {
     body = (
       <form
         className="overlay-form"
@@ -680,6 +748,19 @@ export default function Overlay({
           >
             <ClearIcon />
           </Tool>
+          <Tool
+            className="overlay-tool"
+            label={t("history.clearHistory")}
+            active={clearing}
+            danger
+            onClick={() => {
+              setChoosing(null);
+              setFilling(null);
+              setClearing((asked) => !asked);
+            }}
+          >
+            <TrashIcon />
+          </Tool>
           <Tool className="overlay-tool" label={t("overlay.openMain")} onClick={() => void api.mainShow().catch(fail)}>
             <WindowIcon />
           </Tool>
@@ -700,6 +781,7 @@ export default function Overlay({
               setTab(item);
               setChoosing(null);
               setFilling(null);
+              setClearing(false);
               setActive(0);
             }}
           >
@@ -710,6 +792,7 @@ export default function Overlay({
 
       {settings.incognito ? <div className="overlay-banner">{t("overlay.incognitoOn")}</div> : null}
       {batch.active ? <div className="overlay-banner">{t("batch.active", { count: batch.count })}</div> : null}
+      {usage?.full ? <div className="overlay-banner">{t("history.full")}</div> : null}
       {info.canPaste ? null : (
         <div className="overlay-banner overlay-banner-action">
           <span>{t("overlay.noPastePermission")}</span>
@@ -737,16 +820,25 @@ export default function Overlay({
       {body}
 
       <footer className="overlay-foot">
-        <Hint keys="↑ ↓" text={t("overlay.hintMove")} />
-        <Hint keys="Enter" text={t("overlay.hintPaste")} />
-        {tab === "history" && choosing === null ? (
+        {clearing ? (
+          <Hint keys="Enter" text={t("history.clearHistory")} />
+        ) : (
           <>
-            <Hint keys={keyLabel("Mod+1…9")} text={t("overlay.hintQuick")} />
-            <Hint keys={keyLabel("Mod+K")} text={t("overlay.hintMore")} />
+            <Hint keys="↑ ↓" text={t("overlay.hintMove")} />
+            <Hint keys="Enter" text={t("overlay.hintPaste")} />
+            {tab === "history" && choosing === null ? (
+              <>
+                <Hint keys={keyLabel("Mod+1…9")} text={t("overlay.hintQuick")} />
+                <Hint keys={keyLabel("Mod+K")} text={t("overlay.hintMore")} />
+              </>
+            ) : null}
+            <Hint keys="Tab" text={t("overlay.hintTab")} />
           </>
-        ) : null}
-        <Hint keys="Tab" text={t("overlay.hintTab")} />
-        <Hint keys="Esc" text={choosing !== null || filling !== null ? t("overlay.hintBack") : t("overlay.hintClose")} />
+        )}
+        <Hint
+          keys="Esc"
+          text={clearing || choosing !== null || filling !== null ? t("overlay.hintBack") : t("overlay.hintClose")}
+        />
       </footer>
     </div>
   );

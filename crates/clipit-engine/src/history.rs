@@ -13,11 +13,12 @@ use clipit_core::{
     hash_bytes, hash_text, preview_of, AuditEvent, AuditKind, ContentKind, Entry, Error,
     NewAuditEvent, NewEntry, PasteAs, Result, Step, Tag, PREVIEW_CHARS,
 };
-use clipit_storage::{Page, Query, Store};
+use clipit_storage::{Page, Query, Store, Usage};
+use serde::Serialize;
 
 use crate::highlight::{Highlighter, Span};
 use crate::paths::Paths;
-use crate::settings::{SecretPolicy, Settings};
+use crate::settings::{Overflow, SecretPolicy, Settings};
 use crate::{actions, ocr, pictures, qr};
 
 /// What a list shows in place of a secret: the same for every secret, so
@@ -74,9 +75,65 @@ pub enum Asker {
     Other,
 }
 
+/// What became of a copy.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Taken {
+    Kept(Box<Entry>),
+    /// Not kept, as the settings or the program it came from ask.
+    Skipped,
+    /// Not kept: the limits of the history leave no room for it.
+    NoRoom,
+}
+
+/// How much of the history is taken, as the interface shows it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct HistoryUsage {
+    pub entries: u64,
+    /// The size of what is kept: pictures as their files, texts as their characters.
+    pub bytes: u64,
+    /// A new copy is not kept: the limits leave no room, and nothing may
+    /// be removed to make it.
+    pub full: bool,
+}
+
+/// Whether the settings limit the count or the size of the history.
+fn limited(settings: &Settings) -> bool {
+    settings.history_max_entries.is_some() || settings.history_max_mb.is_some()
+}
+
+/// How many entries and how many bytes the history holds over its limits.
+fn over(usage: &Usage, settings: &Settings) -> (u64, u64) {
+    (
+        settings
+            .history_max_entries
+            .map_or(0, |max| usage.entries.saturating_sub(max)),
+        settings
+            .history_max_bytes()
+            .map_or(0, |max| usage.bytes.saturating_sub(max)),
+    )
+}
+
+/// Whether a new entry of `size` bytes can be kept. What cannot be removed
+/// to make room for it is in its way: every entry when the settings say to
+/// remove nothing, the pinned entries otherwise.
+fn has_room(usage: &Usage, size: u64, settings: &Settings) -> bool {
+    let (entries, bytes) = match settings.history_overflow {
+        Overflow::Stop => (usage.entries, usage.bytes),
+        Overflow::DeleteOldest => (usage.pinned_entries, usage.pinned_bytes),
+    };
+    settings.history_max_entries.is_none_or(|max| entries < max)
+        && settings
+            .history_max_bytes()
+            .is_none_or(|max| bytes.saturating_add(size) <= max)
+}
+
 /// History store plus the policy that decides what lands on disk.
 pub struct History {
     store: Store,
+    /// The size of the latest copy that found no room; zero when the latest
+    /// copy was kept.
+    refused: AtomicU64,
     /// Reliable secrets kept only in memory until they expire.
     memory: Mutex<Vec<MemorySecret>>,
     /// The texts gathered since the batch copy was started; `None` when it is off.
@@ -95,6 +152,7 @@ impl History {
     pub fn open(paths: &Paths) -> Result<Self> {
         Ok(Self {
             store: Store::open(&paths.history_db(), &paths.blobs())?,
+            refused: AtomicU64::new(0),
             memory: Mutex::new(Vec::new()),
             batch: Mutex::new(None),
             searches: [const { AtomicU64::new(0) }; 3],
@@ -112,11 +170,21 @@ impl History {
     /// the program asked for that, the capture is paused, the content is
     /// empty or too large, or the settings do not let it in.
     pub fn ingest(&self, raw: RawClip, settings: &Settings) -> Result<Option<Entry>> {
+        Ok(match self.take(raw, settings)? {
+            Taken::Kept(entry) => Some(*entry),
+            Taken::Skipped | Taken::NoRoom => None,
+        })
+    }
+
+    /// Takes what was copied in another program and tells what became of
+    /// it: [`History::ingest`] for the caller that tells the user when the
+    /// history is full.
+    pub fn take(&self, raw: RawClip, settings: &Settings) -> Result<Taken> {
         if raw.excluded || settings.incognito || !settings.source_allowed(&raw.source_app) {
-            return Ok(None);
+            return Ok(Taken::Skipped);
         }
         let Some(new_entry) = raw_to_new(raw, settings)? else {
-            return Ok(None);
+            return Ok(Taken::Skipped);
         };
         if let Some(texts) = lock(&self.batch).as_mut() {
             if !new_entry.text.is_empty() {
@@ -126,40 +194,73 @@ impl History {
         self.keep(new_entry, settings)
     }
 
-    /// Keeps a text ClipIt made itself, as if it was copied.
+    /// Keeps a text ClipIt made itself, as if it was copied. The user asked
+    /// for it, so a history with no room for it is an error: `historyFull`.
     pub fn add_text(&self, text: &str, settings: &Settings) -> Result<Option<Entry>> {
-        match raw_to_new(RawClip::text(text), settings)? {
-            Some(new_entry) => self.keep(new_entry, settings),
-            None => Ok(None),
+        let Some(new_entry) = raw_to_new(RawClip::text(text), settings)? else {
+            return Ok(None);
+        };
+        match self.keep(new_entry, settings)? {
+            Taken::Kept(entry) => Ok(Some(*entry)),
+            Taken::Skipped => Ok(None),
+            Taken::NoRoom => Err(Error::new("historyFull")),
         }
     }
 
-    fn keep(&self, new_entry: NewEntry, settings: &Settings) -> Result<Option<Entry>> {
+    fn keep(&self, new_entry: NewEntry, settings: &Settings) -> Result<Taken> {
         let now = now_ms();
         if new_entry.secret.is_reliable() {
             match settings.secret_policy {
-                SecretPolicy::Never => return Ok(None),
+                SecretPolicy::Never => return Ok(Taken::Skipped),
                 SecretPolicy::Memory => {
                     let entry = self.remember(&new_entry, settings, now);
                     self.record(settings, event_of(AuditKind::Copied, &entry, ""));
-                    return Ok(Some(masked(entry)));
+                    return Ok(Taken::Kept(Box::new(masked(entry))));
                 }
                 // Stored under a mask, like everything below.
                 SecretPolicy::Keep => {}
             }
         } else if new_entry.secret.is_secret() && !settings.store_weak_secrets {
-            return Ok(None);
+            return Ok(Taken::Skipped);
         }
 
-        let picture = new_entry.image_bytes.is_some();
-        let (entry, existed) = self.store.upsert(new_entry, now)?;
-        self.record(settings, event_of(AuditKind::Copied, &entry, ""));
-        // A copy of what is kept already only moves an entry up: nothing
-        // new needs room. The folder of pictures grows with pictures only.
-        if !existed {
-            self.make_room(settings, now, picture)?;
+        // Without limits nothing is measured.
+        let usage = if limited(settings) {
+            self.store.usage()?
+        } else {
+            Usage::default()
+        };
+        let size = new_entry.size_bytes;
+        // A copy of what is kept already only moves an entry up: it needs no room.
+        if !has_room(&usage, size, settings) && !self.store.knows(&new_entry.hash)? {
+            self.refused.store(size.max(1), Ordering::SeqCst);
+            return Ok(Taken::NoRoom);
         }
-        Ok(Some(masked(entry)))
+        let (entry, existed) = self.store.upsert(new_entry, now)?;
+        self.refused.store(0, Ordering::SeqCst);
+        self.record(settings, event_of(AuditKind::Copied, &entry, ""));
+        if !existed {
+            let grown = Usage {
+                entries: usage.entries + 1,
+                bytes: usage.bytes + size,
+                ..usage
+            };
+            self.make_room(settings, now, Some(grown))?;
+        }
+        Ok(Taken::Kept(Box::new(masked(entry))))
+    }
+
+    /// How much of the history is taken, and whether a copy would be kept.
+    pub fn usage(&self, settings: &Settings) -> Result<HistoryUsage> {
+        let usage = self.store.usage()?;
+        // The copy that found no room is the measure: once it would fit,
+        // the history is not full any more.
+        let refused = self.refused.load(Ordering::SeqCst);
+        Ok(HistoryUsage {
+            entries: usage.entries,
+            bytes: usage.bytes,
+            full: !has_room(&usage, refused, settings),
+        })
     }
 
     /// Puts a secret among the ones kept in memory. The same secret copied
@@ -480,26 +581,29 @@ impl History {
 
     /// Removes what the limits of the settings no longer have room for.
     pub fn purge(&self, settings: &Settings, now: i64) -> Result<u64> {
-        self.make_room(settings, now, true)
+        self.make_room(settings, now, None)
     }
 
-    /// Removes what is over the limits. Measuring the folder of pictures
-    /// reads the disk, so it is done only when `pictures` says it may have
-    /// grown.
-    fn make_room(&self, settings: &Settings, now: i64, pictures: bool) -> Result<u64> {
+    /// Removes the entries that are older than the settings keep them and,
+    /// unless the settings say to remove nothing, the oldest ones over the
+    /// count and the size. A pinned entry is never removed. The caller that
+    /// has just measured the history hands its `usage` over.
+    fn make_room(&self, settings: &Settings, now: i64, usage: Option<Usage>) -> Result<u64> {
         self.expire_memory(now);
-        let age = settings
-            .history_max_age_days
-            .map(|days| i64::from(days) * 86_400_000);
-        let mut removed = self
-            .store
-            .purge_expired(now, age, settings.history_max_entries)?;
-        if pictures {
-            removed += self
-                .store
-                .purge_blobs_over_quota(u64::from(settings.blobs_max_mb) * 1024 * 1024)?;
+        let mut removed = 0;
+        if let Some(days) = settings.history_max_age_days {
+            let cutoff = now.saturating_sub(i64::from(days) * 86_400_000);
+            removed += self.store.purge_older(cutoff)?;
         }
-        Ok(removed)
+        if settings.history_overflow == Overflow::Stop || !limited(settings) {
+            return Ok(removed);
+        }
+        let usage = match usage {
+            Some(usage) if removed == 0 => usage,
+            _ => self.store.usage()?,
+        };
+        let (entries, bytes) = over(&usage, settings);
+        Ok(removed + self.store.free(entries, bytes)?)
     }
 
     fn expire_memory(&self, now: i64) {

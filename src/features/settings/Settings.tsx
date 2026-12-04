@@ -10,6 +10,7 @@ import {
   ACCENTS,
   HOTKEY_SETTINGS,
   LANGUAGES,
+  OVERFLOWS,
   type Accent,
   type BindingStatus,
   type ExportFormat,
@@ -32,6 +33,8 @@ import {
   type Option,
 } from "../../ui";
 import { FolderIcon, RefreshIcon } from "../../ui/icons";
+import { sizeLabel } from "../history/entryView";
+import { useHistoryUsage } from "../history/useHistoryUsage";
 import { hotkeyLabel } from "./hotkey";
 import { HotkeyInput } from "./HotkeyInput";
 import { languageName, QUICK_MODIFIERS, SEPARATORS, separatorName } from "./options";
@@ -98,6 +101,7 @@ export default function SettingsPage() {
   const { t, td, language } = useT();
   const { info, settings, saveSettings, update, showError, notify } = useApp();
   const [bindings, setBindings] = useState<BindingStatus[]>([]);
+  const usage = useHistoryUsage(showError);
   const set = (patch: Partial<Settings>) => void saveSettings({ ...settings, ...patch });
 
   useEffect(() => {
@@ -232,7 +236,13 @@ export default function SettingsPage() {
       </Section>
 
       <Section title={t("settings.history")} collapsible defaultOpen={false}>
-        <Field label={t("settings.keep")} hint={t("settings.keepHint")}>
+        <Field
+          label={t("settings.keep")}
+          hint={
+            usage === null ? undefined : t("settings.usage", { count: usage.entries, size: sizeLabel(usage.bytes) })
+          }
+          error={usage?.full ? t("history.full") : undefined}
+        >
           <div className="stack">
             <div className="row">
               <Limit
@@ -249,23 +259,30 @@ export default function SettingsPage() {
               <Limit
                 value={settings.historyMaxEntries}
                 fallback={10_000}
-                min={100}
+                min={10}
                 max={1_000_000}
                 label={t("settings.maxEntries")}
                 onChange={(historyMaxEntries) => set({ historyMaxEntries })}
               />
             </div>
+            <div className="row">
+              <Limit
+                value={settings.historyMaxMb}
+                fallback={100}
+                min={1}
+                max={102_400}
+                label={t("settings.maxSize")}
+                suffix={t("common.mb")}
+                onChange={(historyMaxMb) => set({ historyMaxMb })}
+              />
+            </div>
           </div>
         </Field>
-        <Field label={t("settings.blobsMax")} hint={t("settings.blobsMaxHint")}>
-          <NumberInput
-            value={settings.blobsMaxMb}
-            min={16}
-            max={16_384}
-            suffix={t("common.mb")}
-            wide
-            lazy
-            onChange={(blobsMaxMb) => set({ blobsMaxMb })}
+        <Field label={t("settings.overflow")} hint={td(`settings.overflowHint.${settings.historyOverflow}`)}>
+          <Segmented
+            value={settings.historyOverflow}
+            options={OVERFLOWS.map((value) => ({ value, label: td(`settings.overflowName.${value}`) }))}
+            onChange={(historyOverflow) => set({ historyOverflow })}
           />
         </Field>
         <Field label={t("settings.maxText")} hint={t("settings.maxSizeHint")}>

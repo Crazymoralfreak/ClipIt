@@ -94,11 +94,19 @@
     "logs": "Log files",
     "history": "History",
     "keep": "Keep",
-    "keepHint": "Older and extra entries are removed by themselves. Pinned entries are never removed.",
     "maxAge": "No longer than",
     "maxEntries": "No more entries than",
-    "blobsMax": "Space for pictures",
-    "blobsMaxHint": "When the pictures take more, the oldest ones are removed.",
+    "maxSize": "No more space than",
+    "usage": "Now in the history: {count} entries, {size}",
+    "overflow": "When the limit is reached",
+    "overflowName": {
+      "deleteOldest": "Remove the oldest",
+      "stop": "Keep nothing new"
+    },
+    "overflowHint": {
+      "deleteOldest": "The oldest entries that are not pinned are removed by themselves. Pinned entries are never removed: when they alone fill the limit, new copies are not kept and ClipIt tells you.",
+      "stop": "Nothing is removed for the count or the size: new copies are not kept until you make room, and ClipIt tells you. Entries older than the age limit are still removed."
+    },
     "maxText": "Largest text",
     "maxSizeHint": "A larger copy is not kept in the history.",
     "maxImage": "Largest picture",
@@ -142,6 +150,7 @@
     "dragUnsupported": "Dragging out is not available on this system",
     "emptyName": "Enter a name",
     "fileFailed": "Could not read or write the file",
+    "historyFull": "The history is full: make room or raise the limit in the settings",
     "hotkeyDuplicate": "Two actions have the same shortcut",
     "hotkeyTaken": "The shortcut {keys} is taken by another program",
     "hotkeyMalformed": "{keys} is not a shortcut",
@@ -210,7 +219,8 @@
       "incognitoOff": "Recording is on again",
       "batchStarted": "Gathering copies: copy the pieces, then press the shortcut again",
       "batchJoined": "Gathered into one entry: {count}",
-      "batchEmpty": "Nothing was copied: gathering is off"
+      "batchEmpty": "Nothing was copied: gathering is off",
+      "historyFull": "The history is full: new copies are not kept. Make room or raise the limit in the settings."
     },
     "dialog": {
       "exportHistory": "Export the history",
@@ -246,6 +256,7 @@
     },
     "title": "History · {count}",
     "clearHistoryText": "Every entry that is not pinned will be removed. This cannot be undone.",
+    "full": "The history is full: new copies are not kept. Delete what you do not need or raise the limit in the settings.",
     "copiedAt": "Copied {when}",
     "usedAt": "used {when}",
     "usedTimes": "used: {count}",
