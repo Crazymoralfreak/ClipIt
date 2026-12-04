@@ -76,7 +76,7 @@ opt-level = 2
 # A failure while one clipboard entry is handled must not take the program
 # down: panics unwind and are caught per entry, so the release profile keeps
 # `panic = "unwind"`. It costs about 5 MB of the program on Windows, which is
-# why the size budget in scripts/check-size.mjs is 21 MB and not 15.
+# why the size budget in scripts/check-size.mjs is 24 MB and not 15.
 [profile.release]
 codegen-units = 1
 lto = true

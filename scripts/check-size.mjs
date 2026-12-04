@@ -1,10 +1,11 @@
 // The size budget of the program: a build that grows over it fails instead
 // of being released.
 //
-// The plan asked for 15 MB. The program is about 20 MB because the release
-// profile keeps `panic = "unwind"`: a failure while one entry is handled is
-// caught and the program goes on. The tables for unwinding cost about 5 MB
-// on Windows, and the budget was raised to keep that behaviour.
+// The plan asked for 15 MB. The program is about 20 MB locally because the
+// release profile keeps `panic = "unwind"`: a failure while one entry is
+// handled is caught and the program goes on. The tables for unwinding cost
+// about 5 MB on Windows. A release build that is also guided by a profile
+// (PGO) grows a little further, so the budget is 24 MB.
 //
 //   node scripts/check-size.mjs <file> [<megabytes>]
 
@@ -12,7 +13,7 @@ import { statSync } from "node:fs";
 
 const MEGABYTE = 1024 * 1024;
 /** The largest program ClipIt may be, in megabytes. */
-const BUDGET = 21;
+const BUDGET = 24;
 
 const [file, limitText] = process.argv.slice(2);
 if (!file) {

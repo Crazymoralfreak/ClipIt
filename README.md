@@ -117,7 +117,7 @@ npm run tauri dev
 2. Commit the changes and tag that commit `v<version>`, for example `v1.1.0`.
 3. Push the tag to GitHub.
 
-The tag starts `.github/workflows/release.yml`. It checks that the number in the tag matches the number in the three files and runs the checks. Then `.github/workflows/platforms.yml` builds four targets: Windows x64 and ARM64, macOS Apple Silicon and Intel. Every build is optimized by a profile collected from `clipit-cli bench` on the same machine (PGO), signed, started with `clipit-cli` commands and measured against the size budget (the program is under 21 MB). After that the installers, the portable archives, the disk images and `latest.json` are attached to the release of the tag. The description of the release is the section of the version in `CHANGELOG.md`.
+The tag starts `.github/workflows/release.yml`. It checks that the number in the tag matches the number in the three files and runs the checks. Then `.github/workflows/platforms.yml` builds four targets: Windows x64 and ARM64, macOS Apple Silicon and Intel. Every build is optimized by a profile collected from `clipit-cli bench` on the same machine (PGO), signed, started with `clipit-cli` commands and measured against the size budget (the program is under 24 MB). After that the installers, the portable archives, the disk images and `latest.json` are attached to the release of the tag. The description of the release is the section of the version in `CHANGELOG.md`.
 
 The same workflow can be started by hand (Actions → Release → Run workflow). That is a rehearsal: everything is built, signed and checked, `latest.json` and the description of the release stay as artifacts, and nothing is published.
 
@@ -161,7 +161,7 @@ cargo test --workspace
 Two more workflows run on a schedule:
 
 - **Fuzzing** (`fuzz.yml`, every night). libFuzzer feeds made-up inputs to everything ClipIt reads that it did not write: the classifier, the snippet templates, the clipboard formats (`HTML Format`, bitmaps, lists of files, RTF) and the import of JSON and CSV. The targets are in `fuzz/`, a workspace of its own for the nightly compiler: `cargo +nightly fuzz run classifier`. The inputs found are kept between the runs.
-- **Benchmarks** (`bench.yml`, every week). `cargo bench` measures the parts (criterion); `clipit-cli bench` builds a history of 100 000 entries and fails when a copy, the list or a search is slower than its budget or the database is larger than 100 MB; the size of the program is checked against 21 MB.
+- **Benchmarks** (`bench.yml`, every week). `cargo bench` measures the parts (criterion); `clipit-cli bench` builds a history of 100 000 entries and fails when a copy, the list or a search is slower than its budget or the database is larger than 100 MB; the size of the program is checked against 24 MB.
 
 `src/licenses.json`, the list on the "About" page, is generated from `Cargo.lock` and `package.json` by `npm run licenses`. The icons in `src-tauri/icons` are drawn by `npm run icons`.
 

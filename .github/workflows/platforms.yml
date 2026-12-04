@@ -125,8 +125,24 @@ jobs:
           sysroot=$(folder "$(rustc --print sysroot)")
           mkdir -p "$profiles"
           # A folder of its own: what counts its runs is not what is released.
-          RUSTFLAGS="-Cprofile-generate=$profiles" \
-            cargo build --release --locked -p clipit-cli --target-dir target/pgo
+          # On Windows ARM the instrumented compiler sometimes dies with
+          # STATUS_ACCESS_VIOLATION; a second or third attempt usually works.
+          code=1
+          for attempt in 1 2 3; do
+            if RUSTFLAGS="-Cprofile-generate=$profiles" \
+              cargo build --release --locked -p clipit-cli --target-dir target/pgo
+            then
+              code=0
+              break
+            fi
+            code=$?
+            echo "profile-generate attempt ${attempt} failed (${code})"
+            rm -rf target/pgo
+            sleep 5
+          done
+          if [ "$code" -ne 0 ]; then
+            exit "$code"
+          fi
           target/pgo/release/clipit-cli bench --count 20000 --report-only
           profdata=$(find "$sysroot/lib" -type f -name 'llvm-profdata*' | head -n 1)
           if [ -z "$profdata" ]; then
