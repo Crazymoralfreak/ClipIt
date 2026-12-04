@@ -6,8 +6,6 @@ A clipboard manager for Windows and macOS: a history of what you copied, search,
 
 The interface is available in Chinese (Simplified), English, French, German, Japanese, Korean, Polish, Portuguese, Russian, Spanish and Turkish.
 
-> The application is being built: there is no release yet. What is done is written down in the [change log](CHANGELOG.md).
-
 ## Download
 
 The latest version is on the [releases](https://github.com/Crazymoralfreak/ClipIt/releases/latest) page:
