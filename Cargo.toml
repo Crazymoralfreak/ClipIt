@@ -34,7 +34,9 @@ blake3 = "1.8"
 fastrand = "2"
 image = { version = "0.25", default-features = false, features = ["bmp", "png"] }
 regex = "1"
-rusqlite = { version = "0.37", features = ["bundled"] }
+# 0.39+ bundles SQLite 3.54+ (RUSTSEC-2026-0459). Defaults pull in a WASM
+# backend we do not use; the history needs the bundled native library.
+rusqlite = { version = "0.43", default-features = false, features = ["bundled", "cache"] }
 tracing = "0.1"
 tempfile = "3.27"
 proptest = "1.12"
