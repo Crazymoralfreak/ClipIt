@@ -22,7 +22,7 @@
 
 - The overlay opens on a shortcut, on the screen under the pointer, and closes when it loses focus. The chosen entry is pasted into the window and at the place where the cursor was: text, formatted text, a picture or files.
 - An entry is pasted as it was copied, as plain text, as Markdown or as HTML source, or through an action.
-- The first nine entries are pasted by number, in the overlay and, with a shortcut of their own, without opening it.
+- The first nine entries are pasted by number, in the overlay and, with a shortcut of their own, without opening it. With the modifiers of that shortcut held, several entries are pasted by pressing one digit after another; the numbers stay as they were at the first press until the modifiers are let go.
 - Shortcuts are chosen on the first start and in the settings. ClipIt tells when a shortcut is taken by another program and does not let two of its own actions share one.
 - Several copies made one after another are gathered into one entry.
 - Entries are dragged out of the list into other programs.

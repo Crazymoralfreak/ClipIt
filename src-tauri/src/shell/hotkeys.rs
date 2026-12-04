@@ -5,8 +5,10 @@
 //! request waits for the main thread, and the main thread reads the list
 //! when a shortcut is pressed.
 
+use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::str::FromStr;
-use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
+use std::sync::mpsc::{self, RecvTimeoutError, Sender};
+use std::sync::{Arc, Mutex, MutexGuard, OnceLock, PoisonError};
 use std::thread;
 
 use serde::Serialize;
@@ -17,7 +19,7 @@ use clipit_core::hotkey::{Hotkey, Refusal};
 use clipit_core::{Error, Result};
 use clipit_engine::{HotkeyAction, Settings};
 
-use crate::app::with_core;
+use crate::app::{with_core, Core, SERIES_WATCH};
 
 /// A shortcut of the settings and what became of it.
 #[derive(Clone, Debug)]
@@ -68,6 +70,9 @@ pub struct Registry {
     bound: Mutex<Vec<Bound>>,
     /// One change of the whole set at a time.
     changing: Mutex<()>,
+    /// What the pressed shortcuts ask for, in the order they were pressed,
+    /// on its way to the thread that does it.
+    pressed: OnceLock<Sender<HotkeyAction>>,
 }
 
 fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
@@ -226,22 +231,105 @@ impl Registry {
     }
 }
 
-/// A registered shortcut was pressed. The work goes to a thread of its own:
-/// a paste waits for the keys of the shortcut to be released, and this is
-/// the thread the keys are handled on.
+/// What the digits of quick paste stand for while the user keeps the
+/// modifiers held and presses one digit after another. An entry that was
+/// pasted moves to the top of the history, so without this a digit would
+/// stand for another entry after every paste. A series begins with a quick
+/// paste and ends when the modifiers are let go or something new is copied.
+#[derive(Debug, Default)]
+pub struct QuickSeries {
+    /// The entries of the first rows of the list when the series began.
+    rows: Option<Vec<i64>>,
+}
+
+impl QuickSeries {
+    /// The entry a digit stands for, counted from one. `latest` reads the
+    /// first rows of the list; it is asked when a series begins.
+    pub fn entry(
+        &mut self,
+        slot: u8,
+        latest: impl FnOnce() -> Result<Vec<i64>>,
+    ) -> Result<Option<i64>> {
+        if self.rows.is_none() {
+            self.rows = Some(latest()?);
+        }
+        let rows = self.rows.as_deref().unwrap_or_default();
+        Ok(usize::from(slot)
+            .checked_sub(1)
+            .and_then(|row| rows.get(row))
+            .copied())
+    }
+
+    /// Ends the series once no modifier is held; `modifier_held` is asked
+    /// only during a series. Tells whether a series goes on.
+    pub fn follow(&mut self, modifier_held: impl FnOnce() -> bool) -> bool {
+        if self.rows.is_some() && !modifier_held() {
+            self.rows = None;
+        }
+        self.rows.is_some()
+    }
+
+    pub fn end(&mut self) {
+        self.rows = None;
+    }
+}
+
+/// A registered shortcut was pressed. The work goes to another thread: a
+/// paste takes time, and this is the thread the keys are handled on. It is
+/// one thread for all the shortcuts, so several of them pressed quickly one
+/// after another are done in the order they were pressed, each paste with
+/// its own entry on the clipboard.
 pub fn pressed(app: &AppHandle, shortcut: &Shortcut) {
     with_core(app, |core| {
         let Some(action) = core.hotkeys.action_of(shortcut) else {
             return;
         };
-        let core = Arc::clone(core);
-        let spawned = thread::Builder::new()
-            .name(String::from("clipit-hotkey"))
-            .spawn(move || core.run(action));
-        if let Err(error) = spawned {
-            tracing::warn!("the shortcut was not handled: {error}");
+        let queue = core.hotkeys.pressed.get_or_init(|| worker(core));
+        if queue.send(action).is_err() {
+            tracing::warn!("the shortcut was not handled: no thread to do it");
         }
     });
+}
+
+/// Starts the thread that does what the shortcuts ask for. Between the
+/// shortcuts of a series of quick pastes it looks whether the modifiers are
+/// still held; with no series it sleeps until a shortcut is pressed.
+fn worker(core: &Arc<Core>) -> Sender<HotkeyAction> {
+    let (sender, receiver) = mpsc::channel::<HotkeyAction>();
+    let core = Arc::downgrade(core);
+    let spawned = thread::Builder::new()
+        .name(String::from("clipit-hotkey"))
+        .spawn(move || {
+            let mut series = false;
+            loop {
+                let action = if series {
+                    match receiver.recv_timeout(SERIES_WATCH) {
+                        Ok(action) => Some(action),
+                        Err(RecvTimeoutError::Timeout) => None,
+                        Err(RecvTimeoutError::Disconnected) => break,
+                    }
+                } else {
+                    match receiver.recv() {
+                        Ok(action) => Some(action),
+                        Err(_) => break,
+                    }
+                };
+                let Some(core) = core.upgrade() else {
+                    break;
+                };
+                if let Some(action) = action {
+                    // A failure of one action must not leave the shortcuts dead.
+                    if catch_unwind(AssertUnwindSafe(|| core.run(action))).is_err() {
+                        tracing::warn!("the shortcut was not handled: {action:?} failed");
+                    }
+                }
+                series = core.quick_series_goes_on();
+            }
+        });
+    if let Err(error) = spawned {
+        tracing::warn!("the shortcuts are not handled: {error}");
+    }
+    sender
 }
 
 #[cfg(test)]
@@ -331,6 +419,37 @@ mod tests {
         for code in codes {
             assert!(shortcut_of(&format!("Ctrl+Alt+{code}")).is_some(), "{code}");
         }
+    }
+
+    #[test]
+    fn the_digits_stand_for_the_same_entries_while_the_modifiers_are_held() {
+        fn moved() -> Result<Vec<i64>> {
+            panic!("the list is not read again during a series")
+        }
+        let mut series = QuickSeries::default();
+        assert!(!series.follow(|| panic!("no series: the keys are not asked")));
+        // The list when the first digit is pressed.
+        assert_eq!(series.entry(3, || Ok(vec![10, 20, 30])).unwrap(), Some(30));
+        assert!(series.follow(|| true));
+        // The pasted entry went to the top; the digits do not follow it.
+        assert_eq!(series.entry(2, moved).unwrap(), Some(20));
+        assert_eq!(series.entry(1, moved).unwrap(), Some(10));
+        assert_eq!(series.entry(4, moved).unwrap(), None);
+        assert_eq!(series.entry(0, moved).unwrap(), None);
+        // The modifiers were let go: the next digit is counted anew.
+        assert!(!series.follow(|| false));
+        assert_eq!(series.entry(1, || Ok(vec![30, 10, 20])).unwrap(), Some(30));
+        // Something was copied: it is the first row now.
+        series.end();
+        assert_eq!(series.entry(1, || Ok(vec![40, 30])).unwrap(), Some(40));
+    }
+
+    #[test]
+    fn a_list_that_was_not_read_begins_no_series() {
+        let mut series = QuickSeries::default();
+        assert!(series.entry(1, || Err(Error::new("storage"))).is_err());
+        assert!(!series.follow(|| true));
+        assert_eq!(series.entry(1, || Ok(vec![7])).unwrap(), Some(7));
     }
 
     #[test]

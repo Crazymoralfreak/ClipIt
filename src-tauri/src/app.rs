@@ -18,12 +18,13 @@ use tauri_plugin_autostart::ManagerExt;
 use windows::Win32::Globalization::GetUserDefaultUILanguage;
 
 use clipit_capture::{focus, Clipboard};
+use clipit_core::hotkey::QUICK_SLOTS;
 use clipit_core::{ContentKind, Entry, Error, PasteAs, Result, Step};
 use clipit_engine::history::now_ms;
 use clipit_engine::{ocr, Engine, HotkeyAction, Paths, Query, Settings};
 
 use crate::links;
-use crate::shell::hotkeys::{BindingStatus, Registry};
+use crate::shell::hotkeys::{BindingStatus, QuickSeries, Registry};
 use crate::shell::text::{error_text, known_language, text};
 use crate::shell::{menu, notify, tray, window};
 use crate::update::{self, Tracker};
@@ -34,8 +35,12 @@ pub const AUTOSTART_FLAG: &str = "--autostart";
 /// The title of every notification.
 const NAME: &str = "ClipIt";
 /// A window that was just pasted into is still reading the clipboard: the
-/// next window of a paste into several gets its turn after this.
-const BETWEEN_WINDOWS: Duration = Duration::from_millis(150);
+/// next paste, into another window or of another entry, gets its turn
+/// after this.
+const BETWEEN_PASTES: Duration = Duration::from_millis(150);
+/// How often, during a series of quick pastes, the keys are looked at: the
+/// series ends when the modifiers are let go.
+pub const SERIES_WATCH: Duration = Duration::from_millis(10);
 /// Many copies in a row rebuild the menu of the tray once.
 const REFRESH_PAUSE: Duration = Duration::from_millis(600);
 /// What the limits of the settings no longer have room for is removed this often.
@@ -142,6 +147,8 @@ pub struct Core {
     /// The window the user was typing in when the overlay opened: an entry
     /// chosen in the overlay is pasted there.
     paste_target: Mutex<Option<focus::Target>>,
+    /// What the digits of quick paste stand for while the modifiers are held.
+    quick_series: Mutex<QuickSeries>,
     /// An entry the main window is to show as soon as it is ready.
     pending_entry: Mutex<Option<i64>>,
     chores: Mutex<Sender<Chore>>,
@@ -231,6 +238,7 @@ impl Core {
             clipboard,
             hotkeys: Registry::default(),
             paste_target: Mutex::new(None),
+            quick_series: Mutex::default(),
             pending_entry: Mutex::new(None),
             chores: Mutex::new(chores),
             quitting: AtomicBool::new(false),
@@ -470,7 +478,7 @@ impl Core {
             focus::send_paste()?;
             programs.push(focus::app_name(*target));
             if index + 1 < targets.len() {
-                thread::sleep(BETWEEN_WINDOWS);
+                thread::sleep(BETWEEN_PASTES);
             }
         }
         window::hide_overlay(&self.app);
@@ -536,7 +544,10 @@ impl Core {
     }
 
     /// Pastes an entry into the window that has the keyboard right now: a
-    /// shortcut was pressed there.
+    /// shortcut was pressed there. The shortcuts are handled one at a time,
+    /// and the next one waits here until the window has read the clipboard:
+    /// the user may press them one after another without letting go of the
+    /// modifiers.
     fn paste_here(&self, id: i64, form: PasteAs) -> Result<()> {
         self.engine
             .history
@@ -550,20 +561,37 @@ impl Core {
         let program = focus::current().map_or_default(focus::app_name);
         focus::send_paste()?;
         self.note_used(id, &program);
+        // The keys are followed meanwhile: the user may let go of them now.
+        let rested = Instant::now() + BETWEEN_PASTES;
+        while Instant::now() < rested {
+            thread::sleep(SERIES_WATCH);
+            self.quick_series_goes_on();
+        }
         Ok(())
     }
 
-    /// Pastes the entry in this row of the list, counted from one.
+    /// Pastes the entry in this row of the list, counted from one. While
+    /// the user keeps the modifiers held, the rows are the ones of the first
+    /// press: the entries that were pasted since do not move the others.
     fn quick_paste(&self, slot: u8) -> Result<()> {
-        let page = self.engine.history.list(&Query {
-            limit: u32::from(slot),
-            ..Query::default()
+        let entry = lock(&self.quick_series).entry(slot, || {
+            let page = self.engine.history.list(&Query {
+                limit: u32::from(QUICK_SLOTS),
+                ..Query::default()
+            })?;
+            Ok(page.entries.iter().map(|entry| entry.id).collect())
         })?;
-        if let Some(entry) = page.entries.get(usize::from(slot.max(1)) - 1) {
-            return self.paste_here(entry.id, PasteAs::Original);
+        if let Some(id) = entry {
+            return self.paste_here(id, PasteAs::Original);
         }
         self.say("native.notify.noEntry", &[("slot", &slot.to_string())]);
         Ok(())
+    }
+
+    /// Ends the series of quick pastes once the user has let go of the
+    /// modifiers. Tells whether a series goes on.
+    pub fn quick_series_goes_on(&self) -> bool {
+        lock(&self.quick_series).follow(focus::modifier_held)
     }
 
     /// Pastes the entry that was copied or used last as text without formatting.
@@ -777,6 +805,9 @@ fn start_clipboard_watch(core: &Arc<Core>) {
             core.follow_outside_settings();
             match core.engine.history.ingest(raw, &core.engine.settings()) {
                 Ok(Some(entry)) => {
+                    // What was just copied is the first row: the digits of
+                    // quick paste are counted anew.
+                    lock(&core.quick_series).end();
                     core.changed(Change::upsert(entry));
                     if core.engine.history.batch_count().is_some() {
                         core.batch_changed();

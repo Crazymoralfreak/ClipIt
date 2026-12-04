@@ -104,6 +104,16 @@ pub fn send_cursor_back(count: usize) -> Result<()> {
     Ok(())
 }
 
+pub fn modifier_held() -> bool {
+    // The keyboard itself is asked: the keys ClipIt presses do not count.
+    CGEventSource::flags_state(CGEventSourceStateID::HIDSystemState).intersects(
+        CGEventFlags::MaskShift
+            | CGEventFlags::MaskControl
+            | CGEventFlags::MaskAlternate
+            | CGEventFlags::MaskCommand,
+    )
+}
+
 pub fn windows() -> Vec<WindowInfo> {
     autoreleasepool(|_| {
         let workspace = NSWorkspace::sharedWorkspace();

@@ -68,6 +68,13 @@ pub fn send_cursor_back(count: usize) -> Result<()> {
     imp::send_cursor_back(count)
 }
 
+/// Whether the user is holding a modifier right now: Ctrl, Shift, Alt or
+/// Win; Control, Shift, Option or Command. The user who keeps the modifiers
+/// of a shortcut held is about to press the next one.
+pub fn modifier_held() -> bool {
+    imp::modifier_held()
+}
+
 /// The windows of other programs the user can see, the front one first.
 pub fn windows() -> Vec<WindowInfo> {
     imp::windows()
@@ -113,6 +120,10 @@ mod imp {
 
     pub fn send_cursor_back(_count: usize) -> Result<()> {
         Err(Error::new("pasteUnsupported"))
+    }
+
+    pub fn modifier_held() -> bool {
+        false
     }
 
     pub fn windows() -> Vec<WindowInfo> {
